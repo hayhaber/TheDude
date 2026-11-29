@@ -156,6 +156,8 @@ function bandErr(e, t) {
 // outside / Escape / Cancel just closes; once something was typed or
 // changed, any of them asks first — "Discard Changes" (red) / "Keep
 // Editing". Info sheets (Done) close as before.
+// v1.0.305 (user): a FORM sheet closes only by its own Cancel / Add —
+// a tap outside does nothing (iOS modal sheet).
 function Sheet({ title, onClose, children, dir, t, action = null }) {
   const [dirty, setDirty] = useState(false);
   const [asking, setAsking] = useState(false);
@@ -180,7 +182,7 @@ function Sheet({ title, onClose, children, dir, t, action = null }) {
     if (action && !dirty && e.target?.closest?.('input, textarea, select')) setDirty(true);
   };
   return (
-    <div className="stg-sheet-scrim" onClick={(e) => e.target === e.currentTarget && leave()}>
+    <div className="stg-sheet-scrim" onClick={(e) => e.target === e.currentTarget && !action && onClose()}>
       <div className="stg-sheet glass" role="dialog" aria-label={title} dir={dir} onInput={touched} onChange={touched}>
         {action ? (
           <header className="stg-sheet-head is-form">

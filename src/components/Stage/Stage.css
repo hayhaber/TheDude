@@ -2131,7 +2131,9 @@ html .stg-ss-row:active { background: var(--fill-tertiary); }
   background: var(--fill-tertiary);
   object-fit: cover;
 }
-.stg-ss-text { min-width: 0; display: flex; flex-direction: column; }
+.stg-ss-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+/* v1.0.305: each line sits on its own language's side (English left, Hebrew right) */
+html .stg-ss-text > [dir='auto'] { text-align: start; }
 .stg-ss-title,
 .stg-ss-artist {
   overflow: hidden;

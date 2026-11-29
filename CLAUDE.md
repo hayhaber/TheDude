@@ -4855,3 +4855,12 @@ no tools).
   only while the song still has a name (or the link was typed) — typing
   in Artist and deleting it, or picking then clearing both names, closes
   on Cancel. Playwright 390: 25 rows, delete -> no prompt, Cancel closes.
+- v1.0.305 (user: "English song names left, Hebrew right; a tap outside
+  the New Song sheet tries to close it and the message pops — close only
+  by Add or Cancel"): (1) song-search rows: `.stg-ss-text` fills the row
+  and each line (dir="auto") is `text-align: start` = its OWN language's
+  side. (2) A FORM sheet (StageView `Sheet` with `action`) ignores taps
+  on the dim area (iOS modal sheet); Cancel / Add (and Escape on a
+  keyboard) close it; info sheets still close on an outside tap.
+  Playwright 390: "Oh My God" at the left edge, the Hebrew title at the
+  right; outside tap -> sheet stays, no prompt; smoke 28 + 28.

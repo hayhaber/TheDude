@@ -21,7 +21,7 @@ async function itunes(q, country, byArtist = false) {
   u.searchParams.set('term', q);
   u.searchParams.set('media', 'music');
   u.searchParams.set('entity', 'song');
-  u.searchParams.set('limit', byArtist ? '60' : '12');
+  u.searchParams.set('limit', byArtist ? '200' : '50');
   // v1.0.303: the Artist field lists that artist's songs
   if (byArtist) u.searchParams.set('attribute', 'artistTerm');
   u.searchParams.set('country', country);
@@ -43,7 +43,7 @@ async function itunes(q, country, byArtist = false) {
       art: typeof x.artworkUrl100 === 'string' ? x.artworkUrl100.replace('100x100', '120x120') : null,
       apple: typeof x.trackViewUrl === 'string' && x.trackViewUrl.startsWith('https://') ? x.trackViewUrl.split('&uo=')[0] : null,
     });
-    if (out.length >= (byArtist ? 25 : 8)) break;
+    if (out.length >= (byArtist ? 60 : 25)) break;
   }
   return out;
 }

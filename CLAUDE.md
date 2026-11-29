@@ -4835,3 +4835,23 @@ no tools).
   same `pickSong` as the Song field). Playwright (search mocked) 390 +
   1180: empty Cancel closes, typed+erased closes, "beatles" in Artist ->
   its songs, pick fills all, changed Cancel asks. Real iTunes NOT reached.
+- v1.0.304 (user: "check the automatic lyrics timing — it must be
+  automatic by default, by hand only when it can't be"; + "why so few
+  results for a band with many songs; deleting what I typed in Artist
+  still pops the discard message"). (1) LYRICS TIMING: the LRCLIB lookup
+  no longer waits for the words view — any song with words that plays
+  along with its YouTube recording is matched (Performer `keysAll` = the
+  sung lines whatever the view), once per song per session; `fetchLrc`
+  now returns undefined when it COULDN'T ask (offline / server error) vs
+  null = no timing: a failed ask is retried 30 s later or on 'online';
+  no timing / too few lines matched -> a flash with a Sync key (words
+  view) = the tap sync, 7 s (`stage.sync.none` reworded,
+  `stage.sync.offline` for a manual Find). Playwright fake YouTube +
+  mocked LRC 1180: found -> saved src lrclib; none -> flash + Sync opens
+  the tap bar; aborted -> no flash, 'online' -> asked again, saved.
+  LRCLIB itself not reachable from here. (2) SEARCH: song search = up to
+  25 songs (iTunes limit 50), artist search up to 60 (limit 200).
+  (3) New Song sheet dirty: a link / cover filled by a search pick counts
+  only while the song still has a name (or the link was typed) — typing
+  in Artist and deleting it, or picking then clearing both names, closes
+  on Cancel. Playwright 390: 25 rows, delete -> no prompt, Cancel closes.

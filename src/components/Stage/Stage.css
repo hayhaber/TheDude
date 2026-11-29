@@ -2783,6 +2783,19 @@ html .more-menu-item:disabled {
   text-align: center;
   animation: stg-rise var(--dur-pop, 0.24s) var(--ease-ios, ease) both;
 }
+.stage-flash.has-action { display: flex; align-items: center; gap: 12px; padding-inline-end: 6px; text-align: start; }
+.stage-flash-act {
+  flex: none;
+  min-height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent-fill, #0a6cff);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
 .stage-tapbar { gap: 8px; flex-wrap: nowrap; max-width: min(620px, calc(100% - 20px)); }
 .stage-tap-text {
   flex: 1 1 auto;

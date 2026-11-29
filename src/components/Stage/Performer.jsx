@@ -313,6 +313,9 @@ export function Performer({ songs: initialSongs, startAt = 0, onClose, onReorder
   wordsMode = isWords;
   const sectionsW = useMemo(() => (isWords ? parseLyrics(lyrics) : []), [isWords, lyrics]);
   const keysW = useMemo(() => sungKeys(sectionsW), [sectionsW]);
+  // the song's sung lines whatever the view — the timing is found for them
+  // in the chart view too, so it is ready when the words are shown (v1.0.304)
+  const keysAll = useMemo(() => (isWords ? keysW : lyrics.trim() ? sungKeys(parseLyrics(lyrics)) : []), [isWords, keysW, lyrics]);
   const syncTimes = useMemo(() => (isWords ? timesFor(syncPref, keysW, dur) : null), [isWords, syncPref, keysW, dur]);
   const syncTimesRef = useRef(null);
   syncTimesRef.current = syncTimes;
@@ -1173,46 +1176,69 @@ export function Performer({ songs: initialSongs, startAt = 0, onClose, onReorder
   };
 
   // ---- lyrics timing (v1.0.260) ----
-  const say = useCallback((text) => setFlash({ text, n: Date.now() }), []);
+  const say = useCallback((text, action = null) => setFlash({ text, action, n: Date.now() }), []);
   useEffect(() => {
     if (!flash) return undefined;
-    const id = setTimeout(() => setFlash(null), 2800);
+    const id = setTimeout(() => setFlash(null), flash.action ? 7000 : 2800);
     return () => clearTimeout(id);
   }, [flash]);
   const saveSync = (sync) => {
     setSheetPrefs(song.id, { sync });
     setSyncPref(sync);
   };
-  // automatically: LRCLIB's times matched to these words, once per song
+  // AUTOMATIC by default (v1.0.304, user: "timing must be automatic by
+  // default, by hand only where it can't be"): as soon as a song with words
+  // plays along with its recording, LRCLIB's times are matched to its lines
+  // — in any view, once per song per session; a failed ASK (offline / server
+  // error) is tried again 30 s later or when the line is back; only when
+  // the archive has no usable timing is the reader offered the tap sync.
   const [finding, setFinding] = useState(false);
   const triedRef = useRef(new Set());
+  const retryAtRef = useRef(0);
   const findSync = useCallback(
     async (manual = false) => {
-      if (!song || !keysW.length) return;
-      triedRef.current.add(song.id);
+      if (!song || !keysAll.length) return;
+      const id = song.id;
+      triedRef.current.add(id);
       const { title, artist } = splitName(song.name);
       setFinding(true);
-      const lrc = await fetchLrc(title, artist, ytInfo().dur || sheetPrefs(song.id).dur || null);
+      const lrc = await fetchLrc(title, artist, ytInfo().dur || sheetPrefs(id).dur || null);
       setFinding(false);
-      const times = lrc ? timesFromLrc(keysW, lrc) : null;
+      if (lrc === undefined) {
+        // couldn't ask: not "no timing" — try again later
+        triedRef.current.delete(id);
+        retryAtRef.current = Date.now() + 30000;
+        if (manual) say(t('stage.sync.offline'));
+        return;
+      }
+      const times = lrc ? timesFromLrc(keysAll, lrc) : null;
       if (times) {
-        const sync = makeSync(keysW, times, 'lrclib');
-        setSheetPrefs(song.id, { sync });
+        const sync = makeSync(keysAll, times, 'lrclib');
+        setSheetPrefs(id, { sync });
         setSyncPref(sync);
         say(t('stage.sync.found'));
-      } else if (manual) say(t('stage.sync.none'));
+      } else say(t('stage.sync.none'), wordsMode ? 'tap' : null);
     },
-    [song, keysW, say, t]
+    [song, keysAll, say, t]
   );
   useEffect(() => {
-    if (!along || !isWords || syncPref || !keysW.length || !song || triedRef.current.has(song.id)) return undefined;
+    if (!along || syncPref || !keysAll.length || !song) return undefined;
     // wait for the recording's length (it picks the right version)
     const go = () => {
-      if (ytInfo().dur > 0 && !triedRef.current.has(song.id)) findSync(false);
+      if (ytInfo().dur > 0 && !triedRef.current.has(song.id) && Date.now() >= retryAtRef.current) findSync(false);
     };
     go();
-    return onYt(go);
-  }, [along, isWords, syncPref, keysW, song, findSync]);
+    const off = onYt(go);
+    const back = () => {
+      retryAtRef.current = 0;
+      go();
+    };
+    window.addEventListener('online', back);
+    return () => {
+      off?.();
+      window.removeEventListener('online', back);
+    };
+  }, [along, syncPref, keysAll, song, findSync]);
   // by hand: the recording plays, a tap as each line starts
   const startTap = () => {
     if (!keysW.length) return;
@@ -1903,8 +1929,21 @@ export function Performer({ songs: initialSongs, startAt = 0, onClose, onReorder
       )}
 
       {flash && (
-        <div key={flash.n} className="stage-flash glass" role="status" dir={dir}>
-          {flash.text}
+        <div key={flash.n} className={'stage-flash glass' + (flash.action ? ' has-action' : '')} role="status" dir={dir}>
+          <span>{flash.text}</span>
+          {flash.action === 'tap' && (
+            <button
+              type="button"
+              className="stage-flash-act"
+              onClick={(e) => {
+                e.stopPropagation();
+                setFlash(null);
+                startTap();
+              }}
+            >
+              {t('stage.sync.tap')}
+            </button>
+          )}
         </div>
       )}
 

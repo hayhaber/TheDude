@@ -289,6 +289,7 @@ function SongInfoSheet({ name, link, art: keptArt = null, onSave, onClose, dir, 
   const [title, setTitle] = useState(start.title);
   const [artist, setArtist] = useState(start.artist);
   const [v, setV] = useState(link || '');
+  const [linkTyped, setLinkTyped] = useState(false);
   const [finding, setFinding] = useState(false);
   const url = cleanLink(v);
   const bad = !!v.trim() && !url;
@@ -300,7 +301,9 @@ function SongInfoSheet({ name, link, art: keptArt = null, onSave, onClose, dir, 
   const shownArt = art || (title.trim() && artist.trim() ? artFor(title.trim(), artist.trim()) : null);
   const save = () => !bad && title.trim() && onSave({ name: full, link: url || null, files, art: shownArt || null });
   const searchName = full || name;
-  const dirty = title !== start.title || artist !== start.artist || v !== (link || '') || files.length > 0 || art !== art0;
+  const named = !!(title.trim() || artist.trim());
+  // a link / cover a search pick filled in counts only while the song still has a name
+  const dirty = title !== start.title || artist !== start.artist || (v !== (link || '') && (named || linkTyped)) || files.length > 0 || (named && art !== art0);
   const pickSong = async (song) => {
     setTitle(song.title);
     setArtist(song.artist || '');
@@ -338,7 +341,10 @@ function SongInfoSheet({ name, link, art: keptArt = null, onSave, onClose, dir, 
           maxLength={500}
           value={v}
           placeholder="https://"
-          onChange={(e) => setV(e.target.value)}
+          onChange={(e) => {
+            setLinkTyped(true);
+            setV(e.target.value);
+          }}
           onKeyDown={(e) => e.key === 'Enter' && save()}
         />
       </label>

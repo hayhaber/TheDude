@@ -37,11 +37,13 @@ export async function fetchLrc(title, artist, dur) {
   try {
     const p = new URLSearchParams({ lrc: '1', t: title || '', a: artist || '', d: dur ? String(Math.round(dur)) : '' });
     const r = await fetch(`/api/song-search?${p}`);
-    if (!r.ok) return null;
+    // v1.0.304: undefined = couldn't ask (offline / server error) -> try
+    // again later; null = asked, no timing for this song
+    if (!r.ok) return undefined;
     const j = await r.json();
     return typeof j.lrc === 'string' ? j.lrc : null;
   } catch {
-    return null;
+    return undefined;
   }
 }
 

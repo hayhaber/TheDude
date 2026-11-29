@@ -2,13 +2,13 @@
 // artist (Apple's catalogue) and, for a chosen one, its YouTube video.
 const cache = new Map();
 
-export async function searchSongs(q, lang) {
+export async function searchSongs(q, lang, { artist = false } = {}) {
   const term = q.trim();
   if (term.length < 2) return [];
   const c = lang === 'he' ? 'IL' : 'US';
-  const k = c + '|' + term.toLowerCase();
+  const k = (artist ? 'a|' : '') + c + '|' + term.toLowerCase();
   if (cache.has(k)) return cache.get(k);
-  const r = await fetch(`/api/song-search?q=${encodeURIComponent(term)}&c=${c}`);
+  const r = await fetch(`/api/song-search?q=${encodeURIComponent(term)}&c=${c}${artist ? '&a=1' : ''}`);
   if (!r.ok) throw new Error('search ' + r.status);
   const { results = [] } = await r.json();
   cache.set(k, results);

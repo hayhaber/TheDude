@@ -16,12 +16,14 @@
 
 const clean = (s, n = 120) => String(s || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
 
-async function itunes(q, country) {
+async function itunes(q, country, byArtist = false) {
   const u = new URL('https://itunes.apple.com/search');
   u.searchParams.set('term', q);
   u.searchParams.set('media', 'music');
   u.searchParams.set('entity', 'song');
-  u.searchParams.set('limit', '12');
+  u.searchParams.set('limit', byArtist ? '60' : '12');
+  // v1.0.303: the Artist field lists that artist's songs
+  if (byArtist) u.searchParams.set('attribute', 'artistTerm');
   u.searchParams.set('country', country);
   const r = await fetch(u, { headers: { accept: 'application/json' } });
   if (!r.ok) throw new Error('itunes ' + r.status);
@@ -41,7 +43,7 @@ async function itunes(q, country) {
       art: typeof x.artworkUrl100 === 'string' ? x.artworkUrl100.replace('100x100', '120x120') : null,
       apple: typeof x.trackViewUrl === 'string' && x.trackViewUrl.startsWith('https://') ? x.trackViewUrl.split('&uo=')[0] : null,
     });
-    if (out.length >= 8) break;
+    if (out.length >= (byArtist ? 25 : 8)) break;
   }
   return out;
 }
@@ -99,7 +101,7 @@ export default async function handler(req, res) {
     const term = clean(q, 100);
     if (term.length < 2) return res.status(200).json({ results: [] });
     const country = /^[A-Z]{2}$/.test(c || '') ? c : 'US';
-    const results = await itunes(term, country);
+    const results = await itunes(term, country, req.query?.a === '1');
     res.setHeader('cache-control', 's-maxage=86400, stale-while-revalidate=86400');
     return res.status(200).json({ results });
   } catch (e) {

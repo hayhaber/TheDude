@@ -159,10 +159,14 @@ function bandErr(e, t) {
 function Sheet({ title, onClose, children, dir, t, action = null }) {
   const [dirty, setDirty] = useState(false);
   const [asking, setAsking] = useState(false);
+  // v1.0.303 (user: Cancel on an untouched New Song sheet asked to
+  // discard): a sheet that knows its own changes passes action.dirty
+  // (values compared with where they started); else typing marks it
+  const changed = action && typeof action.dirty === 'boolean' ? action.dirty : dirty;
   const leave = useCallback(() => {
-    if (action && dirty) setAsking(true);
+    if (action && changed) setAsking(true);
     else onClose();
-  }, [action, dirty, onClose]);
+  }, [action, changed, onClose]);
   useEffect(() => {
     const onKey = (e) => {
       if (e.key !== 'Escape') return;
@@ -280,7 +284,8 @@ function SongInfoSheet({ name, link, art: keptArt = null, onSave, onClose, dir, 
   const start = splitName(name);
   // the cover stays with the song when its details are edited; a new pick
   // from the search replaces it (v1.0.287)
-  const [art, setArt] = useState(() => keptArt || cachedArt(start.title, start.artist));
+  const [art0] = useState(() => keptArt || cachedArt(start.title, start.artist));
+  const [art, setArt] = useState(art0);
   const [title, setTitle] = useState(start.title);
   const [artist, setArtist] = useState(start.artist);
   const [v, setV] = useState(link || '');
@@ -295,8 +300,20 @@ function SongInfoSheet({ name, link, art: keptArt = null, onSave, onClose, dir, 
   const shownArt = art || (title.trim() && artist.trim() ? artFor(title.trim(), artist.trim()) : null);
   const save = () => !bad && title.trim() && onSave({ name: full, link: url || null, files, art: shownArt || null });
   const searchName = full || name;
+  const dirty = title !== start.title || artist !== start.artist || v !== (link || '') || files.length > 0 || art !== art0;
+  const pickSong = async (song) => {
+    setTitle(song.title);
+    setArtist(song.artist || '');
+    rememberArt(song.title, song.artist, song.art);
+    if (song.art) setArt(song.art);
+    if (song.apple && !url) setV(song.apple);
+    setFinding(true);
+    const l = await linkFor(song);
+    if (l) setV(l);
+    setFinding(false);
+  };
   return (
-    <Sheet title={isNew ? t('stage.new.title') : t('stage.info.title')} onClose={onClose} dir={dir} t={t} action={{ label: isNew ? t('stage.new.add') : t('stage.listen.save'), onClick: save, disabled: bad || !title.trim() }}>
+    <Sheet title={isNew ? t('stage.new.title') : t('stage.info.title')} onClose={onClose} dir={dir} t={t} action={{ label: isNew ? t('stage.new.add') : t('stage.listen.save'), onClick: save, disabled: bad || !title.trim(), dirty }}>
       <div className="stg-info-head">
         <SongArt url={shownArt} size={88} />
       </div>
@@ -306,22 +323,9 @@ function SongInfoSheet({ name, link, art: keptArt = null, onSave, onClose, dir, 
         placeholder={t('stage.ss.findPh')}
         onChange={setTitle}
         onEnter={save}
-        onPick={async (song) => {
-          setTitle(song.title);
-          setArtist(song.artist || '');
-          rememberArt(song.title, song.artist, song.art);
-          if (song.art) setArt(song.art);
-          if (song.apple && !url) setV(song.apple);
-          setFinding(true);
-          const l = await linkFor(song);
-          if (l) setV(l);
-          setFinding(false);
-        }}
+        onPick={pickSong}
       />
-      <label className="stg-field">
-        <span>{t('stage.info.artist')}</span>
-        <input dir="auto" value={artist} autoComplete="off" onChange={(e) => setArtist(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && save()} />
-      </label>
+      <SongSearchField label={t('stage.info.artist')} value={artist} byArtist onChange={setArtist} onEnter={save} onPick={pickSong} />
       {finding && <p className="stg-ss-note">{t('stage.ss.finding')}</p>}
       <label className="stg-field">
         <span>{t('stage.listen.label')}</span>

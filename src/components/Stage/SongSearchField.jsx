@@ -7,7 +7,7 @@ import { searchSongs } from '../../music/sheets/songSearch';
 // pick from its songs"). iOS search suggestions: rows with the album art,
 // the song and the artist under the field; a tap = onPick(song). Typing on
 // stays plain text, so nothing is forced.
-export function SongSearchField({ label, value, onChange, onPick, placeholder, autoFocus = false, onEnter }) {
+export function SongSearchField({ label, value, onChange, onPick, placeholder, autoFocus = false, onEnter, byArtist = false }) {
   const { t, lang } = useLanguage();
   const [list, setList] = useState([]);
   const [open, setOpen] = useState(false);
@@ -25,7 +25,7 @@ export function SongSearchField({ label, value, onChange, onPick, placeholder, a
     const id = setTimeout(async () => {
       setBusy(true);
       try {
-        const r = await searchSongs(q, lang);
+        const r = await searchSongs(q, lang, { artist: byArtist });
         if (n === seq.current) {
           setList(r);
           setOpen(true);
@@ -37,7 +37,7 @@ export function SongSearchField({ label, value, onChange, onPick, placeholder, a
       }
     }, 320);
     return () => clearTimeout(id);
-  }, [value, lang]);
+  }, [value, lang, byArtist]);
 
   // v1.0.301: the results open under the field — bring all of them into
   // the sheet's view (the sheet scrolls as one; the list has no scroller)

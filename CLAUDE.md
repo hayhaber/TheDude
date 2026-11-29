@@ -4822,3 +4822,16 @@ no tools).
   lifts above it (`html.listen-dock-top`). Playwright (fake YouTube) 1180
   + 390: drag bottom-right -> top-left, fold still works, corner kept
   after reload; smoke 28 + 28.
+- v1.0.303 (user: "Cancel on an empty New Song sheet asks to discard; and
+  typing a band's name should list its songs, like the song field"):
+  (1) StageView `Sheet` takes `action.dirty` (boolean) when the sheet knows
+  its own changes; SongInfoSheet compares title / artist / link / chart
+  files / cover with where they started (`art0`) — untouched or typed and
+  erased = Cancel / outside tap / Escape close at once; a real change still
+  asks. Other form sheets keep the typing-marks-it fallback. (2) The Artist
+  field is a `SongSearchField byArtist`: `searchSongs(q, lang, {artist})`
+  -> `/api/song-search?...&a=1` = iTunes `attribute=artistTerm`, limit 60,
+  up to 25 unique songs; a pick fills song + artist + cover + link (the
+  same `pickSong` as the Song field). Playwright (search mocked) 390 +
+  1180: empty Cancel closes, typed+erased closes, "beatles" in Artist ->
+  its songs, pick fills all, changed Cancel asks. Real iTunes NOT reached.

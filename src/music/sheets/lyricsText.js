@@ -31,12 +31,22 @@ export function isTabLine(line) {
   return /^[a-gA-G][#b]?\s*[|:]{1,2}/.test(s) && (s.match(/-/g) || []).length >= 6 && /^[a-gA-G#b\s|:\-\d~hpbrsxv/\\^().*]+$/.test(s);
 }
 
-/** A line of chords only (tab-site style), outside brackets. */
+// v1.0.306 (user: "Dm   [ A7 ]   Dm" showed as the WORDS "Dm Dm" with A7
+// over them): a chord row may wrap a chord in brackets / parentheses
+// (a passing chord, a repeat). Brackets -> spaces keeps every column; the
+// line counts as chords only when what's left is all chords, so ChordPro
+// lines like "[Am]Hello" and lyrics like "(oh yeah)" are untouched.
+const unwrap = (line) => line.replace(/[[\]()]/g, ' ');
+
+/** A line of chords only (tab-site style), brackets around a chord allowed. */
 function isBareChordLine(line) {
-  if (/\[|\{/.test(line)) return false;
-  const tk = tokensOf(line);
+  if (/\{/.test(line)) return false;
+  const tk = tokensOf(unwrap(line));
   return tk.length > 0 && isChordLine(tk);
 }
+
+/** The chord row with its brackets turned into spaces (columns kept). */
+const chordRow = (line) => (isBareChordLine(line) ? unwrap(line) : line);
 
 /**
  * A chord line above a HEBREW line, both right-aligned (an RTL editor /
@@ -79,7 +89,7 @@ export function mergeChordLines(text) {
   const lines = String(text ?? '').replace(/\r\n?/g, '\n').split('\n');
   const out = [];
   for (let i = 0; i < lines.length; i += 1) {
-    const line = lines[i];
+    const line = chordRow(lines[i]);
     const next = lines[i + 1];
     if (isBareChordLine(line) && next != null && next.trim() && !isBareChordLine(next) && !labelOf(next) && HEBREW.test(next) && !/\[/.test(next) && !isTabLine(next)) {
       out.push(mergeIntoRtl(line, next));
@@ -179,7 +189,7 @@ export function parseLyrics(text) {
       continue;
     }
     if (isBareChordLine(line)) {
-      cur.lines.push({ kind: 'chords', chords: tokensOf(line).filter(isChord) });
+      cur.lines.push({ kind: 'chords', chords: tokensOf(unwrap(line)).filter(isChord) });
       continue;
     }
     const { words, notes } = parseWords(line);

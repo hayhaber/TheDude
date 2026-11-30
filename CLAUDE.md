@@ -4864,3 +4864,14 @@ no tools).
   keyboard) close it; info sheets still close on an outside tap.
   Playwright 390: "Oh My God" at the left edge, the Hebrew title at the
   right; outside tap -> sheet stays, no prompt; smoke 28 + 28.
+- v1.0.306 (user's screenshot: the chord row "Dm   [ A7 ]   Dm" showed in
+  the words view as the WORDS "Dm Dm" with A7 over them): lyricsText.js
+  `isBareChordLine` refused any line holding "[", so a chord row with a
+  bracketed (passing) chord fell through to parseWords. Now `unwrap()`
+  turns [ ] ( ) into spaces (columns kept) and the line is a chord row
+  when what's left is all chords; `chordRow()` feeds the unwrapped row to
+  mergeChordLines (Latin + Hebrew), chord-only rows list the bare names.
+  ChordPro "[Am]Hello", lyrics "(oh yeah)" and labels "[Chorus]" are
+  unchanged. Node check: the user's chorus -> "[Dm]No sign of love
+  [A7]behind [Dm]the tears"; "(G) (C)" / "Dm (A7) Dm" -> chord rows;
+  Hebrew line under "Dm [A7]" merged RTL. Smoke 28 + 28.

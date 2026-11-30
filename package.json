@@ -1,7 +1,7 @@
 {
   "name": "chord-progression",
   "private": true,
-  "version": "1.0.309",
+  "version": "1.0.310",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -17,6 +17,7 @@
     "@supabase/supabase-js": "^2.118.0",
     "@tonejs/midi": "^2.0.28",
     "@vercel/blob": "^2.8.0",
+    "nodemailer": "^10.6.2",
     "pdfjs-dist": "^6.2.108",
     "pitchy": "^4.1.0",
     "qrcode-generator": "^1.4.4",

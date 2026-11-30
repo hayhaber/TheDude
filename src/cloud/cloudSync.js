@@ -168,6 +168,13 @@ function schedulePush() {
 async function link(session) {
   const user = session.user;
   setLink({ userId: user.id, email: user.email, lastPull: null, linkedAt: new Date().toISOString() });
+  // A NEW account tells the app's owner (the server decides; an old account
+  // signing in on another device sends nothing). Never waits, never fails.
+  try {
+    fetch('/api/notify-signup', { method: 'POST', headers: { authorization: 'Bearer ' + session.access_token } }).catch(() => {});
+  } catch {
+    /* ignore */
+  }
   setCloudState({ status: 'syncing', email: user.email });
   const remote = (await pullSince(null)).filter((r) => isSyncedKey(r.key));
   const local = localSyncedKeys();

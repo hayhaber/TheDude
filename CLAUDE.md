@@ -4919,3 +4919,17 @@ no tools).
   (gate; offline -> home; online -> gate; sign-in -> home; reload stays
   in), welcome sign-in -> questions; smoke 28 + 28. Real Supabase NOT
   exercised here.
+- SIGN-UP NOTIFICATION (v1.0.310; user: "an alert or email when someone
+  registers"): `api/notify-signup.js` (Vercel). cloudSync `link()` fires a
+  POST with the session's token (fire-and-forget); the server checks the
+  user via /auth/v1/user and sends ONLY when the account was created in
+  the last 2 h (another device signing in stays quiet; a warm instance
+  also drops a repeat of the same user). Email via Gmail SMTP (nodemailer,
+  smtp.gmail.com:465): env SMTP_PASS (a Gmail app password the USER makes
+  for dudestar365@gmail.com), SMTP_USER (default that address), NOTIFY_TO
+  (default the sender); push via env NOTIFY_NTFY_TOPIC (ntfy.sh topic ->
+  the ntfy app on the phone). No env = nothing sent. GET = {email, push}
+  set up. Body: email, name (Google), Google / email, time (Israel),
+  device language. Unit check with stubbed fetch: 401 without token, new
+  user = sent once, old user = 'existing'. Real Gmail / ntfy NOT reached
+  from here. All users are also listed in Supabase › Authentication › Users.

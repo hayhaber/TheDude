@@ -120,6 +120,7 @@ import { exerciseById } from './music/bass/bassPractice';
 import { forYou, studentLevel, itemFor } from './components/PracticeView/practiceLibrary';
 import { registerLauncher, setPendingMinuteChanges } from './coach/launchBus';
 import { Onboarding } from './components/Onboarding/Onboarding';
+import { AccountGate, useNeedsAccount } from './cloud/AccountGate';
 import { homeCardFor, loadOnboarding, needsOnboarding } from './onboarding/onboardingState';
 import { getTeacher, pianoTeacherStore } from './teacher/teacherState';
 import { nextPianoLesson } from './teacher/pianoTeacher';
@@ -189,6 +190,9 @@ function App() {
   const [homeCard, setHomeCard] = useState(() => homeCardFor(loadOnboarding()));
   // First run (once per profile): Onboarding replaces everything until done.
   const [onboarding, setOnboarding] = useState(() => needsOnboarding());
+  // Registration is required (v1.0.309): no account on this profile = the
+  // account screen in place of the app (cloud/AccountGate.jsx).
+  const needsAccount = useNeedsAccount();
   useEffect(() => {
     if (onboarding || joinOpenedRef.current || !pendingJoinCode()) return;
     joinOpenedRef.current = true;
@@ -2399,6 +2403,8 @@ function App() {
       />
     );
   }
+
+  if (needsAccount) return <AccountGate />;
 
   if (songwriter) {
     return (

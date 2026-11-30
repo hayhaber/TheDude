@@ -15,16 +15,16 @@ const Mail = () => (
 
 const HE = {
   title: 'מדיניות פרטיות',
-  updated: 'עודכן לאחרונה: 28 בנובמבר 2026',
+  updated: 'עודכן לאחרונה: 30 בנובמבר 2026',
   back: 'חזרה',
   sections: [
     ['1. מי אנחנו', <>DudeStar (״האפליקציה״) היא אפליקציית אינטרנט ללימוד ולתרגול נגינה ושירה, בכתובת <bdi className="privacy-ltr">the-dude.vercel.app</bdi>. בכל נושא אפשר לפנות אלינו בכתובת <Mail />.</>],
-    ['2. שימוש בלי חשבון', 'אפשר להשתמש באפליקציה בלי להירשם. במצב הזה ההגדרות, ההתקדמות, התוצאות וההקלטות נשמרים רק בדפדפן שבמכשיר שלך, ואינם נשלחים אלינו.'],
+    ['2. הרשמה', 'השימוש באפליקציה מחייב פתיחת חשבון — באימייל או בכניסה עם ⁦Google⁩. ההרשמה מתבקשת בסוף שאלות הפתיחה; עד אז התשובות נשמרות רק בדפדפן שבמכשיר שלך. מה שנשמר בחשבון מפורט בסעיף 4.'],
     ['3. המיקרופון', 'תכונות כמו הטיונר, תרגילי השירה, זיהוי האקורדים וההקלטה משתמשות במיקרופון רק לאחר שתאשר זאת בדפדפן. הצליל מעובד במכשיר שלך בלבד — איננו מעלים אותו לשרת ואיננו שומרים אותו. הקלטות שתבחר לשמור נשמרות במכשיר שלך בלבד.'],
     [
       '4. חשבון וסנכרון בין מכשירים',
       <>
-        <p>פתיחת חשבון היא רשות, והיא מאפשרת להשתמש באותם נתונים בטלפון, בטאבלט ובמחשב. אם תפתח חשבון, יישמרו:</p>
+        <p>החשבון מאפשר גם להשתמש באותם נתונים בטלפון, בטאבלט ובמחשב. בחשבון יישמרו:</p>
         <ul>
           <li>
             <b>פרטי החשבון:</b> כתובת האימייל; אם נכנסת עם ⁦Google⁩ — גם השם ותמונת הפרופיל ש־⁦Google⁩ מעבירה; אם נרשמת עם סיסמה — הסיסמה נשמרת בצורה מוצפנת חד־כיוונית בלבד, ואיננו יכולים לראות אותה.
@@ -66,23 +66,23 @@ const HE = {
     ['6. כמה זמן נשמר המידע, ואיך מוחקים', 'המידע נשמר כל עוד החשבון קיים. אפשר למחוק את החשבון בכל עת: הגדרות ← ״החשבון שלך״ ← ״מחיקת החשבון״. המחיקה מסירה מיד מהשרת את החשבון ואת כל הנתונים המסונכרנים; עותקי גיבוי אצל ספק האחסון, אם קיימים, נמחקים במחזור הגיבוי הרגיל שלו. הנתונים שבמכשיר שלך נשארים בו עד שתמחק אותם.'],
     ['7. הזכויות שלך', <>אתה רשאי לעיין במידע שנשמר עליך, לבקש לתקנו ולבקש למחקו — לפי חוק הגנת הפרטיות, התשמ״א־1981, ולמשתמשים באיחוד האירופי גם לפי ה־⁦GDPR⁩. פניות: <Mail />.</>],
     ['8. אבטחה', 'התקשורת עם האפליקציה מוצפנת (⁦HTTPS⁩), ובשרת כל משתמש יכול לגשת רק לנתונים שלו. אף מערכת אינה חסינה לחלוטין, ולכן מומלץ לבחור סיסמה שאינך משתמש בה במקום אחר.'],
-    ['9. קטינים', 'השימוש באפליקציה בלי חשבון פתוח לכולם. פתיחת חשבון על ידי קטין (מתחת לגיל 18) — בהסכמת הורה.'],
+    ['9. קטינים', 'קטין (מתחת לגיל 18) רשאי לפתוח חשבון ולהשתמש באפליקציה בהסכמת הורה.'],
     ['10. שינויים במדיניות', 'עדכונים למדיניות יפורסמו בדף זה, עם תאריך העדכון.'],
   ],
 };
 
 const EN = {
   title: 'Privacy Policy',
-  updated: 'Last updated: 28 November 2026',
+  updated: 'Last updated: 30 November 2026',
   back: 'Back',
   sections: [
     ['1. Who we are', <>DudeStar (“the app”) is a web app for learning and practising music, at the-dude.vercel.app. For any matter, contact us at <Mail />.</>],
-    ['2. Using the app without an account', 'You can use the app without signing up. In that case your settings, progress, results and recordings stay only in the browser on your device and are not sent to us.'],
+    ['2. Registration', 'Using the app requires an account — with your email or by signing in with Google. You are asked to register at the end of the first-run questions; until then your answers stay only in the browser on your device. What the account stores is listed in section 4.'],
     ['3. Microphone', 'The tuner, singing exercises, chord detection and recorder use the microphone only after you allow it in your browser. Audio is processed on your device only — we do not upload or store it. Recordings you choose to save stay on your device.'],
     [
       '4. Account and sync',
       <>
-        <p>An account is optional; it lets you use the same data on your phone, tablet and computer. If you create one, we store:</p>
+        <p>The account also lets you use the same data on your phone, tablet and computer. In it we store:</p>
         <ul>
           <li>
             <b>Account details:</b> your email address; with Google sign-in also the name and profile picture Google provides; with a password, only a one-way hash of it — we cannot see it.
@@ -124,7 +124,7 @@ const EN = {
     ['6. Retention and deletion', 'Data is kept as long as your account exists. You can delete your account at any time in Settings → “Your account” → “Delete account”. This immediately removes the account and all synced data from our server; backup copies held by the hosting provider, if any, are removed in its normal backup cycle. Data on your device stays there until you remove it.'],
     ['7. Your rights', <>You may access the data we hold about you and ask us to correct or delete it — under Israel’s Protection of Privacy Law, 5741-1981, and, for users in the EU, the GDPR. Contact: <Mail />.</>],
     ['8. Security', 'Communication with the app is encrypted (HTTPS), and on the server each user can access only their own data. No system is completely secure, so use a password you don’t use anywhere else.'],
-    ['9. Minors', 'Anyone may use the app without an account. A minor (under 18) may create an account with a parent’s consent.'],
+    ['9. Minors', 'A minor (under 18) may create an account and use the app with a parent’s consent.'],
     ['10. Changes', 'Updates to this policy will be posted on this page with the date of the update.'],
   ],
 };

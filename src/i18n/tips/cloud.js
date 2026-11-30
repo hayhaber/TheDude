@@ -2,6 +2,15 @@
 // Hebrew lines isolate Latin words (⁦…⁩) so bidi doesn't scramble them.
 export const TIPS_CLOUD = {
   en: {
+    'gate.newTitle': 'Create your account',
+    'gate.newLead': 'Your plan is ready. One account keeps your progress, songs and settings safe — on every device. Sign in, or open an account with your email.',
+    'gate.title': 'Sign in to continue',
+    'gate.lead': 'DudeStar now works with an account. Sign in, or open one with your email — everything already on this device moves into it.',
+    'gate.againTitle': 'Sign in again',
+    'gate.signingIn': 'Signing you in…',
+    'gate.have': 'Already have an account? Sign in',
+    'gate.signinTitle': 'Sign in',
+    'gate.signinLead': 'Sign in with your email or Google — your progress and settings come back to this device.',
     'err.title': 'Something went wrong',
     'err.text': 'This screen couldn’t open. Reload to go on — and if it happens again, send the report so it can be fixed.',
     'err.reload': 'Reload',
@@ -114,6 +123,15 @@ export const TIPS_CLOUD = {
     'cloud.err.generic': 'Something went wrong. Try again.',
   },
   he: {
+    'gate.newTitle': 'פתיחת חשבון',
+    'gate.newLead': 'התוכנית שלך מוכנה. חשבון אחד שומר את ההתקדמות, השירים וההגדרות שלך — בכל המכשירים. התחבר, או פתח חשבון עם האימייל שלך.',
+    'gate.title': 'התחברות להמשך',
+    'gate.lead': '⁦DudeStar⁩ עובדת עכשיו עם חשבון. התחבר, או פתח חשבון עם האימייל שלך — כל מה שכבר שמור במכשיר הזה יעבור אליו.',
+    'gate.againTitle': 'התחברות מחדש',
+    'gate.signingIn': 'מתחברים…',
+    'gate.have': 'כבר יש לך חשבון? התחברות',
+    'gate.signinTitle': 'התחברות',
+    'gate.signinLead': 'התחבר עם האימייל או עם ⁦Google⁩ — ההתקדמות וההגדרות שלך יחזרו למכשיר הזה.',
     'err.title': 'משהו השתבש',
     'err.text': 'המסך הזה לא נפתח. טוענים מחדש כדי להמשיך — ואם זה חוזר, שולחים את הדוח כדי שיתוקן.',
     'err.reload': 'טעינה',

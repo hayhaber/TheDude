@@ -1,7 +1,7 @@
 // First run, once per profile: name + language, instrument, level, goals,
 // and (guitarists who already play) a short mic check of the chords they
 // know. Ends on one clear next step. Answers: onboarding/onboardingState.js.
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { AppLogo } from '../AppLogo/AppLogo';
 import { activeProfile, renameProfile } from '../../profile/profileStorage';
@@ -15,6 +15,7 @@ import '../ModeToggle/ModeToggle.css';
 import '../Teacher/Teacher.css';
 import './Onboarding.css';
 import { Select } from '../ui/Select';
+import { AccountPanel, useLinked } from '../../cloud/AccountGate';
 
 const ART = {
   guitar: '/home/guitar-lp2.webp',
@@ -33,6 +34,13 @@ export function Onboarding({ onDone }) {
   const [checking, setChecking] = useState(null); // chord being checked
   const [result, setResult] = useState(null); // after finish: {lesson}
   const set = (patch) => setA((x) => ({ ...x, ...patch }));
+  // Registration is required (v1.0.309): the first run ends with the
+  // account step, once the answers are in (or from "Already have an
+  // account?" on the first screen). Linked -> on to the plan / questions.
+  const linked = useLinked();
+  useEffect(() => {
+    if (step === 'account' && linked) setStep(result ? 'done' : 'instrument');
+  }, [step, linked, result]);
   const tx = (x) => (x ? x[lang] ?? x.en : '');
 
   // Guitar: a few chords -> show them to the mic; already plays songs -> say
@@ -63,7 +71,7 @@ export function Onboarding({ onDone }) {
       // a beginner to the first lesson.
       setResult({ lesson: v.level !== 'songs' && lesson?.steps ? lesson : null, plan: v.coachGoal ? goalByKey(v.coachGoal) : null });
     } else setResult({});
-    setStep('done');
+    setStep(linked ? 'done' : 'account');
   };
 
   const next = () => {
@@ -103,6 +111,11 @@ export function Onboarding({ onDone }) {
             </button>
           </div>
         </div>
+        {!linked && (
+          <button type="button" className="onb-signin" onClick={() => setStep('account')}>
+            {t('gate.have')}
+          </button>
+        )}
       </>
     );
   } else if (step === 'instrument') {
@@ -232,6 +245,8 @@ export function Onboarding({ onDone }) {
         {a.heard.length > 0 && <p className="onb-heard">{t('onb.check.heard', { n: a.heard.length })}</p>}
       </>
     );
+  } else if (step === 'account') {
+    body = <AccountPanel kind={result ? 'new' : 'signin'} />;
   } else if (step === 'done') {
     const isGuitar = a.instrument === 'guitar';
     const lesson = result?.lesson;
@@ -271,7 +286,7 @@ export function Onboarding({ onDone }) {
   return (
     <div className="onb" dir={dir}>
       <div className="onb-card">
-        {step !== 'done' && (
+        {step !== 'done' && step !== 'account' && (
           <div className="onb-top">
             <div className="onb-dots" aria-hidden="true">
               {steps.map((s, i) => (
@@ -287,7 +302,13 @@ export function Onboarding({ onDone }) {
           {body}
         </div>
         <div className="onb-actions">
-          {step === 'done' ? (
+          {step === 'account' ? (
+            result ? null : (
+              <button type="button" className="onb-btn is-quiet" onClick={() => setStep('welcome')}>
+                {t('onb.back')}
+              </button>
+            )
+          ) : step === 'done' ? (
             <>
               <button type="button" className="onb-btn is-quiet" onClick={() => onDone({ action: 'home', card })}>
                 {t('onb.home')}

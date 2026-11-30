@@ -4889,3 +4889,33 @@ no tools).
   Tempo-only pill = not a button target any more. Playwright 390 HE +
   1180 EN: open 157 / 134 px, outside -> folded with bars kept, Edit ->
   details.
+- REQUIRED ACCOUNT (v1.0.309, 2026-11-30; user: "everyone who wants to use
+  the app must register" — a step toward a commercial app; his answers:
+  at the END of the first run (Claude's recommendation, Apple's "ask once
+  there's a reason"), and existing users / every local profile too).
+  `cloud/AccountGate.jsx`: `useLinked()` (= getLink() && status !=
+  'signedOut'; offline / a sync error still count), `useNeedsAccount()`
+  (not linked AND online AND not the test key), `AccountPanel kind`
+  ('new' / 'signin' / 'existing'; expired = "Sign in again" + the old
+  email; a returning Google redirect = "Signing you in…" spinner): logo,
+  centred title + lead, the existing EmailAuth form (Continue = one
+  full-width 50 px primary), Google / the in-app-browser note, privacy
+  link. Onboarding: finish() -> step 'account' (no Skip, no dots) unless
+  already linked; linked -> 'done'; the welcome screen has "Already have
+  an account? Sign in" -> the same step (kind 'signin'), linked -> on to
+  the questions (link() may reload with the account's data). App: right
+  after the onboarding return, `if (needsAccount) return <AccountGate />`
+  (full screen `.onb.acct-gate`, ProfileChip in the corner to switch /
+  add a profile; boots the sync module). Sign out / delete account =
+  the gate again. OFFLINE = no gate (no one can sign up offline; a
+  musician at a gig must reach his charts) — it returns once online. The
+  gate is UI only (PWA, data on the device): anything paid later must be
+  checked on the server. Test bypass: device key `dudestar-gate-off` =
+  '1' (smoke test sets it after checking that a fresh profile meets the
+  gate). Privacy page sections 2 / 4 / 9 rewritten (account required;
+  minors with a parent's consent; 30 Nov 2026). Strings `gate.*`
+  (tips/cloud.js). Playwright fake Supabase: new user HE 390 (questions
+  -> account step -> password sign-in -> done screen), existing EN 1180
+  (gate; offline -> home; online -> gate; sign-in -> home; reload stays
+  in), welcome sign-in -> questions; smoke 28 + 28. Real Supabase NOT
+  exercised here.

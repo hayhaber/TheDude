@@ -38,6 +38,12 @@ async function run({ width, height, lang }) {
   const skip = page.getByRole('button', { name: /^(skip|דלג|דילוג)/i });
   if (await skip.count()) await skip.first().click();
   await page.waitForTimeout(800);
+  // Registration is required (v1.0.309): a fresh profile must meet the
+  // account gate; then the test lets itself in (dudestar-gate-off).
+  if (!(await page.locator('.acct-gate').count())) problems.push('start: no account gate after the first run');
+  await page.evaluate(() => localStorage.setItem('dudestar-gate-off', '1'));
+  await page.reload();
+  await page.waitForTimeout(1200);
 
   const titles = [];
   let screens = 0;

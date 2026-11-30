@@ -920,8 +920,55 @@ button.stage-perf-title:active { background: rgba(255, 255, 255, 0.08); }
   font: inherit;
   font-size: 14px;
   text-align: justify;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  transition: opacity var(--dur-fast, 0.18s) ease, transform var(--dur-fast, 0.18s) ease,
+    border-radius var(--dur-pop, 0.3s) var(--ease-ios, ease);
+}
+/* v1.0.308: the pill opens IN PLACE to the whole note (a notification
+   expanding), Edit at its foot; no settings sheet for reading a note. */
+.stage-note-main {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
   cursor: pointer;
-  transition: opacity var(--dur-fast, 0.18s) ease, transform var(--dur-fast, 0.18s) ease;
+  text-align: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.stage-note.is-open {
+  border-radius: 20px;
+  padding: 12px 16px 6px;
+}
+.stage-note.is-open .stage-note-main { align-items: flex-start; }
+.stage-note.is-open .stage-note-text {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow-y: auto;
+  max-height: 42dvh;
+  white-space: pre-wrap;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.stage-note-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+  border-top: 0.5px solid rgba(255, 255, 255, 0.16);
+}
+.stage-note-edit {
+  all: unset;
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #64a8ff;
 }
 .stage-perf.is-bare .stage-note {
   opacity: 0;

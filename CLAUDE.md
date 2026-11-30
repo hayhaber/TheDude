@@ -4879,3 +4879,13 @@ no tools).
   words view chords (over words + chord rows) 0.5 -> 0.6 of the lyric size,
   min 14 -> 16 px (phone ~14 -> ~16, iPad / computer 20 -> 24 px) — read at
   a glance from a music stand, still clearly secondary to the words.
+- v1.0.308 (user: a tap on the stage-notes pill under the title opened
+  the whole song-details sheet — "show only the notes"): the pill
+  (`.stage-note`, Performer) opens IN PLACE like an expanding
+  notification: the whole note (pre-wrap, 16 px, scrolls past 42dvh) +
+  one quiet "Edit" at its foot (that alone opens the details sheet);
+  tap the pill again / outside / Escape folds it — the outside tap does
+  NOT also toggle the controls (swallowTapRef); a new song folds it.
+  Tempo-only pill = not a button target any more. Playwright 390 HE +
+  1180 EN: open 157 / 134 px, outside -> folded with bars kept, Edit ->
+  details.

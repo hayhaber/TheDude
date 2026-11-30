@@ -691,6 +691,23 @@ export function Performer({ songs: initialSongs, startAt = 0, onClose, onReorder
   }, [listOpen]);
   useEffect(() => setListOpen(false), [song]);
 
+  // ---- stage notes pill (v1.0.308): a tap opens the notes IN PLACE ----
+  const [noteOpen, setNoteOpen] = useState(false);
+  const noteRef = useRef(null);
+  useEffect(() => setNoteOpen(false), [song]);
+  useEffect(() => {
+    if (!noteOpen) return undefined;
+    const away = (e) => {
+      if (noteRef.current?.contains(e.target)) return;
+      swallowTapRef.current = performance.now(); // this tap only folds the notes
+      setNoteOpen(false);
+    };
+    const esc = (e) => { if (e.key === 'Escape') { e.stopPropagation(); setNoteOpen(false); } };
+    window.addEventListener('pointerdown', away, true);
+    window.addEventListener('keydown', esc, true);
+    return () => { window.removeEventListener('pointerdown', away, true); window.removeEventListener('keydown', esc, true); };
+  }, [noteOpen]);
+
   // ---- reorder (v1.0.189): drag a row by its grip ----
   const [dragId, setDragId] = useState(null);
   const reorderRef = useRef(onReorder);
@@ -1655,15 +1672,34 @@ export function Performer({ songs: initialSongs, startAt = 0, onClose, onReorder
       </header>
 
       {(bpm || note) && (
-        <button type="button" className="stage-note glass" onClick={() => setDetails(true)} dir={dir}>
-          {bpm && (
-            <span className="stage-note-bpm">
-              <span className={'stage-beat' + (playing || count != null ? ' is-on' : '')} style={{ animationDuration: `${60 / bpm}s` }} aria-hidden="true" />
-              {bpm}
-            </span>
+        <div ref={noteRef} className={'stage-note glass' + (noteOpen ? ' is-open' : '')} dir={dir}>
+          <button
+            type="button"
+            className="stage-note-main"
+            onClick={() => note && setNoteOpen((v) => !v)}
+            aria-expanded={note ? noteOpen : undefined}
+            aria-label={note ? t('stage.notes') : undefined}
+          >
+            {bpm && (
+              <span className="stage-note-bpm">
+                <span className={'stage-beat' + (playing || count != null ? ' is-on' : '')} style={{ animationDuration: `${60 / bpm}s` }} aria-hidden="true" />
+                {bpm}
+              </span>
+            )}
+            {note && <span className="stage-note-text" dir="auto">{note}</span>}
+          </button>
+          {noteOpen && note && (
+            <div className="stage-note-foot">
+              <button
+                type="button"
+                className="stage-note-edit"
+                onClick={() => { setNoteOpen(false); setDetails(true); }}
+              >
+                {t('stage.edit')}
+              </button>
+            </div>
           )}
-          {note && <span className="stage-note-text" dir="auto">{note}</span>}
-        </button>
+        </div>
       )}
 
       {count != null && (

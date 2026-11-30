@@ -1625,14 +1625,14 @@ button.stage-perf-title:active { background: rgba(255, 255, 255, 0.08); }
   align-items: flex-start;
 }
 .stage-w-chord {
-  font-size: max(14px, calc(var(--w-size) * 0.5));
+  font-size: max(16px, calc(var(--w-size) * 0.6));
   font-weight: 700;
   line-height: 1.15;
   color: #64a8ff;
   unicode-bidi: isolate;
 }
 .stage-w-chordrow {
-  font-size: max(14px, calc(var(--w-size) * 0.5));
+  font-size: max(16px, calc(var(--w-size) * 0.6));
   color: #64a8ff;
   white-space: pre-wrap;
 }

@@ -4875,3 +4875,7 @@ no tools).
   unchanged. Node check: the user's chorus -> "[Dm]No sign of love
   [A7]behind [Dm]the tears"; "(G) (C)" / "Dm (A7) Dm" -> chord rows;
   Hebrew line under "Dm [A7]" merged RTL. Smoke 28 + 28.
+- v1.0.307 (user: "enlarge the chords one step?" -> yes): the Performer's
+  words view chords (over words + chord rows) 0.5 -> 0.6 of the lyric size,
+  min 14 -> 16 px (phone ~14 -> ~16, iPad / computer 20 -> 24 px) — read at
+  a glance from a music stand, still clearly secondary to the words.

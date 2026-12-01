@@ -4959,3 +4959,6 @@ no tools).
   `onb.level.textMany`, `onb.main.*`, `onb.instrument.text`. Playwright
   390 HE (guitar + singing + piano, singing first) + 1180 EN (bass +
   guitar): stores written per instrument, no errors; smoke 28 + 28.
+- v1.0.313 (user's wording): the Hebrew welcome text = "מורה ששומע איך
+  אתם מנגנים, כלים שמקדמים את התרגול שלכם, ניהול ללהקה, אולפן הקלטות
+  ועוד. עונים על כמה שאלות קצרות — דקה אחת ויוצאים לדרך." (plural "you").

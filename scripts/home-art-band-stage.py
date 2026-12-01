@@ -12,9 +12,11 @@ a = np.asarray(im).astype(np.float32)
 h, w, _ = a.shape
 # 1) the screen header's garbled Hebrew -> the bar's own colour (icon kept)
 x0, x1, y0, y1 = 683, 741, 221, 240
+import os
+FIX_HEADER = os.environ.get('FIX_HEADER', '1') == '1'
 top = a[219, x0:x1].copy(); bot = a[240, x0:x1].copy()
 med = np.median(np.concatenate([top, bot]), axis=0)
-for y in range(y0, y1):
+for y in (range(y0, y1) if FIX_HEADER else ()):
     t = (y - y0) / (y1 - y0)
     a[y, x0:x1] = med * 0.85 + (top * (1 - t) + bot * t) * 0.15
 # 2) background: flood from the border over light, low-colour pixels

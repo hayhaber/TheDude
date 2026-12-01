@@ -4990,3 +4990,8 @@ no tools).
   objects), faded in over the picture's top 22 %; shadows (black alpha) only
   on the floor (y >= 600). Light card ≈ the original cream cone, dark card =
   a soft spotlight. Checked 390 light + 1180 dark.
+- v1.0.317: the user's re-edited picture (his AI tool, from Claude's
+  prompt: lyrics + blue chords on the iPad, no garbled header text) ->
+  `public/home/band-stage3.webp` (900x823), same script with
+  FIX_HEADER=0 (`FIX_HEADER=0 python3 -I scripts/home-art-band-stage.py
+  <src> <out>`). Checked light + dark, 390 + 1180.

@@ -122,7 +122,7 @@ export function Onboarding({ onDone }) {
         <p className="onb-lead">{t('onb.welcome.text')}</p>
         <label className="onb-field">
           <span>{t('onb.welcome.name')}</span>
-          <input type="text" dir="auto" value={name} maxLength={40} placeholder={t('onb.welcome.namePh')} onChange={(e) => setName(e.target.value)} />
+          <input type="text" dir={dir} value={name} maxLength={40} placeholder={t('onb.welcome.namePh')} onChange={(e) => setName(e.target.value)} />
         </label>
         <div className="onb-field">
           <span>{t('languageToggle.label')}</span>

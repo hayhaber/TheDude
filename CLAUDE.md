@@ -4962,3 +4962,9 @@ no tools).
 - v1.0.313 (user's wording): the Hebrew welcome text = "מורה ששומע איך
   אתם מנגנים, כלים שמקדמים את התרגול שלכם, ניהול ללהקה, אולפן הקלטות
   ועוד. עונים על כמה שאלות קצרות — דקה אחת ויוצאים לדרך." (plural "you").
+- v1.0.314 (user: "keep the English, change only the Hebrew; right-align
+  the name field in Hebrew"): the whole first run + account step speak
+  Hebrew in the PLURAL ("אתם / שלכם / בחרו / הקישו"; buttons דילוג /
+  התחלה) — onb.* + gate.*; first-person answers ("אני יודע…") unchanged.
+  The name field's dir = the language (was auto: the empty field sat
+  left in Hebrew). English untouched.

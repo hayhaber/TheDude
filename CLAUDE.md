@@ -126,6 +126,9 @@ new or touched, follows Apple's HIG thinking (clarity, deference, one
 primary action that doesn't shout, quiet secondary ones, system colours,
 SF-like type scale, 44 pt targets) and uses the Liquid Glass bubbles
 (rule 11) wherever a control floats over content. No need to ask him.
+2026-12-01, again: in every operation / interface question ALWAYS pick
+Apple's own solution (how iOS behaves), never a hint or explanation that
+patches an unclear design.
 
 **14. Real teaching method** (user's rule 2026-11-07): the learning path
 is structured the way a certified, expert music teacher teaches —
@@ -5012,3 +5015,15 @@ no tools).
   the stand's foot keeps the old fade). Same look on the light card,
   solid on the dark one. Refs updated (instrumentArt, Onboarding,
   index.html preload, vite globPatterns).
+- CONTROLS HIDE BY THEMSELVES (v1.0.322; user asked for a full-screen
+  chart view; Claude first offered a first-visit hint -> user: "a hint
+  isn't logical, the system must be intuitive — what would Apple do?"):
+  the Performer's top bar + control bubble fade out 3 s after the last
+  touch while the song runs (scroll or play-along) — iOS video player /
+  Music lyrics. A tap on the chart brings them back (and they fade again);
+  a touch / key on the controls themselves restarts the 3 s; stopping,
+  the end of a song, the setlist / details / notes sheet, a chord picture
+  or tap-sync keep them up. The folded bubble and the YouTube dock stay
+  (as before). Performer `poke` + `held` effects. Playwright 390 EN:
+  open = shown, playing 3.6 s = hidden, tap = shown, +3.8 s = hidden,
+  pause = shown and stays.

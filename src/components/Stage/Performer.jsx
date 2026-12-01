@@ -751,6 +751,35 @@ export function Performer({ songs: initialSongs, startAt = 0, onClose, onReorder
     window.addEventListener('pointercancel', up);
   };
 
+  // ---- controls hide by themselves while the song runs (v1.0.322, the
+  // way iOS's video player and Music's lyrics do): 3 s after the last
+  // touch they fade; a tap on the chart brings them back; stopping, the
+  // end of a song or any open sheet keeps them up. ----
+  const [poke, setPoke] = useState(0);
+  const held = listOpen || details || noteOpen || !!chordPop || !!tap;
+  useEffect(() => {
+    if (!playing || held) setChrome(true);
+  }, [playing, held]);
+  useEffect(() => {
+    if (!playing || held || !chrome) return undefined;
+    const id = setTimeout(() => setChrome(false), 3000);
+    return () => clearTimeout(id);
+  }, [playing, held, chrome, poke]);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return undefined;
+    // a touch on the controls themselves keeps them up a while longer
+    const bump = (e) => {
+      if (e.target?.closest?.('.stage-perf-top, .stage-perf-bar, .stage-note')) setPoke((n) => n + 1);
+    };
+    root.addEventListener('pointerdown', bump, true);
+    root.addEventListener('keydown', bump, true);
+    return () => {
+      root.removeEventListener('pointerdown', bump, true);
+      root.removeEventListener('keydown', bump, true);
+    };
+  }, [!!song]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // ---- count-in (v1.0.189): one bar at the song's tempo, then the scroll ----
   const [count, setCount] = useState(null); // the beat shown (1..4) or null
   const countRef = useRef(null); // {timers}

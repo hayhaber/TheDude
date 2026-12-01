@@ -5001,3 +5001,4 @@ no tools).
   COACH_STYLE keeps its mapping so old answers still work.
 - v1.0.319 (user): Band card + Band screen Hebrew text "צ׳ארטים או מילים"
   -> "צ׳ארטים ומילים" (home.stage.desc, stage.subtitle).
+- v1.0.320 (user): Band card Hebrew "… ברשימות. נגנו לבד או עם הלהקה."

@@ -1143,7 +1143,7 @@ export const TIPS_STAGE = {
     'stage.start.hear': 'השמע',
     'stage.start.moved': 'בסולם המוזז: {note}',
     'home.stage.title': 'להקה',
-    'home.stage.desc': 'השירים שלך להופעה — צ׳ארטים ומילים, ברשימות. לבד או עם הלהקה.',
+    'home.stage.desc': 'השירים שלך להופעה — צ׳ארטים ומילים, ברשימות. נגנו לבד או עם הלהקה.',
     'stage.nav.sets': 'רשימות',
     'stage.nav.songs': 'שירים',
     'stage.nav.band': 'חברים',

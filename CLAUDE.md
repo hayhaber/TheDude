@@ -4995,3 +4995,7 @@ no tools).
   `public/home/band-stage3.webp` (900x823), same script with
   FIX_HEADER=0 (`FIX_HEADER=0 python3 -I scripts/home-art-band-stage.py
   <src> <out>`). Checked light + dark, 390 + 1180.
+- v1.0.318 (user: "Israeli isn't a playing style — only the language
+  differs"): 'israeli' left the style chips of the first run (STYLES in
+  onboardingState) and the teacher's "about you" (TeacherView STYLES).
+  COACH_STYLE keeps its mapping so old answers still work.

@@ -30,7 +30,7 @@ export const GOALS_PLAYER = ['barre', 'solo', 'blues', 'rhythm', 'speed', 'bends
 /** "What do you already play?" (guitar, plays songs) — said, not measured. */
 export const KNOW = ['open', 'strum', 'barre', 'penta', 'solo', 'tab'];
 export const goalsFor = (instrument, level) => (instrument === 'guitar' && level === 'songs' ? GOALS_PLAYER : GOALS[instrument] ?? GOALS.guitar);
-export const STYLES = ['pop', 'rock', 'blues', 'country', 'israeli', 'folk', 'jazz', 'metal'];
+export const STYLES = ['pop', 'rock', 'blues', 'country', 'folk', 'jazz', 'metal'];
 export const MINUTES = [10, 15, 20, 25, 30, 45, 60];
 /** Open chords a guitarist can show in the check (teacher skills chord-<X>). */
 export const CHECK_CHORDS = ['D', 'A', 'E', 'Em', 'Am', 'G', 'C'];

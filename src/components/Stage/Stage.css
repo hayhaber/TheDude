@@ -3254,3 +3254,14 @@ html.has-stage-perf.has-listen-dock.listen-dock-top .stage-endcard {
 @media (prefers-reduced-motion: reduce) {
   .stg-dock.is-dragging { scale: none; }
 }
+
+/* v1.0.323 — the player moves out of the controls' way like iOS Picture
+   in Picture: when the control bubble hides (full bar, not the folded
+   one) a bottom player slides down to the edge, and back up with it */
+html .stg-dock { transition: bottom 0.42s var(--ease-ios, cubic-bezier(0.32, 0.72, 0, 1)); }
+html.has-stage-perf.stage-perf-bare .stg-dock:not(.at-top) {
+  bottom: calc(env(safe-area-inset-bottom) + 12px);
+}
+@media (prefers-reduced-motion: reduce) {
+  html .stg-dock { transition: none; }
+}

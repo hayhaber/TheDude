@@ -756,6 +756,13 @@ export function Performer({ songs: initialSongs, startAt = 0, onClose, onReorder
   // touch they fade; a tap on the chart brings them back; stopping, the
   // end of a song or any open sheet keeps them up. ----
   const [poke, setPoke] = useState(0);
+  // the listening player follows the controls: down to the edge while the
+  // control bubble is hidden, back above it when it returns (v1.0.323)
+  useEffect(() => {
+    const html = document.documentElement;
+    html.classList.toggle('stage-perf-bare', !chrome && !mini);
+    return () => html.classList.remove('stage-perf-bare');
+  }, [chrome, mini]);
   const held = listOpen || details || noteOpen || !!chordPop || !!tap;
   useEffect(() => {
     if (!playing || held) setChrome(true);

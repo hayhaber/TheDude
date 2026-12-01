@@ -63,7 +63,7 @@ export function ListenDock() {
     el.style.transform = `translate(${from.left - to.left}px, ${from.top - to.top}px)`;
     el.getBoundingClientRect(); // commit the start
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    el.style.transition = reduce ? 'none' : 'transform 0.42s cubic-bezier(0.32, 0.72, 0, 1)';
+    el.style.transition = reduce ? 'none' : 'transform 0.42s cubic-bezier(0.32, 0.72, 0, 1), bottom 0.42s cubic-bezier(0.32, 0.72, 0, 1)';
     el.style.transform = '';
   }, [corner]);
   const startDrag = (e) => {
@@ -105,7 +105,7 @@ export function ListenDock() {
       }
       if (next.x === corner?.x && next.y === corner?.y) {
         // same corner: glide back
-        el.style.transition = 'transform 0.42s cubic-bezier(0.32, 0.72, 0, 1)';
+        el.style.transition = 'transform 0.42s cubic-bezier(0.32, 0.72, 0, 1), bottom 0.42s cubic-bezier(0.32, 0.72, 0, 1)';
         el.style.transform = '';
         flipRef.current = null;
       } else setCorner(next);

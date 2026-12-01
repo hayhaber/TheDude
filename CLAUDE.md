@@ -5027,3 +5027,15 @@ no tools).
   (as before). Performer `poke` + `held` effects. Playwright 390 EN:
   open = shown, playing 3.6 s = hidden, tap = shown, +3.8 s = hidden,
   pause = shown and stays.
+- v1.0.323 (user: "is the player the smallest possible? when the
+  control bubble hides, let the player drop to the bottom and rise again
+  when it returns — the most room for the chart"): the folded player
+  (220 px wide) is already at YouTube's minimum for an embedded player
+  (200 x 200 viewport rule), so it stays. NEW: Picture-in-Picture style —
+  while the Performer's full control bubble is hidden (`chrome` false,
+  not the folded bubble) Performer sets `html.stage-perf-bare` and a
+  BOTTOM player slides down to the edge (safe area + 12), back above the
+  bubble when it returns (CSS bottom transition, ease-ios 0.42 s; the
+  dock's FLIP inline transitions now include `bottom`; top-corner player
+  untouched; reduced motion = instant). Playwright 390: gap 128 -> 12 ->
+  128 px.

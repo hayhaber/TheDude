@@ -5039,3 +5039,6 @@ no tools).
   dock's FLIP inline transitions now include `bottom`; top-corner player
   untouched; reduced motion = instant). Playwright 390: gap 128 -> 12 ->
   128 px.
+- v1.0.324 (user: "add a second or two before the controls hide?"): the
+  Performer's auto-hide waits 5 s (was 3) — a player's hands are on the
+  instrument, reaching the screen takes longer than in a video player.

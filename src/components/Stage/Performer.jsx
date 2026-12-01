@@ -751,8 +751,8 @@ export function Performer({ songs: initialSongs, startAt = 0, onClose, onReorder
     window.addEventListener('pointercancel', up);
   };
 
-  // ---- controls hide by themselves while the song runs (v1.0.322, the
-  // way iOS's video player and Music's lyrics do): 3 s after the last
+  // ---- controls hide by themselves while the song runs (v1.0.322 + v1.0.324: 5 s; the
+  // way iOS's video player and Music's lyrics do): 5 s after the last
   // touch they fade; a tap on the chart brings them back; stopping, the
   // end of a song or any open sheet keeps them up. ----
   const [poke, setPoke] = useState(0);
@@ -769,7 +769,7 @@ export function Performer({ songs: initialSongs, startAt = 0, onClose, onReorder
   }, [playing, held]);
   useEffect(() => {
     if (!playing || held || !chrome) return undefined;
-    const id = setTimeout(() => setChrome(false), 3000);
+    const id = setTimeout(() => setChrome(false), 5000);
     return () => clearTimeout(id);
   }, [playing, held, chrome, poke]);
   useEffect(() => {

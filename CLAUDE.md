@@ -4933,3 +4933,9 @@ no tools).
   device language. Unit check with stubbed fetch: 401 without token, new
   user = sent once, old user = 'existing'. Real Gmail / ntfy NOT reached
   from here. All users are also listed in Supabase › Authentication › Users.
+- v1.0.311 (user's wording): the first-run welcome text
+  (`onb.welcome.text`) = "A coach that hears how you play, tools to push
+  your practice, a band hub, a recording studio, and more. Answer a few
+  quick questions—one minute and we’re off." / HE "מאמן ששומע איך אתה
+  מנגן, כלים שמקדמים את התרגול שלך, מרכז ללהקה, אולפן הקלטות ועוד. עונים
+  על כמה שאלות קצרות — דקה אחת ויוצאים לדרך."

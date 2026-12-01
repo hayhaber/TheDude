@@ -584,7 +584,7 @@ export const TIPS_STAGE = {
   he: {
     'nav.stage': 'להקה',
     'stage.title': 'להקה',
-    'stage.subtitle': 'השירים שלך להופעה — צ׳ארטים או מילים — ברשימות, במסך מלא ובגלילה אוטומטית.',
+    'stage.subtitle': 'השירים שלך להופעה — צ׳ארטים ומילים — ברשימות, במסך מלא ובגלילה אוטומטית.',
     'stage.add': 'הוספה',
     'stage.addMenu': 'הוספה',
     'stage.addm.find': 'חיפוש שיר…',
@@ -1143,7 +1143,7 @@ export const TIPS_STAGE = {
     'stage.start.hear': 'השמע',
     'stage.start.moved': 'בסולם המוזז: {note}',
     'home.stage.title': 'להקה',
-    'home.stage.desc': 'השירים שלך להופעה — צ׳ארטים או מילים, ברשימות. לבד או עם הלהקה.',
+    'home.stage.desc': 'השירים שלך להופעה — צ׳ארטים ומילים, ברשימות. לבד או עם הלהקה.',
     'stage.nav.sets': 'רשימות',
     'stage.nav.songs': 'שירים',
     'stage.nav.band': 'חברים',

@@ -4999,3 +4999,5 @@ no tools).
   differs"): 'israeli' left the style chips of the first run (STYLES in
   onboardingState) and the teacher's "about you" (TeacherView STYLES).
   COACH_STYLE keeps its mapping so old answers still work.
+- v1.0.319 (user): Band card + Band screen Hebrew text "צ׳ארטים או מילים"
+  -> "צ׳ארטים ומילים" (home.stage.desc, stage.subtitle).

@@ -21,7 +21,7 @@ const ART = {
   guitar: '/home/guitar-lp2.webp',
   piano: '/home/piano-grand.webp',
   bass: '/home/bass-pb2.webp',
-  vocal: '/home/vocal-mic4.webp',
+  vocal: '/home/vocal-mic5.webp',
 };
 
 export function Onboarding({ onDone }) {

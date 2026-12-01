@@ -5002,3 +5002,13 @@ no tools).
 - v1.0.319 (user): Band card + Band screen Hebrew text "צ׳ארטים או מילים"
   -> "צ׳ארטים ומילים" (home.stage.desc, stage.subtitle).
 - v1.0.320 (user): Band card Hebrew "… ברשימות. נגנו לבד או עם הלהקה."
+- v1.0.321 (user, iPhone dark: the Singing card's picture looked murky):
+  vocal-mic4 was keyed by colour-to-alpha from white, so every light
+  part (highlights, the panels' glow) was transparency — on the dark card
+  it all went dim. `public/home/vocal-mic5.webp` (new name, /home/*
+  cache) by `scripts/home-art-vocal-dark.py <src> <out>`: the picture
+  over white = its true colours, made OPAQUE where alpha > ~0.3 (edges
+  ramp 0.05–0.30, thin edges keep their own colour = no white fringe,
+  the stand's foot keeps the old fade). Same look on the light card,
+  solid on the dark one. Refs updated (instrumentArt, Onboarding,
+  index.html preload, vite globPatterns).

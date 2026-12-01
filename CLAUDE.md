@@ -4968,3 +4968,17 @@ no tools).
   התחלה) — onb.* + gate.*; first-person answers ("אני יודע…") unchanged.
   The name field's dir = the language (was auto: the empty field sat
   left in Hebrew). English untouched.
+- BAND CARD ART (v1.0.315; user sent his picture: music stand with an
+  iPad chart "BAND SYNCED", mic on a stand, floor monitor, spotlight):
+  `public/home/band-stage.webp` (900x793, from a 1200x896 JPG) replaces
+  the drawn `stage.svg` (removed). `scripts/home-art-band-stage.py`:
+  (1) the screen header's garbled AI Hebrew ("סzרון פעתי") painted over
+  with the bar's own colour (the people icon + BAND SYNCED kept);
+  (2) background + spotlight glow flooded from the border (light, low
+  colour) and every pocket (very light, outside the iPad page / mic
+  grille), the lit floor under the stands (y > 640, not the speaker) ->
+  black with alpha = darkness (soft shadows that work on the light AND
+  dark cards; the warm glow itself disappears); mic grille + speaker
+  protected; (3) cropped to the drawing, width 900. instrumentArt,
+  index.html preload, vite globPatterns updated. Checked on white / dark
+  backgrounds + the card at 390 light / 1180 dark; smoke 28 + 28.

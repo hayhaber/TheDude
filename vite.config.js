@@ -79,8 +79,7 @@ export default defineConfig({
         // for ~2 s on the iPad). A changed picture gets a new revision.
         globPatterns: [
           '**/*.{js,css,html}',
-          'home/{guitar-lp2,piano-grand,bass-pb2,vocal-mic4,songwriter-notebook,tools-studio2}.webp',
-          'home/stage.svg',
+          'home/{guitar-lp2,piano-grand,bass-pb2,vocal-mic4,songwriter-notebook,tools-studio2,band-stage}.webp',
         ],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         // pdf.js's standard fonts (~800 KB) are fetched only when a PDF needs

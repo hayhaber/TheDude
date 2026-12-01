@@ -50,9 +50,28 @@ seen |= prot & (mn > 241) & (mx - mn < 30) & ~screen
 alpha = np.ones((h, w), np.float32)
 rgb = a.copy()
 # floor / glow pixels: black with alpha = how much darker than the glow
-sh = np.clip((236 - lum) / 120, 0, 1) * 0.85
-alpha[seen] = sh[seen]
-rgb[seen] = 0
+# the stage light: its warmth (blue lower than red/green) becomes a warm
+# translucent light; shadows = black, darker than the lit floor around them
+warmth = np.clip(((a[..., 0] + a[..., 1]) / 2 - a[..., 2]) / 40, 0, 1)
+# smooth it (only the background's own pixels count) — no halos around objects
+from PIL import ImageFilter as _F
+def _blur(m, r):
+    im8 = Image.fromarray(np.clip(m * 255, 0, 255).astype(np.uint8), 'L').filter(_F.GaussianBlur(r))
+    return np.asarray(im8, np.float32) / 255
+wsm = _blur(warmth * seen, 22) / np.maximum(_blur(seen.astype(np.float32), 22), 1e-3)
+ga = 0.40 * np.clip(wsm, 0, 1)
+# fade the light out at the picture's top so it never starts with an edge
+ga *= np.clip(yy / (0.22 * h), 0, 1) ** 1.5
+bgl = 255 - 16 * warmth                     # how light the lit floor is here
+bgl = 255 - 16 * np.clip(wsm, 0, 1)
+sa = np.clip((bgl - 6 - lum) / 120, 0, 1) * 0.85
+sa[yy < 600] = 0                             # shadows only on the floor
+WARM = np.array([255, 226, 170], np.float32)
+al = sa + ga * (1 - sa)
+pre = WARM[None, None, :] * (ga * (1 - sa))[..., None]
+col = np.where(al[..., None] > 1e-4, pre / np.maximum(al, 1e-4)[..., None], 0)
+alpha[seen] = al[seen]
+rgb[seen] = col[seen]
 # soften the cut edge: object pixels touching the background, half-light
 from PIL import ImageFilter
 A = Image.fromarray((alpha * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.6))
@@ -60,6 +79,7 @@ alpha = np.asarray(A).astype(np.float32) / 255
 alpha[~seen] = np.maximum(alpha[~seen], 1.0)
 # 3) crop to the drawing + margin, width 900
 ys, xs = np.where(alpha > 0.04)
+ys = ys if True else ys
 pad = 16
 y0, y1 = max(0, ys.min() - pad), min(h, ys.max() + pad)
 x0, x1 = max(0, xs.min() - pad), min(w, xs.max() + pad)

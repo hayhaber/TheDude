@@ -4982,3 +4982,11 @@ no tools).
   protected; (3) cropped to the drawing, width 900. instrumentArt,
   index.html preload, vite globPatterns updated. Checked on white / dark
   backgrounds + the card at 390 light / 1180 dark; smoke 28 + 28.
+- v1.0.316 (user: "why did you remove the stage light?"): the spotlight is
+  back — `public/home/band-stage2.webp` (900x820, new name: /home/* cache).
+  The script turns the background's WARMTH (blue below red/green) into a
+  warm translucent light (#FFE2AA, up to 40 % alpha), smoothed by a
+  normalised blur of the background pixels only (no halos / boxes round the
+  objects), faded in over the picture's top 22 %; shadows (black alpha) only
+  on the floor (y >= 600). Light card ≈ the original cream cone, dark card =
+  a soft spotlight. Checked 390 light + 1180 dark.

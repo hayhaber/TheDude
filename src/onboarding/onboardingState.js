@@ -4,9 +4,14 @@
 //
 // Personal key 'dudestar-p-onboarding' (synced with the account):
 // { done, at, skipped?, instrument, level: 'new'|'few'|'songs', goals: [],
-//   style, minutes, heard: [chord…] }
+//   style, minutes, heard: [chord…],
+//   instruments: [...], levels: {guitar: 'few', vocal: 'new', …} }
+// Several instruments (v1.0.312): `instruments` = everything the student
+// plays or sings, `levels` = the level on each; `instrument` / `level` = the
+// one picked to start with (older readers keep working).
 
-import { saveIntake, recordPass, updateTeacher } from '../teacher/teacherState';
+import { saveIntake, recordPass, updateTeacher, pianoTeacherStore } from '../teacher/teacherState';
+import { saveLevel as saveVocalLevel } from '../music/vocal/vocalProgress';
 import { activeGoal, loadCoach } from '../coach/engine';
 import { chooseGoal, setIntake } from '../coach/useCoach';
 
@@ -45,6 +50,13 @@ function save(v) {
   } catch {
     /* storage unavailable */
   }
+}
+
+/** The level said for one instrument (null when it wasn't picked). */
+export function levelOf(ob, inst) {
+  if (!ob) return null;
+  if (ob.levels && inst in ob.levels) return ob.levels[inst];
+  return ob.instrument === inst ? ob.level ?? null : null;
 }
 
 export const needsOnboarding = () => !loadOnboarding()?.done;
@@ -119,10 +131,17 @@ export function coachGoalFor({ level, goals = [], heard = [], know = [] }) {
 export function finishOnboarding(answers) {
   const v = { ...answers, done: true, at: Date.now() };
   save(v);
-  if (v.instrument !== 'guitar') return v;
+  const levels = v.levels ?? { [v.instrument]: v.level };
+  // Each instrument's level goes to where that instrument starts, so its own
+  // teacher / library never asks again.
+  if (levels.piano && !pianoTeacherStore.getTeacher().intake) pianoTeacherStore.saveIntake({ experience: EXPERIENCE[levels.piano] ?? 'none' });
+  if (levels.vocal) saveVocalLevel(levels.vocal === 'songs' ? 2 : 1);
+  const gl = levels.guitar;
+  if (!gl) return v;
+  const g = { ...v, level: gl };
   saveIntake({
-    experience: EXPERIENCE[v.level] ?? 'none',
-    can: [...(v.heard ?? []), ...(v.level === 'songs' ? v.know ?? [] : [])],
+    experience: EXPERIENCE[gl] ?? 'none',
+    can: [...(v.heard ?? []), ...(gl === 'songs' ? v.know ?? [] : [])],
     goals: (v.goals ?? []).filter((g) => TEACHER_GOALS.includes(g)),
     style: stylesOf(v)[0] ?? 'pop',
     styles: stylesOf(v),
@@ -132,8 +151,8 @@ export function finishOnboarding(answers) {
   for (const c of v.heard ?? []) recordPass(`chord-${c}`);
   // A lesson left open from before must not jump ahead of the new answers.
   updateTeacher((st) => ({ ...st, current: null }));
-  setIntake({ minutesPerDay: v.minutes, daysPerWeek: 5, level: COACH_LEVEL[v.level] ?? 'beginner', style: COACH_STYLE[stylesOf(v)[0]] ?? 'rock', styles: coachStyles(stylesOf(v)) });
-  const goal = coachGoalFor(v);
+  setIntake({ minutesPerDay: v.minutes, daysPerWeek: 5, level: COACH_LEVEL[gl] ?? 'beginner', style: COACH_STYLE[stylesOf(v)[0]] ?? 'rock', styles: coachStyles(stylesOf(v)) });
+  const goal = coachGoalFor(g);
   // The plan follows the latest answers (a re-run with another goal switches it).
   const cur = activeGoal(loadCoach());
   if (goal && (!cur || cur.goalKey !== goal.key)) chooseGoal(goal.key, goal.params ?? {});

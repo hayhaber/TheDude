@@ -4,7 +4,7 @@
 import { supportsInstrument } from '../../instruments/featureCapabilities';
 import { loadPerf, localDay } from '../../coach/perfLog';
 import { estimateLevel, LEVELS } from '../../coach/challenges';
-import { loadOnboarding } from '../../onboarding/onboardingState';
+import { levelOf, loadOnboarding } from '../../onboarding/onboardingState';
 
 // Groups in list order; `color` = the icon tile (Apple system colours).
 export const PRACTICE_GROUPS = [
@@ -59,7 +59,8 @@ export function studentLevel() {
   const intake = coach?.intake?.level;
   if (LEVELS.includes(intake)) return LEVELS.indexOf(intake);
   const ob = loadOnboarding();
-  if (ob?.level in ONB_LEVEL) return Math.max(ONB_LEVEL[ob.level], perf.length ? estimateLevel(perf) : 0);
+  const said = levelOf(ob, 'guitar') ?? ob?.level;
+  if (said in ONB_LEVEL) return Math.max(ONB_LEVEL[said], perf.length ? estimateLevel(perf) : 0);
   return perf.length ? estimateLevel(perf) : null;
 }
 

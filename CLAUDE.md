@@ -4939,3 +4939,23 @@ no tools).
   quick questions—one minute and we’re off." / HE "מאמן ששומע איך אתה
   מנגן, כלים שמקדמים את התרגול שלך, מרכז ללהקה, אולפן הקלטות ועוד. עונים
   על כמה שאלות קצרות — דקה אחת ויוצאים לדרך."
+- SEVERAL INSTRUMENTS IN THE FIRST RUN (v1.0.312; user: "why only one
+  instrument — what if he plays two, or plays and sings?"). Onboarding:
+  the instrument tiles are MULTI-select (Photos-style check circle,
+  `.onb-tile-check`); level = the old rows for one instrument, or one iOS
+  inset single-choice list per instrument (`.onb-lgroup` / `.onb-lrow`,
+  titles only, checkmark at the end); with 2+ a "What do we start with
+  today?" step (`main`: art + name + level, default = the first picked)
+  decides the home card, goals and done screen; the know / check steps
+  appear when GUITAR was picked with songs / few (eyebrow "Guitar" over
+  them and over the goals when several). Stored: `instruments`, `levels`
+  {inst: level}, plus `instrument` / `level` = the main one (old readers).
+  `levelOf(ob, inst)` (onboardingState) — bass library / home next step
+  use it; practiceLibrary.studentLevel = the guitar level, else the main.
+  finishOnboarding: guitar level -> guitar teacher + coach (as before, even
+  when guitar isn't the main), piano -> piano teacher intake experience
+  (none / little / some; only when it has none — no "Where do you start?"
+  again), vocal -> vocal level (songs = 2, else 1). Strings
+  `onb.level.textMany`, `onb.main.*`, `onb.instrument.text`. Playwright
+  390 HE (guitar + singing + piano, singing first) + 1180 EN (bass +
+  guitar): stores written per instrument, no errors; smoke 28 + 28.

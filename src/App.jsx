@@ -121,7 +121,7 @@ import { forYou, studentLevel, itemFor } from './components/PracticeView/practic
 import { registerLauncher, setPendingMinuteChanges } from './coach/launchBus';
 import { Onboarding } from './components/Onboarding/Onboarding';
 import { AccountGate, useNeedsAccount } from './cloud/AccountGate';
-import { homeCardFor, loadOnboarding, needsOnboarding } from './onboarding/onboardingState';
+import { homeCardFor, levelOf, loadOnboarding, needsOnboarding } from './onboarding/onboardingState';
 import { getTeacher, pianoTeacherStore } from './teacher/teacherState';
 import { nextPianoLesson } from './teacher/pianoTeacher';
 import { nextLesson as teacherNextLesson } from './teacher/mastery';
@@ -2367,8 +2367,7 @@ function App() {
       } catch {
         /* defaults */
       }
-      const ob = loadOnboarding();
-      const level = ob?.instrument === 'bass' ? ({ new: 0, few: 1, songs: 2 }[ob.level] ?? 0) : 0;
+      const level = { new: 0, few: 1, songs: 2 }[levelOf(loadOnboarding(), 'bass')] ?? 0;
       const nx = bassNext(level, perf, { key: Number.isFinite(prefs.key) ? prefs.key : 7, rootString: Number.isFinite(prefs.rootString) ? prefs.rootString : 0 });
       if (nx) return { kind: 'next', name: nx.ex.title, open: { instrument: 'bass', section: 'bassPractice', bassExercise: { id: nx.ex.id, key: nx.key, rootString: nx.rootString } } };
     }

@@ -6,7 +6,7 @@ import '../ScalePracticePanel/ScalePracticePanel.css';
 import '../PracticeView/PracticeView.css';
 import { LibraryRow, BackButton } from '../PracticeView/PracticeHome';
 import '../PracticeView/PracticeHome.css';
-import { loadOnboarding } from '../../onboarding/onboardingState';
+import { levelOf, loadOnboarding } from '../../onboarding/onboardingState';
 import './BassPractice.css';
 import { FreePlay } from '../PlayAlong/FreePlay';
 import { BASS_TUNING } from '../../music/notes';
@@ -24,9 +24,7 @@ const CAT_LOOK = {
 };
 const RANGE = { 1: [0, 1], 2: [1, 2], 3: [2, 3] }; // exercise level -> student levels it is made for
 function bassLevel() {
-  const ob = loadOnboarding();
-  if (ob?.instrument !== 'bass') return null;
-  return { new: 0, few: 1, songs: 2 }[ob.level] ?? null;
+  return { new: 0, few: 1, songs: 2 }[levelOf(loadOnboarding(), 'bass')] ?? null;
 }
 const firstSentence = (txt) => (txt ? txt.split(/(?<=[.!?])\s/)[0] : '');
 

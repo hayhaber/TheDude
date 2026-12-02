@@ -794,7 +794,8 @@ export function loadLifetimeStats(modeKey) {
     if (!Number.isFinite(correct) || !Number.isFinite(total) || total < 0 || correct < 0 || correct > total) {
       return { correct: 0, total: 0 };
     }
-    return { correct, total };
+    const at = Number(parsed?.at);
+    return Number.isFinite(at) && at > 0 ? { correct, total, at } : { correct, total };
   } catch {
     return { correct: 0, total: 0 };
   }

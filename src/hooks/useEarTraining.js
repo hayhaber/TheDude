@@ -456,6 +456,7 @@ export function useEarTraining() {
     const nextLifetime = {
       correct: lifetimeStatsRef.current.correct + (wasCorrect ? 1 : 0),
       total: lifetimeStatsRef.current.total + 1,
+      at: Date.now(), // when this mode was last practised (the start card's order)
     };
     lifetimeStatsRef.current = nextLifetime;
     setLifetimeStats(nextLifetime);

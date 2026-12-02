@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { InfoTooltip } from '../InfoTooltip/InfoTooltip';
 import { useInstrument } from '../../instruments/useInstrument';
-import { noteNameForMidi } from '../../music/earTraining';
+import { noteNameForMidi, loadLifetimeStats, loadBestStreak } from '../../music/earTraining';
+import { LibraryRow } from '../PracticeView/PracticeHome';
 import { Fretboard } from '../Fretboard/Fretboard';
 import { PianoKeyboard } from '../PianoKeyboard/PianoKeyboard';
 import { EarTrainingMicAnswer } from './EarTrainingMicAnswer';
@@ -88,7 +89,41 @@ export function EarTrainingModal({ earTraining, onClose, variant = 'modal' }) {
 
   if (!earTraining.open) {
     if (!isInline) return null;
+    // v1.0.325 (user: "the ear-training results aren't saved"): they were —
+    // per answer, per mode — but shown only at the foot of a running
+    // session, so on coming back nothing told you how you did. Now the
+    // start screen lists every mode you've practised (latest first), the
+    // way Fitness shows your history: accuracy, answers, best streak;
+    // a tap continues that mode.
+    const history = earTraining.modes
+      .map((m) => ({ m, life: loadLifetimeStats(m.key), best: loadBestStreak(m.key) }))
+      .filter((r) => r.life.total > 0)
+      .sort((a, b) => (b.life.at ?? 0) - (a.life.at ?? 0));
+    const startMode = (key) => {
+      earTraining.setModeKey(key);
+      earTraining.start();
+    };
     return (
+      <div className="ear-training-start">
+      {history.length > 0 && (
+        <section className="ph-section ear-training-history">
+          <h2 className="ph-section-title">{t('earTraining.history')}</h2>
+          <div className="ph-group">
+            {history.map(({ m, life, best }) => (
+              <LibraryRow
+                key={m.key}
+                color="#34C759"
+                icon="ear"
+                title={t(m.labelKey)}
+                desc={t('earTraining.historyLine')
+                  .replace('{pct}', Math.round((life.correct / life.total) * 100))
+                  .replace('{n}', life.total) + (best > 0 ? ` · ${t('earTraining.bestStreak')} ${best}` : '')}
+                onClick={() => startMode(m.key)}
+              />
+            ))}
+          </div>
+        </section>
+      )}
       <div className="ear-training-start-card">
         <p className="ear-training-start-copy" dir="auto">
           {t(instrument === 'piano' ? 'earTraining.startCopyPiano' : 'earTraining.startCopy')}
@@ -96,6 +131,7 @@ export function EarTrainingModal({ earTraining, onClose, variant = 'modal' }) {
         <Button variant="filled" size="lg" icon={<PlayGlyph />} onClick={earTraining.start}>
           {t('earTraining.startQuiz').replace(/^▶\s*/, '')}
         </Button>
+      </div>
       </div>
     );
   }

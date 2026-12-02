@@ -5042,3 +5042,11 @@ no tools).
 - v1.0.324 (user: "add a second or two before the controls hide?"): the
   Performer's auto-hide waits 5 s (was 3) — a player's hands are on the
   instrument, reaching the screen takes longer than in a video player.
+- v1.0.325 (user: "the ear-training results aren't saved"): they were
+  (lifetime accuracy + best streak per mode, written on every answer),
+  but shown only at the foot of a running session — the start screen
+  showed nothing. Guitar / piano Practice -> Ear training's start screen
+  now has "Your results" (iOS inset list, LibraryRow, latest first): each
+  mode practised with "% correct · N answers · Best streak n"; a tap
+  starts that mode. Lifetime stats now carry `at` (last practised, for the
+  order). Note: the keys are per MODE, shared by guitar and piano.

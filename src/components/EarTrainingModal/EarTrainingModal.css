@@ -479,3 +479,13 @@
   justify-content: center;
   margin-top: 12px;
 }
+
+/* v1.0.325: past results above the start card (an inset list, like Practice). */
+.ear-training-start {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 480px;
+}
+.ear-training-start .ear-training-start-card { max-width: none; }
+.ear-training-history { display: flex; flex-direction: column; gap: 8px; }

@@ -9,6 +9,7 @@ import { playMidis } from '../../audio/chordPlayer';
 import { playPianoChord } from '../../audio/pianoPlayer';
 import { playBassNote } from '../../audio/bassPlayer';
 import { bassShapes, chordNotes, guitarShapes, parseChartChord, pianoShapes } from '../../music/sheets/chordView';
+import { overChord } from '../../music/sheets/keyAnalysis';
 
 const INST_KEY = 'dudestar-stage-chord-inst';
 export const CHORD_INSTRUMENTS = ['guitar', 'piano', 'bass'];
@@ -47,7 +48,7 @@ function sound(inst, shape) {
  * popover beside the chord (a card at the bottom on a phone) — the shape,
  * ‹ › to the others, a tap on it plays it, and Guitar | Piano | Bass.
  */
-export function ChordPop({ chord, anchor, defaultInst, onClose, t, dir }) {
+export function ChordPop({ chord, anchor, defaultInst, onClose, t, dir, songKey = null }) {
   const c = useMemo(() => parseChartChord(chord), [chord]);
   const [inst, setInst] = useState(defaultInst);
   const [leftHanded] = useLeftHanded();
@@ -126,6 +127,9 @@ export function ChordPop({ chord, anchor, defaultInst, onClose, t, dir }) {
 
   if (!c) return null;
   const notes = chordNotes(c);
+  // what to play over it (v1.0.327): the chord tones to land on, and the
+  // key's notes a half step above one of them (a clash on a strong beat)
+  const over = songKey ? overChord(chord, songKey) : null;
   return createPortal(
     <div
       ref={boxRef}
@@ -178,6 +182,27 @@ export function ChordPop({ chord, anchor, defaultInst, onClose, t, dir }) {
         )}
         <span>{inst === 'piano' ? (n > 1 ? t('stage.cv.inversions') : t('stage.cv.tapHear')) : inst === 'bass' ? t('stage.cv.bassHint') : t('stage.cv.tapHear')}</span>
       </p>
+      {over && (
+        <div className="stage-chordpop-over">
+          <p>
+            <span className="stage-chordpop-over-label">{t('stage.imp.land')}</span>
+            <span dir="ltr" className="stage-chordpop-tones">
+              {over.land.map((x) => (
+                <span key={x.name}>
+                  {x.name}
+                  <small>{x.degree}</small>
+                </span>
+              ))}
+            </span>
+          </p>
+          {over.avoid.length > 0 && (
+            <p>
+              <span className="stage-chordpop-over-label">{t('stage.imp.avoid')}</span>
+              <span dir="ltr">{over.avoid.join(' · ')}</span>
+            </p>
+          )}
+        </div>
+      )}
     </div>,
     document.body
   );

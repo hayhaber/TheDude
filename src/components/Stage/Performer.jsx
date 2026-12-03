@@ -25,6 +25,7 @@ import { notesOf, useNotesVersion } from '../../music/sheets/songNotes';
 import { getChartCloud, subscribeChartCloud } from '../../music/sheets/chartCloud';
 import { getLink } from '../../cloud/cloudState';
 import { ChordPop, chordInstFor } from './ChordPop';
+import { findKey, keyName as keyNameOf, outsideChords, scalesFor, sectionKeys, shiftKey, usesFlats } from '../../music/sheets/keyAnalysis';
 import { useInstrument } from '../../instruments/useInstrument';
 
 // The Stage's performance screen (v1.0.176): one chart of a setlist at a
@@ -254,6 +255,7 @@ export function Performer({ songs: initialSongs, startAt = 0, onClose, onReorder
   // playing along with the song's recording (v1.0.257, see below)
   const [along, setAlong] = useState(false);
   const [syncPref, setSyncPref] = useState(null); // the song's lyrics timing (v1.0.260)
+  const [keyFix, setKeyFix] = useState(null); // the key set by hand, "tonic:mode" of the ORIGINAL chords (v1.0.327)
   const [tap, setTap] = useState(null); // tap-to-sync: {marks, next, base}
   const tapRef = useRef(null);
   tapRef.current = tap;
@@ -333,6 +335,7 @@ export function Performer({ songs: initialSongs, startAt = 0, onClose, onReorder
     setNote(prefs.note ?? '');
     setStartNote(prefs.start ?? null);
     setSyncPref(prefs.sync ?? null);
+    setKeyFix(prefs.keyFix ?? null);
     setTap(null);
     setDoc(null);
     setSizes([]);
@@ -648,7 +651,25 @@ export function Performer({ songs: initialSongs, startAt = 0, onClose, onReorder
   const wordChords = useMemo(() => (isWords ? chordsOf(sectionsW) : []), [isWords, sectionsW]);
   const firstChord = useMemo(() => (isWords ? (wordChords[0] ?? null) : (chords?.flat()[0]?.text ?? null)), [isWords, wordChords, chords]);
   const hasChords = !!firstChord;
-  const flats = useMemo(() => (firstChord ? flatsFor(firstChord, tr) : false), [firstChord, tr]);
+
+  // The song's key (v1.0.327): read from ALL its chords as written (the PDF's
+  // or the words'), the moved key = a shift of it; a key set by hand wins.
+  const lyricSecs = useMemo(() => (lyrics.trim() ? parseLyrics(lyrics) : []), [lyrics]);
+  const keyTokens = useMemo(() => {
+    const pdf = chords ? chords.flat().map((c) => c.text) : [];
+    const words = chordsOf(lyricSecs);
+    return isWords ? (words.length ? words : pdf) : pdf.length ? pdf : words;
+  }, [isWords, chords, lyricSecs]);
+  const autoKey = useMemo(() => findKey(keyTokens), [keyTokens]);
+  const baseKey = useMemo(() => {
+    const m = /^(\d+):(\w+)$/.exec(keyFix ?? '');
+    return m ? { tonic: Number(m[1]), mode: m[2], sure: true, alt: null } : autoKey;
+  }, [keyFix, autoKey]);
+  const songKey = useMemo(() => (baseKey ? shiftKey(baseKey, tr) : null), [baseKey, tr]);
+  const flats = useMemo(
+    () => (songKey ? usesFlats(songKey.tonic, songKey.mode) : firstChord ? flatsFor(firstChord, tr) : false),
+    [songKey, firstChord, tr]
+  );
 
   const goSong = useCallback(
     (d) => {
@@ -1577,7 +1598,7 @@ export function Performer({ songs: initialSongs, startAt = 0, onClose, onReorder
   ];
 
   const next = songs[idx + 1];
-  const keyName = hasChords ? keyOf(firstChord, tr) : null;
+  const keyName = songKey ? keyNameOf(songKey) : hasChords ? keyOf(firstChord, tr) : null;
   const dir = lang === 'he' ? 'rtl' : 'ltr';
 
   if (!song) return null;
@@ -1604,6 +1625,7 @@ export function Performer({ songs: initialSongs, startAt = 0, onClose, onReorder
           chord={chordPop.chord}
           anchor={chordPop.anchor}
           defaultInst={chordInstFor(myRoles(cloud, rec?.band ?? null), appInstrument)}
+          songKey={songKey}
           dir={dir}
           t={t}
           onClose={() => {
@@ -1761,6 +1783,23 @@ export function Performer({ songs: initialSongs, startAt = 0, onClose, onReorder
                 <Segmented options={viewOptions} value={mode} onChange={chooseView} ariaLabel={t('stage.view.title')} className="stage-view-seg" />
                 {singer && <small className="stage-view-note">{t('stage.view.singerNote')}</small>}
               </div>
+            )}
+            {songKey && (
+              <ImproviseBox
+                t={t}
+                lang={lang}
+                songKey={songKey}
+                autoKey={autoKey}
+                keyFix={keyFix}
+                tr={tr}
+                tokens={keyTokens}
+                sections={lyricSecs}
+                flats={flats}
+                onFix={(v) => {
+                  setKeyFix(v);
+                  setSheetPrefs(song.id, { keyFix: v });
+                }}
+              />
             )}
             <div className="stage-field">
               <span className="stage-field-label">
@@ -2128,5 +2167,80 @@ export function Performer({ songs: initialSongs, startAt = 0, onClose, onReorder
       )}
     </div>,
     document.body
+  );
+}
+
+// ---- what to improvise with (v1.0.327) -----------------------------------------
+const iso = (x) => '⁦' + x + '⁩';
+
+function keyLabel(t, k) {
+  return t('stage.imp.m.' + k.mode, { root: iso(keyNameOf(k).replace(/m$/, '')) });
+}
+
+function ImproviseBox({ t, songKey, autoKey, keyFix, tr, tokens, sections, flats, onFix }) {
+  const moved = useMemo(() => tokens.map((x) => transposeChord(x, tr, flats)), [tokens, tr, flats]);
+  const outside = useMemo(() => outsideChords(moved, songKey), [moved, songKey]);
+  const secKeys = useMemo(() => {
+    const secs = sections.map((s) => ({ label: s.label, chords: chordsOf([s]).map((x) => transposeChord(x, tr, flats)) }));
+    return sectionKeys(secs, songKey);
+  }, [sections, tr, flats, songKey]);
+  const scales = scalesFor(songKey);
+  const autoShown = autoKey ? shiftKey(autoKey, tr) : null;
+  const options = [];
+  for (const mode of ['major', 'minor'])
+    for (let p = 0; p < 12; p++) options.push({ v: `${p}:${mode}`, label: keyNameOf(shiftKey({ tonic: p, mode }, tr)) });
+  return (
+    <div className="stage-imp">
+      <div className="stage-field">
+        <span className="stage-field-label">{t('stage.imp.key')}</span>
+        <Select value={keyFix ?? ''} onChange={(e) => onFix(e.target.value || null)} aria-label={t('stage.imp.key')}>
+          <option value="">{autoShown ? t('stage.imp.auto', { key: keyLabel(t, autoShown) }) : t('stage.imp.autoNone')}</option>
+          <optgroup label={t('stage.imp.pick')}>
+            {options.map((o) => (
+              <option key={o.v} value={o.v}>
+                {o.label}
+              </option>
+            ))}
+          </optgroup>
+        </Select>
+      </div>
+      {!keyFix && autoShown && !autoShown.sure && autoShown.alt && (
+        <p className="stage-field-hint">{t('stage.imp.maybe', { key: keyLabel(t, autoShown.alt) })}</p>
+      )}
+      <div className="stage-field is-col">
+        <span className="stage-field-label">{t('stage.imp.scales')}</span>
+        <ul className="stage-imp-list">
+          {scales.map((sc, i) => (
+            <li key={sc.id} className={i === 0 ? 'is-first' : ''}>
+              <span>{t('stage.imp.s.' + sc.id, { root: iso(sc.root) })}</span>
+              <span className="stage-imp-notes" dir="ltr">
+                {sc.notes.join(' ')}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {outside.length > 0 && (
+        <div className="stage-field is-col">
+          <span className="stage-field-label">{t('stage.imp.out')}</span>
+          <ul className="stage-imp-list">
+            {outside.slice(0, 6).map((o) => (
+              <li key={o.chord}>
+                <strong className="stage-imp-chord" dir="ltr">
+                  {o.chord}
+                </strong>
+                <span>{t('stage.imp.o.' + o.kind, { notes: iso(o.notes.join(', ')), target: iso(o.target ?? '') })}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {secKeys.map((s) => (
+        <p key={s.label} className="stage-field-hint">
+          {t('stage.imp.section', { label: s.label, key: keyLabel(t, s.key) })}
+        </p>
+      ))}
+      <p className="stage-field-hint">{t('stage.imp.tap')}</p>
+    </div>
   );
 }

@@ -5060,3 +5060,35 @@ no tools).
   always Light); a stored Light / Dark stays. Playwright: fresh + system
   dark -> dark, system flips to light -> light live, stored dark / light
   win over the system; smoke 28 + 28.
+- KEY + IMPROVISE (v1.0.327; user: "can the system analyse the key of a
+  chart and give info that helps write a solo / improvise?" -> stage 1 of
+  Claude's plan, "build"; stage 2 = a Jam mode: backing band from the
+  chart's chords + scale on the neck + free-play listening — NOT built).
+  Pure `music/sheets/keyAnalysis.js`: `findKey(tokens)` tries 12 tonics x
+  major / minor / Mixolydian / Dorian (modes need their colour chord: bVII
+  without V / a major IV without bVI, prior −1.6) — fit per chord (all core
+  tones in the scale 1, triad only 0.6, else −0.5; minor also tries
+  harmonic minor), tonic chord +0.6 each, first +1.5, last +2, V->I +1.2;
+  blues = mostly dom7 on I / IV / V starting on I. `sure` = winner by >=
+  1.5, else `alt` (shown "could also be …"). `shiftKey` (Key stepper),
+  `scalesFor` (major: major pent · major; minor: minor pent · blues
+  (♭5 spelled flat) · natural minor; mixolydian; dorian; blues),
+  `outsideChords` (harmonicV / secondary "leads to X" / borrowed /
+  outside + the notes to change, spelled by the chord; same advice merged
+  "E · E7"), `sectionKeys` (a labelled section with >= 4 chords in a
+  clearly different key, not the relative), `overChord` (chord tones with
+  intervals to land on + the key's notes a half step above one = avoid on
+  the beat). Performer: the key is read from ALL the chords as written
+  (the PDF's, else the words'; words view the words'), then shifted by
+  Key; a hand-set key = sheet pref `keyFix` "tonic:mode" of the ORIGINAL
+  chords; the Key stepper shows the analysed key (was the first chord) and
+  the sharps / flats now follow it. Song details: `ImproviseBox` — Key
+  pop-up (Automatic · A minor / the 24 keys), "To improvise with" (first
+  scale bold + its notes), "Chords outside the key", sections that move,
+  hint "tap a chord…". ChordPop gains "Land on E R · G♯ 3 · B 5 / Avoid on
+  the beat C · F" (`songKey` prop). Details-sheet pop-ups use the dark
+  accent #409cff on the glass. Strings `stage.imp.*`. Pure test: C pop,
+  Am i–VI–III–VII, Am with E (harmonic V), Em Zombie (unsure, alt D), D C G
+  -> G, A7 D7 E7 blues, Dm–G Dorian, Yesterday (A7 leads to Dm, G leads to
+  C), B♭, borrowed Fm / A♭ / B♭ in C. Playwright 390 HE + 1180 EN: box
+  shown, E · E7 merged, chord pop land / avoid; smoke 28 + 28.

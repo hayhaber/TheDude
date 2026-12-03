@@ -3265,3 +3265,50 @@ html.has-stage-perf.stage-perf-bare .stg-dock:not(.at-top) {
 @media (prefers-reduced-motion: reduce) {
   html .stg-dock { transition: none; }
 }
+
+/* ---- improvise (v1.0.327): the key + scales in the song details, the chord tones in the chord picture ---- */
+.stage-imp { display: flex; flex-direction: column; gap: 2px; }
+.stage-imp .ui-select { min-width: 0; max-width: 60%; }
+.stage-imp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stage-imp-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  row-gap: 2px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.78);
+}
+.stage-imp-list li.is-first { color: #fff; font-weight: 600; }
+.stage-imp-notes {
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.6);
+  font-variant-numeric: tabular-nums;
+}
+.stage-imp-chord { color: #64d2ff; font-weight: 700; }
+.stage-chordpop-over {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 0.5px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
+}
+.stage-chordpop-over p { margin: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.stage-chordpop-over-label { color: rgba(255, 255, 255, 0.6); }
+.stage-chordpop-tones { display: inline-flex; gap: 10px; color: #fff; font-weight: 600; }
+.stage-chordpop-tones small { margin-inline-start: 2px; font-size: 10.5px; font-weight: 500; color: rgba(255, 255, 255, 0.6); }
+.stage-imp > .stage-field-hint:last-child { margin-top: 6px; }
+/* pop-up buttons on the dark details glass: the dark-mode accent */
+.stage-details .ui-select { color: #409cff; background: rgba(255, 255, 255, 0.12); }

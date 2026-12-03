@@ -255,6 +255,8 @@ export function Performer({ songs: initialSongs, startAt = 0, onClose, onReorder
   // playing along with the song's recording (v1.0.257, see below)
   const [along, setAlong] = useState(false);
   const [syncPref, setSyncPref] = useState(null); // the song's lyrics timing (v1.0.260)
+  const [waking, setWaking] = useState(false); // the wake layer outlives its touch (v1.0.328)
+  const wakeTimer = useRef(null);
   const [keyFix, setKeyFix] = useState(null); // the key set by hand, "tonic:mode" of the ORIGINAL chords (v1.0.327)
   const [tap, setTap] = useState(null); // tap-to-sync: {marks, next, base}
   const tapRef = useRef(null);
@@ -1685,6 +1687,29 @@ export function Performer({ songs: initialSongs, startAt = 0, onClose, onReorder
         <div className="stage-zoom-badge glass" aria-live="polite">
           {zoomPct}%
         </div>
+      )}
+
+      {/* Controls hidden (v1.0.328): the first touch only brings them back —
+          the way iOS's video player works — it never scrolls the chart,
+          opens a chord or seeks the song. Under the folded bubble / dock. */}
+      {(!chrome || waking) && !tap && (
+        <div
+          className="stage-perf-wake"
+          aria-hidden="true"
+          onPointerDown={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            swallowTapRef.current = performance.now();
+            setChrome(true);
+            // stay through the whole touch: the click that follows must not
+            // reach the chord / key that is under the finger
+            setWaking(true);
+            clearTimeout(wakeTimer.current);
+            wakeTimer.current = setTimeout(() => setWaking(false), 450);
+          }}
+          onClick={(e) => e.stopPropagation()}
+          onWheel={() => setChrome(true)}
+        />
       )}
 
       <header className="stage-perf-top glass" dir={dir}>

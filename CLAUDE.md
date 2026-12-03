@@ -5092,3 +5092,15 @@ no tools).
   -> G, A7 D7 E7 blues, Dm–G Dorian, Yesterday (A7 leads to Dm, G leads to
   C), B♭, borrowed Fm / A♭ / B♭ in C. Playwright 390 HE + 1180 EN: box
   shown, E · E7 merged, chord pop land / avoid; smoke 28 + 28.
+- v1.0.328 (user: "when the controls are hidden, the first touch must
+  only bring them back; only a second touch may change anything — now a
+  touch shows them AND scrolls / acts"): the iOS video-player rule. While
+  the Performer's controls are hidden (`!chrome`, not in tap-sync) an
+  invisible `.stage-perf-wake` layer covers the chart (under the folded
+  bubble / bars, z-index auto; touch-action none): pointerdown =
+  setChrome(true) only — no scroll, no chord picture, no seek, no swipe;
+  the layer stays 450 ms after (`waking`) so the click that follows can't
+  reach the chord under the finger; a wheel on it only wakes too.
+  Playwright 390 (touch): after 5.8 s hidden -> tap on a chord = controls
+  only, 2nd tap = the chord picture; a drag while hidden = no scroll;
+  smoke 28 + 28.

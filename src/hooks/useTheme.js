@@ -1,28 +1,59 @@
 import { useEffect, useState } from 'react';
 
 const STORAGE_KEY = 'theme';
+const DARK_QUERY = '(prefers-color-scheme: dark)';
 
+// Appearance = 'light' | 'dark' | 'auto' (v1.0.326, as iOS Settings ›
+// Display & Brightness: Light / Dark / Automatic). A stored Light / Dark
+// choice stays as it was; a device with no choice yet follows the system
+// (Automatic) — the way Apple's own apps behave.
 function getInitialTheme() {
-  const stored = localStorage.getItem(STORAGE_KEY);
-  if (stored === 'light' || stored === 'dark') return stored;
-  // Light, always, on first launch — deliberately NOT following the OS/
-  // browser's own prefers-color-scheme. A first-time visitor whose device
-  // happens to be in Dark Mode (very common by default on iOS) shouldn't
-  // land on a dark app before they've ever made a choice here; Dark stays
-  // one tap away in Settings and is remembered from then on.
-  return 'light';
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === 'light' || stored === 'dark' || stored === 'auto') return stored;
+  } catch {
+    /* ignore */
+  }
+  return 'auto';
 }
 
-// Persists the user's explicit Light/Dark choice and stamps it onto <html>
-// as data-theme, which index.css keys off of — once set, this always wins
-// over whatever the OS/browser happens to prefer.
+function systemDark() {
+  try {
+    return window.matchMedia?.(DARK_QUERY).matches ?? false;
+  } catch {
+    return false;
+  }
+}
+
+// `theme` = the user's setting; <html data-theme> always gets the RESOLVED
+// light / dark (index.css keys off it), and follows the system live while
+// the setting is Automatic (evening -> dark, morning -> light).
 export function useTheme() {
   const [theme, setTheme] = useState(getInitialTheme);
+  const [dark, setDark] = useState(systemDark);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem(STORAGE_KEY, theme);
+    if (theme !== 'auto' || !window.matchMedia) return undefined;
+    const mq = window.matchMedia(DARK_QUERY);
+    const on = () => setDark(mq.matches);
+    on();
+    mq.addEventListener?.('change', on);
+    return () => mq.removeEventListener?.('change', on);
   }, [theme]);
 
-  return { theme, setTheme };
+  const resolved = theme === 'auto' ? (dark ? 'dark' : 'light') : theme;
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = resolved;
+  }, [resolved]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, theme);
+    } catch {
+      /* ignore */
+    }
+  }, [theme]);
+
+  return { theme, setTheme, resolvedTheme: resolved };
 }

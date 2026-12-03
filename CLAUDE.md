@@ -5050,3 +5050,13 @@ no tools).
   mode practised with "% correct · N answers · Best streak n"; a tap
   starts that mode. Lifetime stats now carry `at` (last practised, for the
   order). Note: the keys are per MODE, shared by guitar and piano.
+- v1.0.326 (user: "an Automatic appearance that follows the phone?" ->
+  yes, iOS Settings' Light / Dark / Automatic): useTheme's setting =
+  'light' | 'dark' | 'auto'; <html data-theme> always gets the RESOLVED
+  light / dark, following `prefers-color-scheme` live (matchMedia change
+  listener) while Automatic. Settings › Display › Appearance = three
+  check rows (Light · Dark · Automatic; `settings.auto`), the summary
+  line shows "Automatic". A device with no stored choice = Automatic (was
+  always Light); a stored Light / Dark stays. Playwright: fresh + system
+  dark -> dark, system flips to light -> light live, stored dark / light
+  win over the system; smoke 28 + 28.

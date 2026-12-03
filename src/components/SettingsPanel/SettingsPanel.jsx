@@ -357,7 +357,7 @@ export function SettingsBody({
       : "audioInput.mode.direct",
   );
   const displayValue = [
-    t(theme === "dark" ? "settings.dark" : "settings.light"),
+    t(theme === "auto" ? "settings.auto" : theme === "dark" ? "settings.dark" : "settings.light"),
     showHand ? t(leftHanded ? "tuning.hand.left" : "tuning.hand.right") : null,
   ]
     .filter(Boolean)
@@ -566,13 +566,18 @@ export function SettingsBody({
               >
                 <CheckRow
                   label={t("settings.light")}
-                  checked={theme !== "dark"}
+                  checked={theme === "light"}
                   onClick={() => onThemeChange("light")}
                 />
                 <CheckRow
                   label={t("settings.dark")}
                   checked={theme === "dark"}
                   onClick={() => onThemeChange("dark")}
+                />
+                <CheckRow
+                  label={t("settings.auto")}
+                  checked={theme === "auto"}
+                  onClick={() => onThemeChange("auto")}
                 />
               </div>
               {showHand && (

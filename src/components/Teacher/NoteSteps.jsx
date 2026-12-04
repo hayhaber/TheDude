@@ -59,7 +59,13 @@ export function NoteSteps() {
               style={{ gridColumn: `${from + 1} / span ${span}`, '--span': span }}
             >
               <span className="ns-step-num">{half ? '½' : '1'}</span>
-              <span className="ns-step-bracket" aria-hidden="true" />
+              {half ? (
+                <svg className="ns-step-caret" viewBox="0 0 20 10" preserveAspectRatio="none" aria-hidden="true">
+                  <polyline points="1,9.5 10,1 19,9.5" />
+                </svg>
+              ) : (
+                <span className="ns-step-bracket" aria-hidden="true" />
+              )}
             </div>
           );
         })}
@@ -86,7 +92,7 @@ export function NoteSteps() {
           <b>1</b> {he ? 'טון' : 'tone'}
         </span>
         <span>
-          <b className="is-half">½</b> {he ? 'חצי טון' : 'semitone'}
+          <svg className="ns-legend-caret" viewBox="0 0 20 10" aria-hidden="true"><polyline points="1,9.5 10,1 19,9.5" /></svg> <b className="is-half">½</b> {he ? 'חצי טון' : 'semitone'}
         </span>
         <span>
           <i className="ns-between is-key" aria-hidden="true" /> {he ? 'צליל ביניים: ♯ / ♭' : 'a note between: ♯ / ♭'}

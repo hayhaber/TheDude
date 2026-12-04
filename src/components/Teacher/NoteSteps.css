@@ -33,7 +33,7 @@
   color: var(--text);
 }
 .ns-step-bracket {
-  height: 6px;
+  height: 8px;
   margin: 2px 0 0;
   border: 1.5px solid var(--text-secondary);
   border-bottom: 0;
@@ -122,4 +122,30 @@
 }
 .ns-hear {
   margin-top: 10px;
+}
+
+/* a semitone = a caret ^ (the user's sketch: A_B^C_D_E^F_G) */
+.ns-step-caret {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 2px;
+  overflow: visible;
+}
+.ns-step-caret polyline,
+.ns-legend-caret polyline {
+  fill: none;
+  stroke: #c93400;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.ns-legend-caret {
+  width: 14px;
+  height: 8px;
+}
+[data-theme='dark'] .ns-step-caret polyline,
+[data-theme='dark'] .ns-legend-caret polyline {
+  stroke: #ff9f0a;
 }

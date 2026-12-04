@@ -5183,3 +5183,7 @@ no tools).
   Hear = A3 → A4 with the sounding note lit. Text names the syllables
   without "A = לה" equations (they broke the bidi in justified Hebrew).
   Playwright 390 HE + 1180 EN.
+- v1.0.333 (user: "mark the semitones with a caret ^"): in the NoteSteps
+  diagram a semitone (B–C, E–F) is drawn as a caret ^ (SVG polyline,
+  orange, `.ns-step-caret`) instead of the flat bracket a tone keeps — as
+  in his sketch A_B^C_D_E^F_G; the legend's ½ has the same small caret.

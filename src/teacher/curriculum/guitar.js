@@ -846,18 +846,18 @@ const lessonCleanNotes = {
   level: 0,
   title: L('Notes on the neck: tone and semitone', 'הצלילים על הצוואר: טון וחצי טון'),
   objective: L(
-    'Know the musical alphabet, how far a semitone and a tone are on the neck, and play clean notes and a first melody.',
-    'להכיר את האלפבית המוזיקלי, לדעת כמה רחוק חצי טון וטון על הצוואר, ולנגן צלילים נקיים ומנגינה ראשונה.'
+    'Know the note names, find a semitone and a tone on the neck, and play clean notes and a first melody.',
+    'להכיר את שמות הצלילים, למצוא חצי טון וטון על הצוואר, ולנגן צלילים נקיים ומנגינה ראשונה.'
   ),
   minutes: 15,
   skills: ['tone-semitone', 'clean-notes', 'finger-1234'],
   steps: [
     {
       kind: 'explain',
-      title: L('The musical alphabet', 'האלפבית המוזיקלי'),
+      title: L('Note names', 'שמות הצלילים'),
       text: L(
-        'Music uses seven letters: A B C D E F G, then A again, higher. Between most neighbours there is one more note, named with a sharp (♯, higher) or a flat (♭, lower): between F and G sits F♯. Two pairs have nothing between them: E–F and B–C. Twelve notes in all, then the circle starts again an octave higher.',
-        `במוזיקה יש שבע אותיות: ${H('A B C D E F G')}, ואז שוב ${H('A')}, גבוה יותר. בין רוב השכנים יש עוד צליל אחד, שנקרא בדיאז (${H('♯')}, גבוה יותר) או במול (${H('♭')}, נמוך יותר): בין ${H('F')} ל־${H('G')} נמצא ${H('F♯')}. לשני זוגות אין שום דבר ביניהם: ${H('E–F')} ו־${H('B–C')}. סך הכול שנים־עשר צלילים, ואז המעגל מתחיל שוב אוקטבה גבוה יותר.`
+        'Notes are named with seven letters: A\u00a0B\u00a0C\u00a0D\u00a0E\u00a0F\u00a0G. After G the sequence starts again on A, one octave higher — the same note name at twice the frequency. The smallest step in Western music is the semitone. Between most neighbouring letters lies one more note, named with an accidental: a sharp ♯ raises a note by a semitone, a flat ♭ lowers it by a semitone. So the note between F and G is F♯, also called G♭ — two names for the same pitch. Two pairs of neighbours are only a semitone apart, with no note between them: E–F and B–C. An octave therefore holds twelve different notes, each a semitone from the next.',
+        `${H('A\u00a0B\u00a0C\u00a0D\u00a0E\u00a0F\u00a0G')} — אלה שבעת שמות הצלילים. אחרי ${H('G')} הרצף חוזר ל־${H('A')}, אוקטבה אחת גבוה יותר — אותו שם צליל, בתדר כפול. המרווח הקטן ביותר במוזיקה המערבית הוא חצי טון. בין רוב האותיות הסמוכות יש צליל נוסף, ושמו נקבע בעזרת סימן היתק: דיאז ${H('♯')} מגביה צליל בחצי טון, ובמול ${H('♭')} מנמיך צליל בחצי טון. לכן הצליל שבין ${H('F')} ל־${H('G')} הוא ${H('F♯')}, שנקרא גם ${H('G♭')} — שני שמות לאותו צליל. בשני זוגות סמוכים המרחק הוא חצי טון בלבד, ואין ביניהם צליל: ${H('E–F')} ו־${H('B–C')}. באוקטבה יש אפוא שנים־עשר צלילים שונים, וכל אחד מהם רחוק חצי טון מהבא אחריו.`
       ),
     },
     {
@@ -866,8 +866,8 @@ const lessonCleanNotes = {
       labels: 'note',
       title: L('Semitone and tone', 'חצי טון וטון'),
       text: L(
-        'On the guitar every fret is a SEMITONE — the smallest step. Two frets are a TONE. Look at string 1: E (open) to F is one fret, a semitone; F to G is two frets, a tone. The small number under each note is its fret. Press Hear: six notes, each a semitone above the last.',
-        `בגיטרה כל שריג הוא חצי טון — הצעד הקטן ביותר. שני שריגים הם טון. הסתכל על מיתר 1: מ־${H('E')} (פתוח) ל־${H('F')} זה שריג אחד, חצי טון; מ־${H('F')} ל־${H('G')} שני שריגים, טון. המספר הקטן מתחת לכל צליל הוא השריג שלו. לחץ שמע: שישה צלילים, כל אחד חצי טון מעל הקודם.`
+        'On the guitar each fret raises a string’s pitch by one semitone; two frets make a whole tone. On string 1: from E (the open string) to F at fret 1 is a semitone; from F to G at fret 3 is a tone. The small number under each note is its fret. Press Hear: six notes rising by semitones — a chromatic scale.',
+        `בגיטרה כל שריג מגביה את צליל המיתר בחצי טון, ושני שריגים הם טון שלם. במיתר 1: מ־${H('E')} של המיתר הפתוח ל־${H('F')} בשריג 1 — חצי טון; מ־${H('F')} ל־${H('G')} בשריג 3 — טון. המספר הקטן מתחת לכל צליל הוא מספר השריג. לחץ שמע: שישה צלילים שעולים בחצאי טונים — סולם כרומטי.`
       ),
     },
     {
@@ -891,8 +891,8 @@ const lessonCleanNotes = {
       options: [L('A semitone — fret 1', 'חצי טון — שריג 1'), L('A tone — fret 2', 'טון — שריג 2')],
       answer: 0,
       why: L(
-        'B–C is one of the two pairs with no note between them (with E–F), so C is only one fret up.',
-        `${H('B–C')} הוא אחד משני הזוגות שאין ביניהם צליל (יחד עם ${H('E–F')}), ולכן ${H('C')} נמצא שריג אחד למעלה.`
+        'B–C, like E–F, is a semitone with no note between, so C is at fret 1.',
+        `${H('B–C')}, בדומה ל־${H('E–F')}, הוא חצי טון שאין בו צליל ביניים, ולכן ${H('C')} נמצא בשריג 1.`
       ),
     },
     {
@@ -901,8 +901,8 @@ const lessonCleanNotes = {
       text: L('Press fret 1 on string 1 with your index finger and pick it. Check:', 'לחץ על שריג 1 במיתר 1 עם האצבע המורה ופרוט. בדוק:'),
       items: [
         L('The very tip of the finger presses, the finger curved.', 'קצה האצבע לוחץ, והאצבע מעוגלת.'),
-        L('Just behind the fret wire — not on it, not in the middle of the gap.', 'ממש מאחורי הסריג — לא עליו ולא באמצע המרווח.'),
-        L('If it buzzes, move closer to the fret before pressing harder.', 'אם יש זמזום, התקרב לסריג לפני שאתה לוחץ חזק יותר.'),
+        L('Just behind the fret wire, on the head’s side — not on the wire, not in the middle of the space.', 'ממש לפני פס המתכת של השריג, בצד של הראש — לא על הפס ולא באמצע המרווח.'),
+        L('If it buzzes, move closer to the fret wire before pressing harder.', 'אם יש זמזום, קרב את האצבע לפס המתכת לפני שאתה לוחץ חזק יותר.'),
         L('One finger per fret: index on fret 1, middle on 2, ring on 3, pinky on 4.', 'אצבע לכל שריג: מורה על שריג 1, אמה על 2, קמיצה על 3, זרת על 4.'),
       ],
     },
@@ -912,8 +912,8 @@ const lessonCleanNotes = {
       labels: 'finger',
       title: L('Play E F G F E', `נגן ${H('E F G F E')}`),
       text: L(
-        'E open, F at fret 1 (a semitone up, finger 1), G at fret 3 (a tone above F, finger 3). Keep finger 1 down on F while you add finger 3 — then lift 3 to go back to F.',
-        `${H('E')} פתוח, ${H('F')} בשריג 1 (חצי טון למעלה, אצבע 1), ${H('G')} בשריג 3 (טון מעל ${H('F')}, אצבע 3). השאר את אצבע 1 על ${H('F')} כשאתה מוסיף את אצבע 3 — ואז הרם את 3 כדי לחזור ל־${H('F')}.`
+        'E is the open string; F is at fret 1 with finger 1, a semitone above E; G is at fret 3 with finger 3, a tone above F. Keep finger 1 down on F while you add finger 3, then lift finger 3 to return to F.',
+        `${H('E')} — המיתר הפתוח; ${H('F')} — שריג 1, אצבע 1, חצי טון מעל ${H('E')}; ${H('G')} — שריג 3, אצבע 3, טון מעל ${H('F')}. השאר את אצבע 1 על ${H('F')} כשאתה מוסיף את אצבע 3, ואז הרם את אצבע 3 כדי לחזור ל־${H('F')}.`
       ),
     },
     {
@@ -922,8 +922,8 @@ const lessonCleanNotes = {
       labels: 'finger',
       title: L('Same on string 2: B C D C B', `אותו דבר על מיתר 2: ${H('B C D C B')}`),
       text: L(
-        'B open, C at fret 1 (B–C is a semitone), D at fret 3 (a tone above C).',
-        `${H('B')} פתוח, ${H('C')} בשריג 1 (${H('B–C')} הוא חצי טון), ${H('D')} בשריג 3 (טון מעל ${H('C')}).`
+        'B is the open string; C is at fret 1, a semitone above B; D is at fret 3, a tone above C. Same fingers as on string 1.',
+        `${H('B')} — המיתר הפתוח; ${H('C')} — שריג 1, חצי טון מעל ${H('B')}; ${H('D')} — שריג 3, טון מעל ${H('C')}. אותן אצבעות כמו במיתר 1.`
       ),
     },
     {
@@ -933,8 +933,8 @@ const lessonCleanNotes = {
       skill: 'clean-notes',
       title: L('Your first melody', 'המנגינה הראשונה שלך'),
       text: L(
-        'Those six notes are enough for the start of Beethoven’s “Ode to Joy”. Press Hear first, then play along with the teacher listening. A repeated note is just picked again.',
-        'ששת הצלילים האלה מספיקים לפתיחה של "המנון לשמחה" של בטהובן. לחץ שמע קודם, ואז נגן כשהמורה מקשיב. צליל שחוזר פשוט נפרט שוב.'
+        'The notes on these two strings are enough for the opening phrase of Beethoven’s “Ode to Joy”. Press Hear first, then play it while the teacher listens. A repeated note is picked again.',
+        'הצלילים בשני המיתרים האלה מספיקים למשפט הפתיחה של "המנון לשמחה" של בטהובן. לחץ שמע, ואז נגן כשהמורה מקשיב. צליל שחוזר על עצמו נפרט מחדש.'
       ),
     },
     {
@@ -943,8 +943,8 @@ const lessonCleanNotes = {
       labels: 'finger',
       title: L('Four semitones, four fingers', 'ארבעה חצאי טון, ארבע אצבעות'),
       text: L(
-        'A warm-up guitarists play for years: frets 1-2-3-4 on string 1 with fingers 1-2-3-4, and back — four notes, each a semitone apart. The other fingers hover close to the string.',
-        `חימום שגיטריסטים מנגנים שנים: שריגים ${H('1-2-3-4')} על מיתר 1 באצבעות ${H('1-2-3-4')}, ובחזרה — ארבעה צלילים, כל אחד חצי טון מהקודם. האצבעות האחרות מרחפות קרוב למיתר.`
+        'A chromatic warm-up for finger independence: frets 1-2-3-4 on string 1 with fingers 1-2-3-4, and back — F, F♯, G, G♯, a semitone apart. The fingers not playing stay close above the string.',
+        `חימום כרומטי לעצמאות האצבעות: שריגים ${H('1-2-3-4')} במיתר 1 באצבעות ${H('1-2-3-4')}, ובחזרה — ${H('F, F♯, G, G♯')}, חצי טון זה מזה. האצבעות שאינן מנגנות נשארות קרוב מעל המיתר.`
       ),
     },
     {
@@ -978,8 +978,8 @@ const lessonFirstChord = {
       title: L('A chord = notes together', 'אקורד = צלילים יחד'),
       shape: 'Em',
       text: L(
-        'A chord is three or more notes sounding together. E minor has three: E (the root, which names the chord), G (the minor 3rd — three semitones above E, which makes it sad-sounding “minor”) and B (the 5th, seven semitones above E). On the guitar it needs only two fingers, both on fret 2: middle finger (2) on string 5, ring finger (3) on string 4. All six strings are played — together they sound E B E G B E.',
-        `אקורד הוא שלושה צלילים או יותר שנשמעים יחד. ל־${H('E')} מינור יש שלושה: ${H('E')} (היסוד, שנותן לאקורד את שמו), ${H('G')} (הטרצה הקטנה — שלושה חצאי טון מעל ${H('E')}, היא שעושה אותו "מינור", עצוב יותר) ו־${H('B')} (הקווינטה, שבעה חצאי טון מעל ${H('E')}). בגיטרה הוא צריך רק שתי אצבעות, שתיהן על שריג 2: אמה (2) על מיתר 5, קמיצה (3) על מיתר 4. מנגנים את כל ששת המיתרים — יחד הם נשמעים ${H('E B E G B E')}.`
+        'A chord is three or more notes sounding together. E minor is a triad of three notes: E, the root, which gives the chord its name; G, the minor 3rd, three semitones above E, which gives the chord its minor quality; and B, the perfect 5th, seven semitones above E. On the guitar it takes two fingers, both at fret 2: the middle finger (2) on string 5 and the ring finger (3) on string 4. All six strings are played; from low to high they sound E B E G B E.',
+        `אקורד הוא שלושה צלילים או יותר שנשמעים יחד. ${H('E')} מינור הוא משולש של שלושה צלילים: ${H('E')} — היסוד, שנותן לאקורד את שמו; ${H('G')} — הטרצה הקטנה, שלושה חצאי טון מעל ${H('E')}, שמקנה לאקורד את אופי המינור; ו־${H('B')} — הקווינטה הזכה, שבעה חצאי טון מעל ${H('E')}. בגיטרה הוא דורש שתי אצבעות, שתיהן בשריג 2: האמה (אצבע 2) במיתר 5 והקמיצה (אצבע 3) במיתר 4. מנגנים את כל ששת המיתרים; מהנמוך לגבוה הם נשמעים ${H('E B E G B E')}.`
       ),
     },
     {

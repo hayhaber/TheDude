@@ -40,7 +40,7 @@ export const ARPS = {
     seq: [0, 0, 1, 2, 2, 1, 0, 3, 4, 4, 3, 0, 0, 3, 3],
   },
   // Finger independence: 1-2-3-4 on the high E string, frets 1-4, and back.
-  'spider-1': { root: 0, type: 'major', strings: true, gap: 0.45, notes: [[1, 1, 1], [1, 2, 2], [1, 3, 3], [1, 4, 4]], seq: [0, 1, 2, 3, 2, 1, 0] },
+  'spider-1': { root: 0, type: 'major', strings: true, sharps: true, gap: 0.45, notes: [[1, 1, 1], [1, 2, 2], [1, 3, 3], [1, 4, 4]], seq: [0, 1, 2, 3, 2, 1, 0] },
 
   // ---- Level 3 (g3-power-chords): the natural notes on strings 6 and 5 —
   // the map that names every movable shape (power chords, barre chords).

@@ -5157,3 +5157,18 @@ no tools).
   מהמורה": a checklist step with the task's own text and its metronome
   (BPM read from "at N" / "ב־N" in the text, 40–200). Seeded walk 390 HE:
   plan + session incl. the task; smoke 28 + 28.
+- LESSON TEXT, PROFESSIONAL (v1.0.331; user: "the explanation wording is
+  low-level and unclear — always write professionally and theory-correct,
+  and say when you don't know"): g0-clean-notes rewritten — step 1 "Note
+  names" (seven letter names, the octave = same name at twice the
+  frequency, the semitone as the smallest step, accidentals ♯ / ♭ raise /
+  lower by a semitone, F♯ = G♭ enharmonic, E–F and B–C natural semitones,
+  twelve pitches in the octave); "each fret raises the pitch by a
+  semitone, two frets = a whole tone", the chromatic scale named; the
+  checklist says "fret wire" consistently; spider = F F♯ G G♯ (arp
+  `spider-1` now `sharps: true` — its strip read A♭); Em = a triad: root,
+  minor 3rd (gives the minor quality), perfect 5th. Hebrew: no ♯ / ♭ in
+  parentheses, the letter list leads its sentence with no-break spaces (it
+  wrapped and justification stretched the line). OPEN: the Hebrew word
+  for fret — the code uses "שריג" (~390x) and "סריג" (~37x); not verified
+  which is standard; asked the user.

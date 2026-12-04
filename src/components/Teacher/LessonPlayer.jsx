@@ -312,10 +312,16 @@ export function ChordStep({ step, tx, leftHanded, passed, onPass }) {
   );
 }
 
-function ChangesStep({ step, tx }) {
+function ChangesStep({ step, tx, onResult: report }) {
   const { t } = useLanguage();
   const [last, setLast] = useState(null);
-  const onResult = useCallback((res) => setLast(res), []);
+  const onResult = useCallback(
+    (res) => {
+      setLast(res);
+      report?.(res);
+    },
+    [report]
+  );
   return (
     <>
       <p className="tc-text">{tx(step.text)}</p>
@@ -538,6 +544,90 @@ export function HomeworkList({ items, tx, onPractise }) {
   );
 }
 
+// The neck under a step shows the chord it is about (empty otherwise) —
+// shared by the lesson player and the daily session (teacher/today.js).
+export function useStepStage(step, onStage, finished = false) {
+  const shape = finished || !step ? null : step.shape ?? step.chord ?? step.stage ?? step.strum?.chord ?? null;
+  useEffect(() => {
+    if (!step) return;
+    // tuner / one-minute changes have their own display: no neck under them
+    // (a picture step shows the neck only when it is about a chord on it)
+    const noNeck = !finished && (step.kind === 'tune' || step.kind === 'changes' || (step.kind === 'visual' && !step.stage) || (!!step.chart && !shape));
+    // (a chord chart needs the room more than an empty neck)
+    if (!finished && step.kind === 'play') return; // PlayStep draws its own (with the current note)
+    if (!finished && step.kind === 'arp') {
+      onStage?.(arpStage(step.arp, step.labels));
+      return;
+    }
+    onStage?.(noNeck ? null : shape ? stageFor(shape) : { position: null });
+  }, [shape, onStage, finished, step]);
+}
+
+/** Whether Next may be pressed on this step (a checklist needs every tick, a quiz the right answer). */
+export const stepCanNext = (step, ticks, picked) =>
+  step.kind === 'checklist' ? step.items.every((_, k) => ticks[k]) : step.kind === 'quiz' ? picked === step.answer : true;
+
+// Lessons and the daily session show their steps (no wrapper of its own) in full screen:
+// the tab bar and the top chrome step aside while one is open.
+export function useFocusMode(on = true) {
+  useEffect(() => {
+    if (!on) return undefined;
+    const el = document.documentElement;
+    el.classList.add('lesson-focus');
+    return () => el.classList.remove('lesson-focus');
+  }, [on]);
+}
+
+/**
+ * One step's body. onMeasured({kind, count?}) fires when the mic confirmed it:
+ * a chord heard, a played line followed, a one-minute changes run, tuning.
+ */
+export function StepView({ step, tx, leftHanded, ticks, setTicks, picked, setPicked, metro, onStage, tuned = false, onMeasured, onPassSkill }) {
+  const pass = (skillId) => {
+    if (onPassSkill) onPassSkill(skillId);
+    else if (skillById(skillId)) recordPass(skillId);
+  };
+  return (
+    <>
+      {step.kind === 'explain' && <ExplainStep step={step} tx={tx} leftHanded={leftHanded} />}
+      {step.kind === 'tune' && <TuneStep step={step} tx={tx} done={tuned} onDone={() => onMeasured?.({ kind: 'tune' })} />}
+      {step.kind === 'checklist' && <ChecklistStep step={step} tx={tx} ticks={ticks} setTicks={setTicks} metro={metro} />}
+      {step.kind === 'visual' && (
+        <>
+          {step.text && <p className="tc-text">{tx(step.text)}</p>}
+          <BasicsVisual name={step.visual} tx={tx} />
+        </>
+      )}
+      {step.kind === 'quiz' && <QuizStep step={step} tx={tx} picked={picked} setPicked={setPicked} />}
+      {step.kind === 'chord' && (
+        <ChordStep
+          step={step}
+          tx={tx}
+          leftHanded={leftHanded}
+          passed={false}
+          onPass={() => {
+            pass(`chord-${step.chord}`);
+            onMeasured?.({ kind: 'chord' });
+          }}
+        />
+      )}
+      {step.kind === 'changes' && <ChangesStep step={step} tx={tx} onResult={(r) => onMeasured?.({ kind: 'changes', count: r?.count })} />}
+      {step.kind === 'arp' && <ArpStep step={step} tx={tx} />}
+      {step.kind === 'play' && (
+        <PlayStep
+          step={step}
+          tx={tx}
+          onStage={onStage}
+          onPass={() => {
+            if (step.skill) pass(step.skill);
+            onMeasured?.({ kind: 'play' });
+          }}
+        />
+      )}
+    </>
+  );
+}
+
 export function LessonPlayer({ lesson, onClose, onStage, metro }) {
   const { t, lang } = useLanguage();
   const tx = useCallback((x) => (x ? x[lang] ?? x.en : ''), [lang]);
@@ -551,6 +641,7 @@ export function LessonPlayer({ lesson, onClose, onStage, metro }) {
   const [tuned, setTuned] = useState(false);
   const step = lesson.steps[i];
   const topRef = useRef(null);
+  useFocusMode();
 
   useEffect(() => {
     reachStep(lesson.id, i);
@@ -559,26 +650,12 @@ export function LessonPlayer({ lesson, onClose, onStage, metro }) {
     topRef.current?.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
   }, [lesson.id, i]);
 
-  // The neck below shows the chord this step is about (empty otherwise).
-  const shape = finished ? null : step.shape ?? step.chord ?? step.stage ?? step.strum?.chord ?? null;
-  useEffect(() => {
-    // tuner / one-minute changes have their own display: no neck under them
-    // (a picture step shows the neck only when it is about a chord on it)
-    const noNeck = !finished && (step.kind === 'tune' || step.kind === 'changes' || (step.kind === 'visual' && !step.stage) || (!!step.chart && !shape));
-    // (a chord chart needs the room more than an empty neck)
-    if (!finished && step.kind === 'play') return; // PlayStep draws its own (with the current note)
-    if (!finished && step.kind === 'arp') {
-      onStage?.(arpStage(step.arp, step.labels));
-      return;
-    }
-    onStage?.(noNeck ? null : shape ? stageFor(shape) : { position: null });
-  }, [shape, onStage, finished, step]);
+  useStepStage(step, onStage, finished);
 
   const pass = (skillId) => skillById(skillId) && recordPass(skillId);
 
   // Gates: a checklist needs every tick, a quiz the right answer.
-  const canNext =
-    step.kind === 'checklist' ? step.items.every((_, k) => ticks[k]) : step.kind === 'quiz' ? picked === step.answer : true;
+  const canNext = stepCanNext(step, ticks, picked);
 
   const next = () => {
     // measured steps (play) pass only when the mic heard them, never by Next
@@ -627,33 +704,25 @@ export function LessonPlayer({ lesson, onClose, onStage, metro }) {
 
       <div className="tc-card tc-step" key={i}>
         <h2>{tx(step.title)}</h2>
-        {step.kind === 'explain' && <ExplainStep step={step} tx={tx} leftHanded={leftHanded} />}
-        {step.kind === 'tune' && (
-          <TuneStep
-            step={step}
-            tx={tx}
-            done={tuned}
-            onDone={() => {
+        <StepView
+          step={step}
+          tx={tx}
+          leftHanded={leftHanded}
+          ticks={ticks}
+          setTicks={setTicks}
+          picked={picked}
+          setPicked={setPicked}
+          metro={metro}
+          onStage={onStage}
+          tuned={tuned}
+          onMeasured={(r) => {
+            if (r.kind === 'tune') {
               setTuned(true);
               if (step.skill) pass(step.skill);
               next();
-            }}
-          />
-        )}
-        {step.kind === 'checklist' && <ChecklistStep step={step} tx={tx} ticks={ticks} setTicks={setTicks} metro={metro} />}
-        {step.kind === 'visual' && (
-          <>
-            {step.text && <p className="tc-text">{tx(step.text)}</p>}
-            <BasicsVisual name={step.visual} tx={tx} />
-          </>
-        )}
-        {step.kind === 'quiz' && <QuizStep step={step} tx={tx} picked={picked} setPicked={setPicked} />}
-        {step.kind === 'chord' && (
-          <ChordStep step={step} tx={tx} leftHanded={leftHanded} passed={false} onPass={() => pass(`chord-${step.chord}`)} />
-        )}
-        {step.kind === 'changes' && <ChangesStep step={step} tx={tx} />}
-        {step.kind === 'arp' && <ArpStep step={step} tx={tx} />}
-        {step.kind === 'play' && <PlayStep step={step} tx={tx} onStage={onStage} onPass={() => step.skill && pass(step.skill)} />}
+            }
+          }}
+        />
       </div>
 
       <div className="tc-nav">

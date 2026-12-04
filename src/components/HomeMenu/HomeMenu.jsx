@@ -540,6 +540,10 @@ export function HomeMenu({ onOpen, onContinue, onNextLesson, nextLesson = null, 
     };
     if (learn) {
       const go = learn.go ?? (() => onOpen({ ...learn.open, card: card.key }));
+      if (learn.kind === 'session')
+        return learn.done
+          ? { label: t('home.primary.btnOpen'), caption: t('home.primary.sessionDone'), go }
+          : { label: learn.started ? CONT : START, caption: `${t('home.primary.session')} · ${t('today.summary', { min: learn.minutes, n: learn.count })}`, go };
       if (learn.kind === 'lesson' && nextLesson && onNextLesson) return lessonPrimary();
       if (learn.kind === 'goal') return { label: CONT, caption: `${t('home.primary.goal')}: ${loc(learn.title)} · ${t('home.primary.goalSub')}`, go };
       if (learn.kind === 'weak') {

@@ -9,7 +9,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { BackButton } from '../HomeButton/BackButton';
 import { MoreMenu } from '../MoreMenu/MoreMenu';
 import { LibraryRow } from '../PracticeView/PracticeHome';
-import { ChecklistStep } from '../Teacher/LessonPlayer';
+import { ChecklistStep, useFocusMode } from '../Teacher/LessonPlayer';
 import { StaffNotation } from '../StaffNotation/StaffNotation';
 import { usePitchDetection } from '../../hooks/usePitchDetection';
 import { useMicChordDetector } from '../../hooks/useMicChordDetector';
@@ -523,6 +523,7 @@ const FLAT_STAFF_KEYS = new Set(['F', 'Dm', 'Bb', 'Gm']);
 const stepFlats = (step) => FLAT_STAFF_KEYS.has(step?.staff?.key) || /[A-G]b\d/.test(`${step?.notes ?? ''} ${step?.keys ?? ''} ${step?.staff?.notes ?? ''}`);
 
 function LessonPlayer({ lesson, startAt = null, onClose, setStage: setStageRaw, noteRef, metro }) {
+  useFocusMode();
   const { t, lang } = useLanguage();
   const tx = useCallback((x) => (x ? x[lang] ?? x.en : ''), [lang]);
   const [state] = useTeacher();
@@ -697,7 +698,7 @@ function PathList({ state, tx, onOpen }) {
   ));
 }
 
-export function PianoTeacherView({ onStage, noteRef, metro, initialScreen = null }) {
+export function PianoTeacherView({ onStage, noteRef, metro, initialScreen = null, onLibrary = null }) {
   const { t, lang } = useLanguage();
   const tx = useCallback((x) => (x ? x[lang] ?? x.en : ''), [lang]);
   const [state] = useTeacher();
@@ -842,6 +843,9 @@ export function PianoTeacherView({ onStage, noteRef, metro, initialScreen = null
                 </svg>
               </span>
             </button>
+            {onLibrary && (
+              <LibraryRow color="#af52de" icon="studies" title={tx(L('Library', 'ספרייה'))} desc={tx(L('Theory courses: reading music and more', 'קורסי תאוריה: קריאת תווים ועוד'))} onClick={onLibrary} />
+            )}
           </div>
 
           {hw.length > 0 && (

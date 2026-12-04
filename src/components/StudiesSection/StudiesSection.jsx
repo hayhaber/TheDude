@@ -85,6 +85,7 @@ export function StudiesSection({
   triadMetro,
   browsing = false,
   onBrowse = () => {},
+  onExit = null,
 }) {
   const { t, lang } = useLanguage();
   const { instrument } = useInstrument();
@@ -110,6 +111,7 @@ export function StudiesSection({
           under an iOS back button; the Learn tab / segment returns here. */}
       {browsing ? (
         <div className="ph studies-library">
+          {onExit && <BackButton label={t('nav.group.learn')} onClick={onExit} />}
           <div className="ph-head">
             <h1>{t('studies.title')}</h1>
             <p className="subtitle">{t('studies.lead')}</p>

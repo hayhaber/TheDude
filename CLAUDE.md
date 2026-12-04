@@ -5104,3 +5104,45 @@ no tools).
   Playwright 390 (touch): after 5.8 s hidden -> tap on a chord = controls
   only, 2nd tap = the chord picture; a drag while hidden = no scroll;
   smoke 28 + 28.
+- TODAY = THE TEACHER'S DAILY SESSION (v1.0.329, 2026-12-04; learning
+  redesign stage 1 of the review doc
+  https://claude.ai/artifact/2DJ6t21vn5iNUpRYYkCYBJ — user: "the learning
+  isn't organised, no guidance, even I don't know what to do"; mockup canvas
+  https://claude.ai/artifact/AU4FJfznfcTNbT41sPFAbV approved, "build";
+  rollback branch `ui-pre-today-v1.0.328`). Pure `teacher/today.js`
+  `buildToday(state, {minutes, day})` (guitar): warm-up (the spider play
+  step, once a lesson past g0-basics was started) · spaced REVIEW of a
+  mastered chord (due 3 / 7 / 21 days after its last pass, most overdue,
+  >= 20 min) · NEW = the next lesson from its saved step, 1–5 steps that fit
+  the minutes left ("steps 3–7 of 8"); it WAITS while >= 2 measured
+  homework items are open and the lesson isn't started (< 30 min) · PRACTICE
+  = open homework (one-minute changes pairs, play lines; 1 at 10 min, 2
+  above) · SONG = the newest chord chart of a finished lesson (>= 20 min).
+  Items = ordinary lesson steps. `todayLine` (the teacher's sentence above
+  Start), `heardLines` (after: changes count vs best / target, review
+  rang clean, skipped -> back tomorrow), `tomorrowItems`; teacher state
+  gains `todayMinutes` (10 / 20 / 30, default nearest to the intake) and
+  `today {day, done[]}` (`markTodayItem`, `itemDone` — any lesson part
+  counts as today's new item). UI `components/Teacher/Today.jsx` + css:
+  `TodayCard` leads the teacher's home (list with Apple-colour tiles, ✓
+  when done, Segmented 10|20|30, the line, ONE Start / Continue / Again);
+  `TodaySession` = full screen (×, progress per item + "N min left",
+  kind eyebrow + name, a 1.4 s "up next" card, the step via the lesson
+  player's `StepView`; a measured step (chord heard, line played, changes
+  run) moves on by itself 1.2 / 2.2 s later; Skip | Next in one row;
+  lesson parts call reachStep / finishLesson); summary = ✓, minutes, up to
+  3 measured tiles, "What I heard", "Tomorrow", Done. LessonPlayer split:
+  exported `StepView`, `useStepStage`, `stepCanNext`, `useFocusMode`
+  (html.lesson-focus hides the tab bar + top chrome — guitar lessons, piano
+  lessons and the session are full screen). Teacher home: Today card ·
+  My progress (+ "Check: D–A best of 30 · day n of 2") · goal rows ·
+  LIBRARY row (-> Theory list, App `openLibrary`; also on the piano
+  teacher) · wanted songs; the "Today's practice" homework group and the
+  Achievements row left (Achievements = ••• item). NAV_GROUPS learn =
+  ['teacher'] only (also coach, studies): no Teacher | Theory switch;
+  StudiesSection `onExit` = a Back circle on the course list. Home Guitar
+  card primary = "Today's practice · N min · n items" (App homeLearnFor
+  kind 'session' -> TeacherView initialScreen 'session' starts it; done ->
+  "Open"). Playwright seeded student (D–A done, E in progress, D due for
+  review, best 19) 390 HE + 1180 EN: plan, session through every item,
+  summary, card after; smoke 28 + 28. Mic steps NOT verified with a guitar.

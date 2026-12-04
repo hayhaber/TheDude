@@ -32,7 +32,9 @@ export const SECTIONS = [
 // order; the first visible one is the group's default. `also` = screens
 // opened from inside the group (the Coach) that light its tab too.
 export const NAV_GROUPS = [
-  { key: 'learn', labelKey: 'nav.group.learn', icon: 'teacher', members: ['teacher', 'studies'], also: ['coach'] },
+  // Learn = the teacher's daily session (v1.0.329); Theory is a Library row
+  // inside it, not a segmented control beside it.
+  { key: 'learn', labelKey: 'nav.group.learn', icon: 'teacher', members: ['teacher'], also: ['coach', 'studies'] },
   { key: 'practice', labelKey: 'nav.practice', icon: 'practice', members: ['practice', 'bassPractice'] },
   { key: 'chords', labelKey: 'nav.chords', icon: 'chords', pianoIcon: 'pianoChords', members: ['chords'] },
   // Songs (finding chords / tabs / files on the web) is reached from

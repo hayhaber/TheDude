@@ -9,14 +9,15 @@ import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { localize } from '../../i18n/localize';
 import { LESSONS, LEVELS } from '../../teacher/curriculum/guitar';
-import { nextLesson, openHomework } from '../../teacher/mastery';
+import { homeworkStatus, nextLesson, openHomework } from '../../teacher/mastery';
+import { buildToday } from '../../teacher/today';
+import { TodayCard } from './Today';
 import { setTeacherGoal } from '../../teacher/teacherState';
 import { loadPerf } from '../../coach/perfLog';
 import { launch } from '../../coach/launchBus';
 import { sectionMastery, weakestSection } from '../../music/lickTrainer/practiceModes';
 import { soloSection } from '../../music/lickTrainer/library';
 import { LibraryRow } from '../PracticeView/PracticeHome';
-import { HomeworkList } from './LessonPlayer';
 import '../PracticeView/PracticeHome.css';
 import { Select } from '../ui/Select';
 
@@ -127,7 +128,7 @@ const tabSearch = (line) =>
     ? 'https://www.tab4u.com/resultsSimple?tab=songs&q=' + encodeURIComponent(line)
     : 'https://www.ultimate-guitar.com/search.php?search_type=title&value=' + encodeURIComponent(line);
 
-export function TeacherHome({ state, tx, coachGoal, coachGoalTitle, gp, onOpen, onScreen, onPractise, onPickSolo }) {
+export function TeacherHome({ state, tx, coachGoal, coachGoalTitle, gp, onOpen, onScreen, onPickSolo, onStartToday, onLibrary }) {
   const { t, lang } = useLanguage();
   const prog = levelProgress(state);
   const hw = openHomework(state);
@@ -145,8 +146,12 @@ export function TeacherHome({ state, tx, coachGoal, coachGoalTitle, gp, onOpen, 
         .join(' · ')
     : '';
 
+  // The daily session leads (v1.0.329); the old heroes stay for a day with
+  // nothing to practise (every written lesson done, nothing open).
+  const hasToday = buildToday(state).items.length > 0;
   let hero;
-  if (solo && plan) {
+  if (hasToday) hero = <TodayCard state={state} tx={tx} onStart={onStartToday} />;
+  else if (solo && plan) {
     const s = plan.sec;
     hero = (
       <Hero
@@ -196,8 +201,10 @@ export function TeacherHome({ state, tx, coachGoal, coachGoalTitle, gp, onOpen, 
       </div>
     );
   }
-  const goalHero = (solo && plan) || (coachGoal && showGoal);
   const levelName = tx(LEVELS.find((l) => l.n === prog.level)?.title);
+  // The unit's measured check, when one is open (best of the week vs the target, days met).
+  const check = hw.map(({ item }) => item).find((x) => x.kind === 'changes' && x.pair);
+  const checkSt = check ? homeworkStatus(check, state) : null;
 
   return (
     <>
@@ -215,6 +222,16 @@ export function TeacherHome({ state, tx, coachGoal, coachGoalTitle, gp, onOpen, 
             <span className="ph-desc">
               {tx(L(`Level ${prog.level} · ${levelName} · lesson ${prog.at} of ${prog.of}`, `רמה ${prog.level} · ${levelName} · שיעור ${prog.at} מתוך ${prog.of}`))}
             </span>
+            {check && (
+              <span className="ph-desc">
+                {tx(
+                  L(
+                    `Check: ${check.pair.join('–')} ${checkSt.best ?? 0} of ${check.min} a minute · day ${Math.min(checkSt.daysMet, 2)} of 2`,
+                    `בדיקה: \u2066${check.pair.join('–')}\u2069 ${checkSt.best ?? 0} מתוך ${check.min} בדקה · יום ${Math.min(checkSt.daysMet, 2)} מתוך 2`
+                  )
+                )}
+              </span>
+            )}
             <span className="tc-pbar" aria-hidden="true">
               <span style={{ width: Math.round(prog.share * 100) + '%' }} />
             </span>
@@ -225,19 +242,7 @@ export function TeacherHome({ state, tx, coachGoal, coachGoalTitle, gp, onOpen, 
             </svg>
           </span>
         </button>
-        {goalHero && next?.steps && (
-          <LibraryRow color="#007aff" icon="teacher" title={tx(next.title)} desc={tx(L('Next lesson', 'השיעור הבא'))} onClick={() => onOpen(next)} />
-        )}
       </div>
-
-      {hw.length > 0 && (
-        <div className="tc-section">
-          <span className="tc-section-head">{tx(L('Today’s practice', 'התרגול של היום'))}</span>
-          <div className="tc-card">
-            <HomeworkList items={hw} tx={tx} onPractise={onPractise} />
-          </div>
-        </div>
-      )}
 
       <div className="ph-group">
         {solo && <LibraryRow color="#ff9500" icon="path" title={tx(L('The solo plan', 'תוכנית הסולו'))} desc={tx(L('Sections, tempos, today’s session', 'קטעים, מהירויות, האימון של היום'))} onClick={() => onScreen('soloPlan')} />}
@@ -251,7 +256,9 @@ export function TeacherHome({ state, tx, coachGoal, coachGoalTitle, gp, onOpen, 
             onClick={() => onScreen('goal')}
           />
         )}
-        <LibraryRow color="#af52de" icon="studies" title={t('teacher.rewards.title')} desc={t('teacher.rewards.text')} onClick={() => onScreen('rewards')} />
+        {onLibrary && (
+          <LibraryRow color="#af52de" icon="studies" title={tx(L('Library', 'ספרייה'))} desc={tx(L('Theory courses: triads, CAGED, scales and more', 'קורסי תאוריה: טריאדות, CAGED, סולמות ועוד'))} onClick={onLibrary} />
+        )}
       </div>
 
       {wanted.length > 0 && (

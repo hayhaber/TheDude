@@ -122,6 +122,7 @@ import { registerLauncher, setPendingMinuteChanges } from './coach/launchBus';
 import { Onboarding } from './components/Onboarding/Onboarding';
 import { AccountGate, useNeedsAccount } from './cloud/AccountGate';
 import { homeCardFor, levelOf, loadOnboarding, needsOnboarding } from './onboarding/onboardingState';
+import { buildToday, doneToday as todayDone, itemDone } from './teacher/today';
 import { getTeacher, pianoTeacherStore } from './teacher/teacherState';
 import { nextPianoLesson } from './teacher/pianoTeacher';
 import { nextLesson as teacherNextLesson } from './teacher/mastery';
@@ -2316,6 +2317,21 @@ function App() {
     })();
     if (inst === 'guitar') {
       const st = getTeacher();
+      // The teacher's daily session leads (v1.0.329), once the teacher knows the student.
+      if (st.intake) {
+        const plan = buildToday(st);
+        if (plan.items.length) {
+          const left = plan.items.filter((x) => !itemDone(x, todayDone(st)));
+          return {
+            kind: 'session',
+            minutes: plan.items.reduce((n, x) => n + x.minutes, 0),
+            count: plan.items.length,
+            done: left.length === 0,
+            started: left.length > 0 && left.length < plan.items.length,
+            go: () => goTeacher(left.length === 0 ? 'today' : 'session'),
+          };
+        }
+      }
       const l = homeNextLesson;
       const saved = l && st.lessons?.[l.id];
       const inProgress = l && saved && !saved.done && (saved.at ?? 0) > 0;
@@ -2373,10 +2389,17 @@ function App() {
     }
     return null;
   };
-  const goTeacher = () => {
+  // The teacher's Library row -> the Theory course list (v1.0.329: Learn has
+  // no Teacher | Theory switch any more).
+  const openLibrary = () => {
+    setStudiesBrowse(true);
+    setActiveSection('studies');
+  };
+
+  const goTeacher = (screen = 'today') => {
     if (instrument !== 'guitar') setInstrument('guitar');
     enteredCardRef.current = 'guitar';
-    setTeacherStart((v) => ({ screen: 'today', n: v.n + 1 }));
+    setTeacherStart((v) => ({ screen, n: v.n + 1 }));
     setActiveSection('teacher');
     setHome(false);
     setLeftHome(true);
@@ -2727,6 +2750,7 @@ function App() {
           onCourseChange={setStudiesCourse}
           browsing={studiesBrowse}
           onBrowse={setStudiesBrowse}
+          onExit={supportsInstrument('teacher', instrument) ? () => setActiveSection('teacher') : null}
           onChordBuilderStage={setChordBuilderStage}
           onTriadStage={setTriadStage}
           triadMetro={teacherMetro}
@@ -2816,10 +2840,10 @@ function App() {
       {activeSection === 'coach' && <CoachView />}
       {activeSection === 'bassPractice' && <BassPracticeView bp={bassPractice} free={bassFree} metronome={metronome} start={bassStart} />}
       {activeSection === 'teacher' && instrument !== 'piano' && (
-        <TeacherView key={teacherStart.n} initialScreen={teacherStart.screen} initialLesson={teacherStart.lesson ?? null} onStage={setTeacherStage} metro={teacherMetro} gp={teacherGp} />
+        <TeacherView key={teacherStart.n} initialScreen={teacherStart.screen} initialLesson={teacherStart.lesson ?? null} onStage={setTeacherStage} metro={teacherMetro} gp={teacherGp} onLibrary={openLibrary} />
       )}
       {activeSection === 'teacher' && instrument === 'piano' && (
-        <PianoTeacherView key={teacherStart.n} initialScreen={teacherStart.screen} onStage={setPianoTeacherStage} noteRef={pianoTeacherNoteRef} metro={teacherMetro} />
+        <PianoTeacherView key={teacherStart.n} initialScreen={teacherStart.screen} onStage={setPianoTeacherStage} noteRef={pianoTeacherNoteRef} metro={teacherMetro} onLibrary={openLibrary} />
       )}
     </AppShell>
     </>

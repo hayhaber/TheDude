@@ -20,6 +20,8 @@ import { onPerf } from '../../coach/perfLog';
 import { HomeworkList, LessonPlayer, PlayStep } from './LessonPlayer';
 import { GoalPick, PathList, SoloGoalForm, SoloPlan, TeacherHome } from './TeacherHome';
 import { MoreMenu } from '../MoreMenu/MoreMenu';
+import { TodaySession } from './Today';
+import { todayMinutes } from '../../teacher/today';
 import '../ModeToggle/ModeToggle.css';
 import './Teacher.css';
 import { Select } from '../ui/Select';
@@ -262,7 +264,7 @@ function PathView({ state, tx, onOpen }) {
   );
 }
 
-export function TeacherView({ initialScreen = 'today', initialLesson = null, onStage, metro, gp }) {
+export function TeacherView({ initialScreen = 'today', initialLesson = null, onStage, metro, gp, onLibrary }) {
   const { t, lang } = useLanguage();
   const tx = useCallback((x) => (x ? x[lang] ?? x.en : ''), [lang]);
   const [state] = useTeacher();
@@ -275,8 +277,19 @@ export function TeacherView({ initialScreen = 'today', initialLesson = null, onS
   const coachGoal = activeGoal(coach.state);
   const coachGoalDef = coachGoal ? goalByKey(coachGoal.goalKey) : null;
   const [screen, setScreen] = useState(() =>
-    initialScreen === 'lesson' ? 'today' : initialScreen === 'coach' ? (coachGoal ? 'skillGoal' : 'goal') : initialScreen
+    initialScreen === 'lesson'
+      ? 'today'
+      : initialScreen === 'coach'
+        ? coachGoal
+          ? 'skillGoal'
+          : 'goal'
+        : initialScreen === 'session'
+          ? state.intake
+            ? 'session'
+            : 'today'
+          : initialScreen
   );
+  const [sessionMin, setSessionMin] = useState(() => todayMinutes(state));
   const [lesson, setLesson] = useState(null);
   const [practise, setPractise] = useState(null);
 
@@ -306,7 +319,7 @@ export function TeacherView({ initialScreen = 'today', initialLesson = null, onS
 
   // The neck is shown only inside a lesson.
   useEffect(() => {
-    if (screen !== 'lesson' && !(screen === 'practise' && practise?.kind === 'play')) onStage?.(null);
+    if (screen !== 'lesson' && screen !== 'session' && !(screen === 'practise' && practise?.kind === 'play')) onStage?.(null);
   }, [screen, onStage, practise]);
   useEffect(() => () => onStage?.(null), [onStage]);
 
@@ -320,6 +333,14 @@ export function TeacherView({ initialScreen = 'today', initialLesson = null, onS
     return (
       <div className="teacher" dir={dir}>
         <LessonPlayer key={lesson.id} lesson={lesson} onClose={back} onStage={onStage} metro={metro} />
+      </div>
+    );
+  }
+
+  if (screen === 'session') {
+    return (
+      <div className="teacher" dir={dir}>
+        <TodaySession key={'s' + sessionMin} minutes={sessionMin} onClose={back} onStage={onStage} metro={metro} />
       </div>
     );
   }
@@ -387,6 +408,9 @@ export function TeacherView({ initialScreen = 'today', initialLesson = null, onS
             <button type="button" className="more-menu-item" onClick={() => setScreen('goal')}>
               {t('teacher.goal.pick')}
             </button>
+            <button type="button" className="more-menu-item" onClick={() => setScreen('rewards')}>
+              {t('teacher.rewards.title')}
+            </button>
           </MoreMenu>
         )}
       </div>
@@ -405,10 +429,11 @@ export function TeacherView({ initialScreen = 'today', initialLesson = null, onS
             setPickSolo(id);
             setScreen('soloGoal');
           }}
-          onPractise={(item) => {
-            setPractise(item);
-            setScreen('practise');
+          onStartToday={(m) => {
+            setSessionMin(m);
+            setScreen('session');
           }}
+          onLibrary={onLibrary}
         />
       )}
     </div>

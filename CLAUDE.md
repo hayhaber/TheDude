@@ -5172,3 +5172,14 @@ no tools).
   wrapped and justification stretched the line). OPEN: the Hebrew word
   for fret — the code uses "שריג" (~390x) and "סריג" (~37x); not verified
   which is standard; asked the user.
+- NOTE-STEPS DIAGRAM (v1.0.332; user: "show this diagram of the steps
+  between the notes, with A = La, B = Si…": A_B^C_D_E^F_G / 1 ½ 1 1 ½ 1):
+  `components/Teacher/NoteSteps.jsx` (+ css), an explain step's
+  `diagram: 'note-steps'` (g0-clean-notes step 1): the natural notes on a
+  13-column SEMITONE ruler (a tone is twice a semitone's width), always
+  LTR, brackets with 1 / ½ between neighbours (½ in orange), a dot where
+  the ♯ / ♭ note lies, the syllable names under each (לה סי דו רה מי פה
+  סול / La Si Do…), the octave A closing it (G–A = 1, faint), a legend,
+  Hear = A3 → A4 with the sounding note lit. Text names the syllables
+  without "A = לה" equations (they broke the bidi in justified Hebrew).
+  Playwright 390 HE + 1180 EN.

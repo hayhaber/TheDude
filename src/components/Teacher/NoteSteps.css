@@ -1,0 +1,125 @@
+/* The natural notes on a semitone ruler (lesson g0-clean-notes, step 1). */
+.ns {
+  margin: 14px 0 0;
+  padding: 14px 12px 12px;
+  border-radius: 14px;
+  background: var(--fill-tertiary);
+  text-align: center;
+}
+.ns-grid {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  grid-template-rows: auto 34px auto;
+  align-items: center;
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+/* the step between two neighbours: a number over a bracket from the centre
+   of one note to the centre of the next */
+.ns-step {
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 0 calc(100% / (var(--span) * 2));
+  padding-bottom: 4px;
+}
+.ns-step-num {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.ns-step-bracket {
+  height: 6px;
+  margin: 2px 0 0;
+  border: 1.5px solid var(--text-secondary);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+}
+.ns-step.is-half .ns-step-num,
+.ns-legend b.is-half {
+  color: #c93400;
+}
+.ns-step.is-half .ns-step-bracket {
+  border-color: #c93400;
+}
+[data-theme='dark'] .ns-step.is-half .ns-step-num,
+[data-theme='dark'] .ns-legend b.is-half {
+  color: #ff9f0a;
+}
+[data-theme='dark'] .ns-step.is-half .ns-step-bracket {
+  border-color: #ff9f0a;
+}
+
+.ns-note {
+  grid-row: 2;
+  justify-self: center;
+  width: min(32px, calc(100% - 2px));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 0 0 1.5px var(--separator) inset;
+  transition: background var(--dur-fast, 0.15s) ease, color var(--dur-fast, 0.15s) ease;
+}
+.ns-note.is-octave {
+  color: var(--text-secondary);
+}
+.ns-note.is-on {
+  background: var(--accent-fill);
+  color: #fff;
+  box-shadow: none;
+}
+.ns-between {
+  grid-row: 2;
+  justify-self: center;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  opacity: 0.55;
+}
+.ns-name {
+  grid-row: 3;
+  justify-self: center;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.ns-name.is-octave {
+  opacity: 0.7;
+}
+
+.ns-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.ns-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.ns-legend b {
+  color: var(--text);
+}
+.ns-legend .ns-between {
+  display: inline-block;
+}
+.ns-hear {
+  margin-top: 10px;
+}

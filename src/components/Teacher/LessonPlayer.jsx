@@ -23,6 +23,7 @@ import '../ChordLibrary/ChordLibraryView.css';
 import { TRY_IN } from '../../teacher/tryIn';
 import { TryIn } from './TryIn';
 import { BasicsVisual } from './BasicsVisual';
+import { NoteSteps } from './NoteSteps';
 import { ChordChart, StrumPattern } from './RhythmBits';
 
 const midisOf = (frets) => frets.map((f, s) => (f == null ? null : STD_TUNING[s] + f)).filter((m) => m != null);
@@ -84,6 +85,7 @@ function ExplainStep({ step, tx, leftHanded }) {
   return (
     <>
       <p className="tc-text">{tx(step.text)}</p>
+      {step.diagram === 'note-steps' && <NoteSteps />}
       {step.shape && (
         <div className="tc-shape-row">
           <Shape name={step.shape} leftHanded={leftHanded} />

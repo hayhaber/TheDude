@@ -5146,3 +5146,14 @@ no tools).
   "Open"). Playwright seeded student (D–A done, E in progress, D due for
   review, best 19) 390 HE + 1180 EN: plan, session through every item,
   summary, card after; smoke 28 + 28. Mic steps NOT verified with a guitar.
+- v1.0.330 (user: "take everything worth taking [from TrueFire]; and the
+  teacher's homework?"): the review doc gained a TrueFire part (Take 5 unit
+  shape = primer + graded studies, style paths after the basics, Guitar
+  Gym warm-ups, Trading Solos / Fakebooks for the Jam mode; NOT self-marked
+  progress) and a homework part. Code: 17 'self' homework items (strumming
+  at 60, build a chord string by string…) never reached Today — now ONE a
+  day (rotating, newest lesson first; at 20+ min, or at 10 when no measured
+  homework is open) as a practice item "From the teacher" / "משימה
+  מהמורה": a checklist step with the task's own text and its metronome
+  (BPM read from "at N" / "ב־N" in the text, 40–200). Seeded walk 390 HE:
+  plan + session incl. the task; smoke 28 + 28.

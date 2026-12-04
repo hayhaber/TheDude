@@ -141,6 +141,34 @@ export function buildToday(state, { minutes = todayMinutes(state), day = localDa
     };
   });
 
+  // A task the teacher set that the mic can't measure (strumming at 60,
+  // building a chord string by string…): one a day, from the newest lesson,
+  // as a checklist with its metronome — so no homework is forgotten.
+  const selfHw = openHomework(state)
+    .filter(({ item }) => item.kind === 'self' && item.text)
+    .reverse();
+  if (selfHw.length && (big || !practice.length)) {
+    const dayNo = dayNum(day);
+    const { item } = selfHw[dayNo % selfHw.length];
+    const bpm = Number(/(?:\bat|ב־|ב-)\s*\u2066?(\d{2,3})\b/.exec(item.text.en + ' ' + item.text.he)?.[1]) || null;
+    practice.push({
+      id: 'hw-' + item.id,
+      kind: 'practice',
+      title: L('From the teacher', 'משימה מהמורה'),
+      sub: L(item.text.en.length > 60 ? item.text.en.slice(0, 57) + '…' : item.text.en, item.text.he.length > 60 ? item.text.he.slice(0, 57) + '…' : item.text.he),
+      minutes: 3,
+      steps: [
+        {
+          kind: 'checklist',
+          title: L('Your task', 'המשימה שלך'),
+          text: item.text,
+          ...(bpm && bpm >= 40 && bpm <= 200 ? { metronome: bpm } : {}),
+          items: [L('Done — as written above', 'בוצע — כמו שכתוב למעלה')],
+        },
+      ],
+    });
+  }
+
   const song = big ? songStep(state) : null;
 
   // The new part: the lesson in progress or the next one, from where it

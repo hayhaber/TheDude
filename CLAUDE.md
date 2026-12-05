@@ -5261,3 +5261,10 @@ no tools).
   the guitar. Pure check: A minor pent box at 5, G major pent root on E
   fret 3 under finger 2, C major at 7–11; Playwright bass 1180 EN: maple
   neck, 9 box dots, chord tones 5 / dim 4 on A7, no errors; smoke 28 + 28.
+- v1.0.338 (user's iPad screenshot: the Performer's song-details sheet
+  ran past the bottom and didn't scroll): `.stage-details` max-height
+  100 % of its scrim (which already pads it under the top bar) +
+  overflow-y auto, overscroll contain, touch-action pan-y; its title +
+  Done row is sticky on top (blurred sheet colour), like an iOS sheet's
+  nav bar. Playwright 390x700 HE: 838 px of content in a 618 px sheet,
+  scrolls 220 px, the head stays at the top.

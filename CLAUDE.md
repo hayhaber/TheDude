@@ -5268,3 +5268,12 @@ no tools).
   Done row is sticky on top (blurred sheet colour), like an iOS sheet's
   nav bar. Playwright 390x700 HE: 838 px of content in a 618 px sheet,
   scrolls 220 px, the head stays at the top.
+- v1.0.339 (user, computer: "the home cards touch the arrows below"):
+  in a short browser window (a laptop with toolbars / zoom, 521–620 px
+  tall) the card was taller than the room and ran over the ‹ • › row.
+  HomeMenu.css, desktop only (`min-width: 641px` and 521–700 px tall):
+  tighter top / track / nav padding, the card's main area follows the
+  window height (clamp 200–300, with a primary 180–250), and the pictures
+  follow the art area (`.home-art img` max-height). Phones, the sideways
+  phone layout and windows taller than 700 px unchanged. Measured 1280 /
+  1024 wide x 521–720 tall: 23–81 px between card and arrows, every card.

@@ -7,7 +7,7 @@
 import { getAudioContext } from './audioContext';
 import { getSoundfontInstrument, getSplendidPiano } from './instrumentEngine';
 import { resolveGuitarProfile, resolvePianoProfile, resolveBassProfile, bassSoundOptions } from './instrumentProfiles';
-import { setCurrentGuitarProfile, setCurrentPianoProfile, setCurrentBassProfile } from './audioSettingsStore';
+import { setCurrentGuitarProfile, setCurrentPianoProfile, setCurrentBassProfile, getCurrentGuitarProfile, getCurrentPianoProfile, getCurrentBassProfile } from './audioSettingsStore';
 import { scheduleGuitarNotes } from './chordPlayer';
 import { schedulePianoNotes } from './pianoPlayer';
 import { scheduleBassNotes } from './bassPlayer';
@@ -45,6 +45,20 @@ function entryFor(kind, key) {
   }
   const p = resolveBassProfile(key);
   return p.soundfontName ? getSoundfontInstrument(p.soundfontName, bassSoundOptions(p)) : null;
+}
+
+const GETTERS = { guitar: getCurrentGuitarProfile, piano: getCurrentPianoProfile, bass: getCurrentBassProfile };
+
+/**
+ * Starts loading the CURRENT sound of `kind` (guitar | piano | bass) and
+ * resolves once its samples are ready (at most 4 s). For one-shot taps far
+ * from the instrument's own screens (the Band chord picture, v1.0.343): the
+ * first tap would otherwise play the stand-in synth.
+ */
+export function whenSoundReady(kind) {
+  const entry = entryFor(kind, GETTERS[kind]?.());
+  if (!entry || entry.isReady) return Promise.resolve();
+  return Promise.race([entry.ready, new Promise((r) => setTimeout(r, LOAD_WAIT_MS))]);
 }
 
 let stopLast = null;

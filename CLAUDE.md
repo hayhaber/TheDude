@@ -5348,3 +5348,10 @@ no tools).
   the mirror of "Land on" / "לנחות על". Open with the user: "פעמה" (beat) is
   the correct theory term but he doesn't know it — offered "פעמה (ביט)" on
   first use or "ביט" everywhere; NOT "פריטה" (= strum, a different thing).
+- v1.0.343 (user: tapping the chord picture's piano played neither a piano
+  nor the sound chosen in Settings): far from the instrument screens the
+  samples weren't loaded yet, so the tap played the stand-in oscillator.
+  `whenSoundReady(kind)` (soundPreview.js: starts loading the CURRENT
+  guitar / piano / bass sound, resolves when ready, max 4 s); ChordPop
+  preloads on open / instrument switch and its tap waits for it (context
+  resumed first, inside the tap). Sound not heard here (samples blocked).

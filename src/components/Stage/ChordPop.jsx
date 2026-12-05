@@ -8,6 +8,8 @@ import { useLeftHanded } from '../Fretboard/handedness';
 import { playMidis } from '../../audio/chordPlayer';
 import { playPianoChord } from '../../audio/pianoPlayer';
 import { playBassNote } from '../../audio/bassPlayer';
+import { whenSoundReady } from '../../audio/soundPreview';
+import { getAudioContext } from '../../audio/audioContext';
 import { bassShapes, chordNotes, guitarShapes, parseChartChord, pianoShapes } from '../../music/sheets/chordView';
 import { overChord } from '../../music/sheets/keyAnalysis';
 
@@ -36,8 +38,13 @@ export function chordInstFor(roles, appInstrument) {
   return CHORD_INSTRUMENTS.includes(appInstrument) ? appInstrument : 'guitar';
 }
 
-function sound(inst, shape) {
+// the chosen sound in Settings, never the stand-in synth: wait (<= 4 s) for
+// its samples on the first tap (v1.0.343)
+async function sound(inst, shape) {
   if (!shape) return;
+  const ctx = getAudioContext();
+  if (ctx.state !== 'running') ctx.resume().catch(() => {});
+  await whenSoundReady(inst);
   if (inst === 'guitar') playMidis(shape.midis, 0.035);
   else if (inst === 'piano') playPianoChord(shape.midis);
   else shape.midis.forEach((m, i) => setTimeout(() => playBassNote(m), i * 260)); // the bass plays its shape note by note
@@ -63,6 +70,10 @@ export function ChordPop({ chord, anchor, defaultInst, onClose, t, dir, songKey 
 
   // silent by design (v1.0.282): on stage a picture must never make a
   // sound by itself — only a tap on the shape plays it
+  // …but its sound starts loading now, so that tap is the chosen sound
+  useEffect(() => {
+    whenSoundReady(inst);
+  }, [inst]);
 
   const choose = (v) => {
     setInst(v);

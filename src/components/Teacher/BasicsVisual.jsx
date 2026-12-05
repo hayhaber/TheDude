@@ -40,7 +40,7 @@ const PARTS = [
   // [side, x %, y %, title, sub, accent]
   ['r', 49.4, 5.4, L('Head', 'ראש'), L('tuning pegs', 'מפתחות כיוון')],
   ['l', 48, 14.8, L('Nut', 'אוכף'), L('the string starts here', 'המיתר מתחיל כאן')],
-  ['r', 48, 24.7, L('Fret', 'שריג'), L('metal strip — press just before it', 'פס המתכת — לוחצים לפניו'), true],
+  ['r', 48, 24.7, L('Fret', 'סריג'), L('metal strip — press just before it', 'פס המתכת — לוחצים לפניו'), true],
   ['l', 48, 38.5, L('Neck', 'צוואר'), L('the dots help you find your way', 'הנקודות עוזרות להתמצא')],
   ['l', 34.5, 79, L('Bridge', 'גשר'), L('the string ends here', 'המיתר נגמר כאן')],
   ['r', 72, 86, L('Body', 'גוף'), L('strum over the sound hole', 'פורטים מעל הפתח')],
@@ -169,7 +169,7 @@ function Fret({ tx, t }) {
     <>
       <div className="tb-figure" dir="ltr" key={n}>
         <div className="tb-svgbox">
-        <svg viewBox="0 0 340 250" role="img" aria-label={tx(L('A finger pressing just before the fret', 'אצבע לוחצת לפני השריג'))}>
+        <svg viewBox="0 0 340 250" role="img" aria-label={tx(L('A finger pressing just before the fret', 'אצבע לוחצת לפני הסריג'))}>
           <rect x="10" y="30" width="320" height="110" rx="6" fill="#5b3a22" />
           <rect x="10" y="30" width="6" height="110" fill="#f2ead8" />
           <g fill="#d9d9de">
@@ -215,7 +215,7 @@ function Fret({ tx, t }) {
         <Lbl x={250} y={240} h={250} cls="tb-c-ink">{tx(L('The string rests on the strip — a clean note', 'המיתר נשען על הפס — הצליל נקי'))}</Lbl>
         </div>
       </div>
-      <div className="tb-ok">{tx(L('A clean note: E — string 4, fret 2. Press Hear.', 'צליל נקי: ⁦E⁩ — מיתר 4, שריג 2. לחצו שמע.'))}</div>
+      <div className="tb-ok">{tx(L('A clean note: E — string 4, fret 2. Press Hear.', 'צליל נקי: ⁦E⁩ — מיתר 4, סריג 2. לחצו שמע.'))}</div>
       <div className="tb-note">
         <span>• {tx(L('Press with the fingertip, almost upright — then it doesn’t touch the next string.', 'לוחצים בקצה האצבע, כמעט אנכית — כך היא לא נוגעת במיתר הסמוך.'))}</span>
         <span>• {tx(L('Press only until the note is clean. Harder just tires the hand.', 'מספיק ללחוץ עד שהצליל נקי. יותר חזק רק מעייף את היד.'))}</span>
@@ -272,7 +272,7 @@ function Neck({ tx, t }) {
             </g>
           </g>
         </svg>
-        <Lbl x={170} y={222} h={260} fs={11} cls="tb-scr tb-c-quiet">{tx(L('fret numbers', 'מספרי השריגים'))}</Lbl>
+        <Lbl x={170} y={222} h={260} fs={11} cls="tb-scr tb-c-quiet">{tx(L('fret numbers', 'מספרי הסריגים'))}</Lbl>
         <Lbl x={336} y={32} h={260} a="end" fw={700} cls="tb-tag tb-c-ink">{tx(L('string 1 · thin ↑', 'מיתר 1 · הדק ↑'))}</Lbl>
         <Lbl x={20} y={252} h={260} a="start" fw={700} cls="tb-tag tb-c-ink">{tx(L('↑ head of the guitar', 'ראש הגיטרה ↑'))}</Lbl>
         <Lbl x={336} y={252} h={260} a="end" fw={700} cls="tb-tag tb-c-ink">{tx(L('string 6 · thick ↓', 'מיתר 6 · העבה ↓'))}</Lbl>
@@ -290,7 +290,7 @@ function Neck({ tx, t }) {
         <span>
           {tx(L(
             'In the example, E minor (Em): finger 2 on string 5 and finger 3 on string 4, both at fret 2.',
-            'בדוגמה: האקורד מי מינור (⁦Em⁩) — אצבע 2 על מיתר 5 ואצבע 3 על מיתר 4, שתיהן בשריג 2.'
+            'בדוגמה: האקורד מי מינור (⁦Em⁩) — אצבע 2 על מיתר 5 ואצבע 3 על מיתר 4, שתיהן בסריג 2.'
           ))}
         </span>
         <span className="tb-quiet">
@@ -310,7 +310,7 @@ function Diagram({ tx, t }) {
   const [n, setN] = useState(0);
   const items = [
     [L('Upright lines', 'קווים עומדים'), L('= the strings. The left one is string 6, the thick one.', '= המיתרים. השמאלי הוא מיתר 6, העבה.')],
-    [L('Lying lines', 'קווים שוכבים'), L('= the frets. The thick line at the top is the nut.', '= השריגים. הקו העבה למעלה הוא האוכף.')],
+    [L('Lying lines', 'קווים שוכבים'), L('= the frets. The thick line at the top is the nut.', '= הסריגים. הקו העבה למעלה הוא האוכף.')],
     [L('A dot with a number', 'עיגול עם מספר'), L('= where to press, and with which finger.', '= איפה לוחצים ואיזו אצבע.')],
     [L('O above a string', 'O מעל מיתר'), L('= play it open. X = don’t play it.', '= מנגנים אותו פתוח. X = לא מנגנים אותו.')],
   ];
@@ -376,7 +376,7 @@ function Diagram({ tx, t }) {
           </span>
         ))}
         <span className="tb-item tb-quiet" style={{ '--d': '1.6s' }}>
-          {tx(L('“5fr” next to a diagram = it starts at fret 5, not at the nut.', '„⁦5fr⁩” ליד השרטוט = השרטוט מתחיל בשריג 5, לא באוכף.'))}
+          {tx(L('“5fr” next to a diagram = it starts at fret 5, not at the nut.', '„⁦5fr⁩” ליד השרטוט = השרטוט מתחיל בסריג 5, לא באוכף.'))}
         </span>
       </div>
       <span className="tc-actions">

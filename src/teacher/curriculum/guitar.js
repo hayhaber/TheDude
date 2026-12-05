@@ -169,7 +169,7 @@ export const SKILLS = [
   { id: 'power-names', domain: 'fretboard', level: 3, title: L('Name a power chord by its root', 'שם לאקורד פאוור לפי היסוד'), check: { kind: 'quiz', id: 'power-names' } },
   { id: 'palm-mute', domain: 'picking', level: 3, after: ['chord-G5'], title: L('Palm muting', 'השתקה בכף היד'), check: { kind: 'self' } },
   { id: 'blues-shuffle', domain: 'rhythm', level: 3, title: L('The blues shuffle', 'שאפל הבלוז'), check: { kind: 'self' } },
-  { id: 'chord-A-barre', domain: 'fretting', level: 3, barre: true, after: ['notes-string6'], title: L('E-shape barre (A at fret 5)', `ברה בצורת ${H('E')} (${H('A')} בשריג 5)`), check: { kind: 'chord', chord: 'barA5' } },
+  { id: 'chord-A-barre', domain: 'fretting', level: 3, barre: true, after: ['notes-string6'], title: L('E-shape barre (A at fret 5)', `ברה בצורת ${H('E')} (${H('A')} בסריג 5)`), check: { kind: 'chord', chord: 'barA5' } },
   { id: 'chord-F-barre', domain: 'fretting', level: 3, barre: true, after: ['chord-A-barre'], title: L('F as a full barre', `${H('F')} בברה מלא`), check: { kind: 'chord', chord: 'barF1' } },
   { id: 'barre-names', domain: 'fretboard', level: 3, title: L('Name an E-shape barre', `שם לברה בצורת ${H('E')}`), check: { kind: 'quiz', id: 'barre-names' } },
   { id: 'chord-Am-barre', domain: 'fretting', level: 3, barre: true, after: ['chord-A-barre'], title: L('Minor E-shape barre', `ברה מינורי בצורת ${H('E')}`), check: { kind: 'chord', chord: 'barAm5' } },
@@ -276,7 +276,7 @@ const lessonFirstChords = {
       shape: 'D',
       text: L(
         'Three fingers on the top three strings: index on string 3, fret 2; ring finger on string 2, fret 3; middle finger on string 1, fret 2. Strum only strings 4 to 1 — strings 5 and 6 stay silent. Listen first (Hear), then build the shape one finger at a time.',
-        'שלוש אצבעות על שלושת המיתרים העליונים: אצבע 1 על מיתר 3, שריג 2; אצבע 3 על מיתר 2, שריג 3; אצבע 2 על מיתר 1, שריג 2. פורטים רק את מיתרים 4 עד 1 — מיתרים 5 ו־6 לא מנוגנים. קודם הקשב (שמע), ואז בנה את הצורה אצבע אחרי אצבע.'
+        'שלוש אצבעות על שלושת המיתרים העליונים: אצבע 1 על מיתר 3, סריג 2; אצבע 3 על מיתר 2, סריג 3; אצבע 2 על מיתר 1, סריג 2. פורטים רק את מיתרים 4 עד 1 — מיתרים 5 ו־6 לא מנוגנים. קודם הקשב (שמע), ואז בנה את הצורה אצבע אחרי אצבע.'
       ),
     },
     {
@@ -294,7 +294,7 @@ const lessonFirstChords = {
       shape: 'A',
       text: L(
         'Three fingers side by side on fret 2: index on string 4, middle on string 3, ring on string 2. It is tight — angle the fingers so they fit. Strum strings 5 to 1; string 6 stays silent.',
-        'שלוש אצבעות זו ליד זו על שריג 2: אצבע 1 על מיתר 4, אצבע 2 על מיתר 3, אצבע 3 על מיתר 2. צפוף — הטה את האצבעות כדי שייכנסו. פורטים את מיתרים 5 עד 1; מיתר 6 לא מנוגן.'
+        'שלוש אצבעות זו ליד זו על סריג 2: אצבע 1 על מיתר 4, אצבע 2 על מיתר 3, אצבע 3 על מיתר 2. צפוף — הטה את האצבעות כדי שייכנסו. פורטים את מיתרים 5 עד 1; מיתר 6 לא מנוגן.'
       ),
     },
     {
@@ -410,7 +410,7 @@ const lessonArpeggios = {
       title: L('Shape 1: root on string 6', 'צורה 1: היסוד על מיתר 6'),
       text: L(
         'This shape lives inside the barre chord with its root on string 6 (the “E shape”). Here it is G at fret 3, two octaves: 1 3 5 1 3 5 1 = G B D G B D G. Keep one finger per fret: index on fret 2, middle on 3, ring on 4, pinky on 5. Strings 5 and 4 both use fret 5 — play the first with the pinky tip, then roll the same finger flat onto the next string; strings 2 and 1 at fret 3 work the same with the middle finger. It is movable: start at fret 5 and it is A, at fret 8 it is C.',
-        `הצורה הזו נמצאת בתוך אקורד הברה שהיסוד שלו על מיתר 6 ("צורת ${H('E')}"). כאן זה ${H('G')} בשריג 3, שתי אוקטבות: ${H('1 3 5 1 3 5 1')} = ${H('G B D G B D G')}. אצבע אחת לכל שריג: אצבע 1 על שריג 2, אצבע 2 על 3, אצבע 3 על 4, אצבע 4 על 5. מיתרים 5 ו־4 שניהם בשריג 5 — נגן את הראשון בקצה הזרת, ואז גלגל את אותה אצבע אל המיתר הבא; כך גם מיתרים 2 ו־1 בשריג 3, עם אצבע 2. הצורה ניידת: מתחילים בשריג 5 וזה ${H('A')}, בשריג 8 זה ${H('C')}.`
+        `הצורה הזו נמצאת בתוך אקורד הברה שהיסוד שלו על מיתר 6 ("צורת ${H('E')}"). כאן זה ${H('G')} בסריג 3, שתי אוקטבות: ${H('1 3 5 1 3 5 1')} = ${H('G B D G B D G')}. אצבע אחת לכל סריג: אצבע 1 על סריג 2, אצבע 2 על 3, אצבע 3 על 4, אצבע 4 על 5. מיתרים 5 ו־4 שניהם בסריג 5 — נגן את הראשון בקצה הזרת, ואז גלגל את אותה אצבע אל המיתר הבא; כך גם מיתרים 2 ו־1 בסריג 3, עם אצבע 2. הצורה ניידת: מתחילים בסריג 5 וזה ${H('A')}, בסריג 8 זה ${H('C')}.`
       ),
     },
     {
@@ -421,7 +421,7 @@ const lessonArpeggios = {
       title: L('Play shape 1', 'נגן את צורה 1'),
       text: L(
         'Up and back down, 13 notes. Lift each finger as soon as the next note sounds, so the notes stay separate. If the teacher waits on a note, check that it is the right string and fret and that it rings clean.',
-        'למעלה ובחזרה למטה, 13 צלילים. הרם כל אצבע ברגע שהצליל הבא נשמע, כדי שהצלילים יישארו נפרדים. אם המורה ממתין על צליל, בדוק שזה המיתר והשריג הנכונים ושהוא מצלצל נקי.'
+        'למעלה ובחזרה למטה, 13 צלילים. הרם כל אצבע ברגע שהצליל הבא נשמע, כדי שהצלילים יישארו נפרדים. אם המורה ממתין על צליל, בדוק שזה המיתר והסריג הנכונים ושהוא מצלצל נקי.'
       ),
     },
     {
@@ -431,7 +431,7 @@ const lessonArpeggios = {
       title: L('Shape 2: root on string 5', 'צורה 2: היסוד על מיתר 5'),
       text: L(
         'The second shape comes from the barre chord with its root on string 5 (the “A shape”). C at fret 3: C E G C E G = 1 3 5 1 3 5. Three notes sit on fret 5 (strings 4, 3, 2) — use the ring finger for the first and roll it; many players use the pinky for string 2. With these two shapes you can play an arpeggio for any major chord: find its root on string 6 or 5.',
-        `הצורה השנייה באה מאקורד הברה שהיסוד שלו על מיתר 5 ("צורת ${H('A')}"). ${H('C')} בשריג 3: ${H('C E G C E G')} = ${H('1 3 5 1 3 5')}. שלושה צלילים יושבים על שריג 5 (מיתרים 4, 3, 2) — נגן את הראשון באצבע 3 וגלגל אותה; נגנים רבים מנגנים את מיתר 2 בזרת. עם שתי הצורות האלה אפשר לנגן ארפג׳יו לכל אקורד מז׳ור: מוצאים את היסוד שלו על מיתר 6 או 5.`
+        `הצורה השנייה באה מאקורד הברה שהיסוד שלו על מיתר 5 ("צורת ${H('A')}"). ${H('C')} בסריג 3: ${H('C E G C E G')} = ${H('1 3 5 1 3 5')}. שלושה צלילים יושבים על סריג 5 (מיתרים 4, 3, 2) — נגן את הראשון באצבע 3 וגלגל אותה; נגנים רבים מנגנים את מיתר 2 בזרת. עם שתי הצורות האלה אפשר לנגן ארפג׳יו לכל אקורד מז׳ור: מוצאים את היסוד שלו על מיתר 6 או 5.`
       ),
     },
     {
@@ -453,7 +453,7 @@ const lessonArpeggios = {
       title: L('One chord, three places', 'אקורד אחד, שלושה מקומות'),
       text: L(
         'Now the same chord along the neck, on the top three strings only. Shape A (fret 3–5) starts on the root: C E G. Shape B (fret 8–9) starts on the 3rd: E G C. Shape C (fret 12–13) starts on the 5th: G C E. Each shape begins on the next chord tone of the one before, so the neck is just C E G repeating up to fret 12, where it starts again. Small shapes like these are what players use to solo over chords anywhere on the neck.',
-        `עכשיו אותו אקורד לאורך הצוואר, רק על שלושת המיתרים העליונים. צורה א (שריג 3–5) מתחילה ביסוד: ${H('C E G')}. צורה ב (שריג 8–9) מתחילה בטרצה: ${H('E G C')}. צורה ג (שריג 12–13) מתחילה בקווינטה: ${H('G C E')}. כל צורה מתחילה בצליל האקורד הבא אחרי זו שלפניה, כך שהצוואר הוא בסך הכול ${H('C E G')} שחוזרים על עצמם עד שריג 12, ושם מתחילים שוב. צורות קטנות כאלה הן מה שנגנים משתמשים בו כדי לאלתר מעל אקורדים בכל מקום על הצוואר.`
+        `עכשיו אותו אקורד לאורך הצוואר, רק על שלושת המיתרים העליונים. צורה א (סריג 3–5) מתחילה ביסוד: ${H('C E G')}. צורה ב (סריג 8–9) מתחילה בטרצה: ${H('E G C')}. צורה ג (סריג 12–13) מתחילה בקווינטה: ${H('G C E')}. כל צורה מתחילה בצליל האקורד הבא אחרי זו שלפניה, כך שהצוואר הוא בסך הכול ${H('C E G')} שחוזרים על עצמם עד סריג 12, ושם מתחילים שוב. צורות קטנות כאלה הן מה שנגנים משתמשים בו כדי לאלתר מעל אקורדים בכל מקום על הצוואר.`
       ),
     },
     {
@@ -483,7 +483,7 @@ const lessonArpeggios = {
       title: L('Use it in music', 'שימוש במוזיקה'),
       text: L(
         'Arpeggios turn a chord progression into a picked accompaniment. Hear C, then Am, each picked note by note. Am = A (1), C (♭3), E (5): the minor 3rd is one fret lower than a major 3rd — that is the whole difference between major and minor. Try it on a song you know: hold each chord and pick its notes instead of strumming.',
-        `ארפג׳יו הופך מהלך אקורדים לליווי בפריטה. הקשב ל־${H('C')} ואחר כך ל־${H('Am')}, כל אחד צליל אחרי צליל. ${H('Am = A (1), C (♭3), E (5)')}. הטרצה הקטנה נמוכה בשריג אחד מהטרצה הגדולה — זה כל ההבדל בין מז׳ור למינור. נסה את זה על שיר שאתה מכיר: החזק כל אקורד ופרוט את הצלילים שלו במקום פריטה מלאה.`
+        `ארפג׳יו הופך מהלך אקורדים לליווי בפריטה. הקשב ל־${H('C')} ואחר כך ל־${H('Am')}, כל אחד צליל אחרי צליל. ${H('Am = A (1), C (♭3), E (5)')}. הטרצה הקטנה נמוכה בסריג אחד מהטרצה הגדולה — זה כל ההבדל בין מז׳ור למינור. נסה את זה על שיר שאתה מכיר: החזק כל אקורד ופרוט את הצלילים שלו במקום פריטה מלאה.`
       ),
     },
   ],
@@ -536,7 +536,7 @@ const lessonTapping = {
       items: [
         L('Tap with the MIDDLE finger of the picking hand — keep holding the pick between thumb and index, so you can switch back to picking at once.', 'הקש באצבע האמה של יד ימין — המפרט נשאר בין האגודל לאצבע המורה, כדי שתוכל לחזור לפריטה מיד.'),
         L('Rest the thumb (or the side of the hand) on the top edge of the neck as an anchor.', 'הנח את האגודל (או את צד כף היד) על השפה העליונה של הצוואר, כעוגן.'),
-        L('Tap just behind the fret, like a fretting finger — firm and fast, so the note sounds on its own.', 'הקש ממש מאחורי השריג, כמו אצבע של יד שמאל — חזק ומהיר, כך שהצליל יישמע בעצמו.'),
+        L('Tap just behind the fret, like a fretting finger — firm and fast, so the note sounds on its own.', 'הקש ממש מאחורי הסריג, כמו אצבע של יד שמאל — חזק ומהיר, כך שהצליל יישמע בעצמו.'),
         L('Pull off with a small DOWNWARD flick (toward the floor), like plucking the string — too hard and it sounds like a bend.', 'עשה ⁦pull-off⁩ בתנועה קטנה כלפי מטה (לכיוון הרצפה), כמו פריטה של המיתר — חזק מדי וזה יישמע כמו כיפוף.'),
         L('Mute: the picking hand’s palm on the strings BELOW (lower strings), the fretting hand’s fingers lightly on the strings ABOVE.', 'השתקה: כף יד ימין על המיתרים הנמוכים, ואצבעות יד שמאל נוגעות בעדינות במיתרים הגבוהים.'),
       ],
@@ -549,7 +549,7 @@ const lessonTapping = {
       title: L('First taps: tap and pull off', 'הקשות ראשונות: הקשה ו־pull-off'),
       text: L(
         'Index finger holds fret 5 on the B string (E). Tap fret 12 (B) and pull off to the 5: B – E – B – E… 8 notes. Both notes should sound equally loud — the pull-off is what makes the fretted note speak.',
-        'אצבע 1 מחזיקה את שריג 5 על מיתר ⁦B⁩ (⁦E⁩). הקש על שריג 12 (⁦B⁩) ועשה ⁦pull-off⁩ אל ה־5: ⁦B – E – B – E⁩… 8 צלילים. שני הצלילים צריכים להישמע באותה עוצמה — ה־⁦pull-off⁩ הוא מה שגורם לצליל של יד שמאל להישמע.'
+        'אצבע 1 מחזיקה את סריג 5 על מיתר ⁦B⁩ (⁦E⁩). הקש על סריג 12 (⁦B⁩) ועשה ⁦pull-off⁩ אל ה־5: ⁦B – E – B – E⁩… 8 צלילים. שני הצלילים צריכים להישמע באותה עוצמה — ה־⁦pull-off⁩ הוא מה שגורם לצליל של יד שמאל להישמע.'
       ),
     },
     {
@@ -560,7 +560,7 @@ const lessonTapping = {
       title: L('The tapping triplet', 'טריולת הטאפינג'),
       text: L(
         'High E string: index on fret 5, pinky on 8. Tap 12 → pull off to 5 → hammer on 8, and again: three even notes per beat (a triplet). Count “1-trip-let, 2-trip-let”: the tap always falls on the number. 12 notes. Start slowly; speed comes only when every note is even.',
-        'מיתר ⁦E⁩ הגבוה: אצבע 1 על שריג 5, זרת על 8. הקשה על 12 ← ⁦pull-off⁩ ל־5 ← ⁦hammer-on⁩ ל־8, ושוב: שלושה צלילים שווים בכל פעמה (טריולה). ספור "⁦1⁩־טרי־אולה, ⁦2⁩־טרי־אולה": ההקשה תמיד נופלת על המספר. 12 צלילים. התחל לאט; מהירות רק כשכל הצלילים שווים.'
+        'מיתר ⁦E⁩ הגבוה: אצבע 1 על סריג 5, זרת על 8. הקשה על 12 ← ⁦pull-off⁩ ל־5 ← ⁦hammer-on⁩ ל־8, ושוב: שלושה צלילים שווים בכל פעמה (טריולה). ספור "⁦1⁩־טרי־אולה, ⁦2⁩־טרי־אולה": ההקשה תמיד נופלת על המספר. 12 צלילים. התחל לאט; מהירות רק כשכל הצלילים שווים.'
       ),
     },
     {
@@ -570,7 +570,7 @@ const lessonTapping = {
       title: L('The formula: three chord tones on one string', 'הנוסחה: שלושה צלילי אקורד על מיתר אחד'),
       text: L(
         'Why does that sound like A minor? Its three notes ARE the A minor chord: fret 5 = A (root, 1), fret 8 = C (minor 3rd, ♭3), fret 12 = E (5th, 5). The formula for any chord: 1) list its chord tones (A minor = A C E); 2) find three of them in a row up ONE string; 3) the fretting hand takes the two lower ones (index + ring or pinky), the tap takes the highest. Play tap – pull – hammer and you are playing that chord.',
-        'למה זה נשמע ⁦A⁩ מינור? שלושת הצלילים הם אקורד ⁦A⁩ מינור: שריג 5 = ⁦A⁩ (יסוד, 1), שריג 8 = ⁦C⁩ (טרצה קטנה, ⁦♭3⁩), שריג 12 = ⁦E⁩ (קווינטה, 5). הנוסחה לכל אקורד: 1) רשום את צלילי האקורד (⁦A⁩ מינור = ⁦A C E⁩); 2) מצא שלושה מהם ברצף לאורך מיתר אחד; 3) יד שמאל לוקחת את שני הנמוכים (אצבע 1 + 3 או זרת), וההקשה את הגבוה. נגן הקשה – ⁦pull⁩ – ⁦hammer⁩ ואתה מנגן את האקורד.'
+        'למה זה נשמע ⁦A⁩ מינור? שלושת הצלילים הם אקורד ⁦A⁩ מינור: סריג 5 = ⁦A⁩ (יסוד, 1), סריג 8 = ⁦C⁩ (טרצה קטנה, ⁦♭3⁩), סריג 12 = ⁦E⁩ (קווינטה, 5). הנוסחה לכל אקורד: 1) רשום את צלילי האקורד (⁦A⁩ מינור = ⁦A C E⁩); 2) מצא שלושה מהם ברצף לאורך מיתר אחד; 3) יד שמאל לוקחת את שני הנמוכים (אצבע 1 + 3 או זרת), וההקשה את הגבוה. נגן הקשה – ⁦pull⁩ – ⁦hammer⁩ ואתה מנגן את האקורד.'
       ),
     },
     {
@@ -580,13 +580,13 @@ const lessonTapping = {
       title: L('Use the formula', 'השתמש בנוסחה'),
       question: L(
         'C major = C E G. On the high E string the fretting hand holds C (fret 8) and E (fret 12). Which fret do you tap?',
-        '⁦C⁩ מז׳ור = ⁦C E G⁩. על מיתר ⁦E⁩ הגבוה יד שמאל מחזיקה ⁦C⁩ (שריג 8) ו־⁦E⁩ (שריג 12). על איזה שריג מקישים?'
+        '⁦C⁩ מז׳ור = ⁦C E G⁩. על מיתר ⁦E⁩ הגבוה יד שמאל מחזיקה ⁦C⁩ (סריג 8) ו־⁦E⁩ (סריג 12). על איזה סריג מקישים?'
       ),
       options: [L('13 (F)', '⁦13 (F)⁩'), L('15 (G)', '⁦15 (G)⁩'), L('17 (A)', '⁦17 (A)⁩')],
       answer: 1,
       why: L(
         'The next chord tone above E is G — the 5th of C — at fret 15. F and A are not in the C chord.',
-        'צליל האקורד הבא מעל ⁦E⁩ הוא ⁦G⁩ — הקווינטה של ⁦C⁩ — בשריג 15. ⁦F⁩ ו־⁦A⁩ אינם באקורד ⁦C⁩.'
+        'צליל האקורד הבא מעל ⁦E⁩ הוא ⁦G⁩ — הקווינטה של ⁦C⁩ — בסריג 15. ⁦F⁩ ו־⁦A⁩ אינם באקורד ⁦C⁩.'
       ),
     },
     {
@@ -596,7 +596,7 @@ const lessonTapping = {
       title: L('Through a chord progression', 'לאורך מהלך אקורדים'),
       text: L(
         'Am – F – C – G, two triplets each, all on the high E string. Move as LITTLE as possible (voice leading): Am → F keeps A and C under the fretting hand, only the tap moves from 12 (E) to 13 (F). C = C E G (frets 8, 12, tap 15). G = B D G (frets 7, 10, tap 15) — the tap stays, the fretting hand moves down one fret. This is how tapped chord passages are built.',
-        '⁦Am – F – C – G⁩, שתי טריולות לכל אקורד, הכול על מיתר ⁦E⁩ הגבוה. זזים כמה שפחות (הובלת קולות): ⁦Am → F⁩ — יד שמאל נשארת על ⁦A⁩ ו־⁦C⁩, ורק ההקשה זזה מ־12 (⁦E⁩) ל־13 (⁦F⁩). ⁦C = C E G⁩ (שריגים 8, 12, הקשה 15). ⁦G = B D G⁩ (שריגים 7, 10, הקשה 15) — ההקשה נשארת, ויד שמאל יורדת שריג אחד. כך בונים קטעי אקורדים בטאפינג.'
+        '⁦Am – F – C – G⁩, שתי טריולות לכל אקורד, הכול על מיתר ⁦E⁩ הגבוה. זזים כמה שפחות (הובלת קולות): ⁦Am → F⁩ — יד שמאל נשארת על ⁦A⁩ ו־⁦C⁩, ורק ההקשה זזה מ־12 (⁦E⁩) ל־13 (⁦F⁩). ⁦C = C E G⁩ (סריגים 8, 12, הקשה 15). ⁦G = B D G⁩ (סריגים 7, 10, הקשה 15) — ההקשה נשארת, ויד שמאל יורדת סריג אחד. כך בונים קטעי אקורדים בטאפינג.'
       ),
     },
     {
@@ -614,7 +614,7 @@ const lessonTapping = {
       title: L('The melodic style: a melody over a pedal', 'הסגנון המלודי: מנגינה מעל צליל עוגב'),
       text: L(
         'Tapping is not only speed. Here the index holds one note — E on the B string (fret 5), the “pedal” — and the TAP plays a melody above it: B C D E D C B (frets 12 13 15 17 15 13 12), each tap pulled off back to the E. The melody is the E natural minor scale (5, ♭6, ♭7, 1); the pedal keeps the key in your ear. Players like Joe Satriani use this singing, legato sound.',
-        'טאפינג הוא לא רק מהירות. כאן אצבע 1 מחזיקה צליל אחד — ⁦E⁩ על מיתר ⁦B⁩ (שריג 5), "צליל העוגב" — וההקשה מנגנת מעליו מנגינה: ⁦B C D E D C B⁩ (שריגים ⁦12 13 15 17 15 13 12⁩), וכל הקשה חוזרת ב־⁦pull-off⁩ אל ה־⁦E⁩. המנגינה היא סולם ⁦E⁩ מינור טבעי (⁦5, ♭6, ♭7, 1⁩); צליל העוגב שומר את הטונליות באוזן. נגנים כמו ⁦Joe Satriani⁩ משתמשים בצליל השר והרציף הזה.'
+        'טאפינג הוא לא רק מהירות. כאן אצבע 1 מחזיקה צליל אחד — ⁦E⁩ על מיתר ⁦B⁩ (סריג 5), "צליל העוגב" — וההקשה מנגנת מעליו מנגינה: ⁦B C D E D C B⁩ (סריגים ⁦12 13 15 17 15 13 12⁩), וכל הקשה חוזרת ב־⁦pull-off⁩ אל ה־⁦E⁩. המנגינה היא סולם ⁦E⁩ מינור טבעי (⁦5, ♭6, ♭7, 1⁩); צליל העוגב שומר את הטונליות באוזן. נגנים כמו ⁦Joe Satriani⁩ משתמשים בצליל השר והרציף הזה.'
       ),
     },
     {
@@ -632,7 +632,7 @@ const lessonTapping = {
       title: L('Tapping in a solo', 'טאפינג בסולו'),
       text: L(
         'In a solo, tapping extends the box you already know. A minor pentatonic, box 1 (frets 5–8). The rule: on the string you are on, tap a note of the SAME scale above the box — ideally a chord tone, so it lands strongly. High E: the box has A (5) and C (8); tap E (12), the 5th. B string: E (5) and G (8); tap A (10), the root. Play tap – pull – pull (12-8-5) as falling triplets, then the same on the B string (10-8-5), and land on A. Any scale, any box: tap the scale continuing up the string.',
-        'בסולו, הטאפינג מרחיב את הקופסה שאתה כבר מכיר. ⁦A⁩ מינור פנטטוני, קופסה 1 (שריגים ⁦5–8⁩). הכלל: על המיתר שאתה נמצא בו, הקש צליל מאותו סולם מעל הקופסה — רצוי צליל אקורד, כדי שינחת חזק. מיתר ⁦E⁩ הגבוה: בקופסה יש ⁦A⁩ (5) ו־⁦C⁩ (8); מקישים ⁦E⁩ (12), הקווינטה. מיתר ⁦B⁩: ⁦E⁩ (5) ו־⁦G⁩ (8); מקישים ⁦A⁩ (10), היסוד. נגן הקשה – ⁦pull⁩ – ⁦pull⁩ (⁦12-8-5⁩) בטריולות יורדות, ואז אותו דבר על מיתר ⁦B⁩ (⁦10-8-5⁩), ונחת על ⁦A⁩. כל סולם, כל קופסה: מקישים את המשך הסולם במעלה המיתר.'
+        'בסולו, הטאפינג מרחיב את הקופסה שאתה כבר מכיר. ⁦A⁩ מינור פנטטוני, קופסה 1 (סריגים ⁦5–8⁩). הכלל: על המיתר שאתה נמצא בו, הקש צליל מאותו סולם מעל הקופסה — רצוי צליל אקורד, כדי שינחת חזק. מיתר ⁦E⁩ הגבוה: בקופסה יש ⁦A⁩ (5) ו־⁦C⁩ (8); מקישים ⁦E⁩ (12), הקווינטה. מיתר ⁦B⁩: ⁦E⁩ (5) ו־⁦G⁩ (8); מקישים ⁦A⁩ (10), היסוד. נגן הקשה – ⁦pull⁩ – ⁦pull⁩ (⁦12-8-5⁩) בטריולות יורדות, ואז אותו דבר על מיתר ⁦B⁩ (⁦10-8-5⁩), ונחת על ⁦A⁩. כל סולם, כל קופסה: מקישים את המשך הסולם במעלה המיתר.'
       ),
     },
     {
@@ -687,7 +687,7 @@ const lessonBasics = {
   title: L('Meet the guitar', 'הכירו את הגיטרה'),
   objective: L(
     'Know the words and pictures every lesson uses: parts, strings, fingers, frets, the neck on screen, chord diagrams and strumming.',
-    'להכיר את המילים והציורים שבכל שיעור: חלקי הגיטרה, המיתרים, האצבעות, השריגים, הצוואר במסך, שרטוט אקורד ופריטה.'
+    'להכיר את המילים והציורים שבכל שיעור: חלקי הגיטרה, המיתרים, האצבעות, הסריגים, הצוואר במסך, שרטוט אקורד ופריטה.'
   ),
   minutes: 5,
   skills: [],
@@ -713,7 +713,7 @@ const lessonBasics = {
       title: L('Every finger has a number', 'לכל אצבע מספר'),
       text: L(
         'On the hand that presses the strings (the left hand for most people) the fingers are numbered 1 to 4, from the index to the pinky. “Finger 2 on fret 2” means the middle finger.',
-        `ביד שלוחצת על הצוואר (השמאלית אצל רוב האנשים) האצבעות ממוספרות ${H('1')} עד ${H('4')}, מהמורה אל הזרת. „אצבע ${H('2')} על שריג ${H('2')}” — זו האמה.`
+        `ביד שלוחצת על הצוואר (השמאלית אצל רוב האנשים) האצבעות ממוספרות ${H('1')} עד ${H('4')}, מהמורה אל הזרת. „אצבע ${H('2')} על סריג ${H('2')}” — זו האמה.`
       ),
     },
     {
@@ -722,7 +722,7 @@ const lessonBasics = {
       title: L('Where exactly to press', 'איפה בדיוק לוחצים'),
       text: L(
         '“Fret 2” = press with the fingertip just before the 2nd metal strip, on the head’s side — not on it and not in the middle.',
-        `„שריג ${H('2')}” = לוחצים בקצה האצבע ממש לפני פס המתכת השני, בצד של הראש — לא עליו ולא באמצע.`
+        `„סריג ${H('2')}” = לוחצים בקצה האצבע ממש לפני פס המתכת השני, בצד של הראש — לא עליו ולא באמצע.`
       ),
     },
     {
@@ -868,7 +868,7 @@ const lessonCleanNotes = {
       title: L('Semitone and tone', 'חצי טון וטון'),
       text: L(
         'On the guitar each fret raises a string’s pitch by one semitone; two frets make a whole tone. On string 1: from E (the open string) to F at fret 1 is a semitone; from F to G at fret 3 is a tone. The small number under each note is its fret. Press Hear: six notes rising by semitones — a chromatic scale.',
-        `בגיטרה כל שריג מגביה את צליל המיתר בחצי טון, ושני שריגים הם טון שלם. במיתר 1: מ־${H('E')} של המיתר הפתוח ל־${H('F')} בשריג 1 — חצי טון; מ־${H('F')} ל־${H('G')} בשריג 3 — טון. המספר הקטן מתחת לכל צליל הוא מספר השריג. לחץ שמע: שישה צלילים שעולים בחצאי טונים — סולם כרומטי.`
+        `בגיטרה כל סריג מגביה את צליל המיתר בחצי טון, ושני סריגים הם טון שלם. במיתר 1: מ־${H('E')} של המיתר הפתוח ל־${H('F')} בסריג 1 — חצי טון; מ־${H('F')} ל־${H('G')} בסריג 3 — טון. המספר הקטן מתחת לכל צליל הוא מספר הסריג. לחץ שמע: שישה צלילים שעולים בחצאי טונים — סולם כרומטי.`
       ),
     },
     {
@@ -876,12 +876,12 @@ const lessonCleanNotes = {
       id: 'tone-semitone',
       skill: 'tone-semitone',
       title: L('Find G', `מצא את ${H('G')}`),
-      question: L('F is at fret 1 on string 1. G is a tone above F — at which fret?', `${H('F')} נמצא בשריג 1 על מיתר 1. ${H('G')} נמצא טון מעל ${H('F')} — באיזה שריג?`),
-      options: [L('Fret 2', 'שריג 2'), L('Fret 3', 'שריג 3'), L('Fret 4', 'שריג 4')],
+      question: L('F is at fret 1 on string 1. G is a tone above F — at which fret?', `${H('F')} נמצא בסריג 1 על מיתר 1. ${H('G')} נמצא טון מעל ${H('F')} — באיזה סריג?`),
+      options: [L('Fret 2', 'סריג 2'), L('Fret 3', 'סריג 3'), L('Fret 4', 'סריג 4')],
       answer: 1,
       why: L(
         'A tone = two frets: 1 + 2 = fret 3. Fret 2 is F♯, a semitone above F.',
-        `טון = שני שריגים: 1 + 2 = שריג 3. בשריג 2 נמצא ${H('F♯')}, חצי טון מעל ${H('F')}.`
+        `טון = שני סריגים: 1 + 2 = סריג 3. בסריג 2 נמצא ${H('F♯')}, חצי טון מעל ${H('F')}.`
       ),
     },
     {
@@ -889,22 +889,22 @@ const lessonCleanNotes = {
       id: 'b-c',
       title: L('B to C', `מ־${H('B')} ל־${H('C')}`),
       question: L('String 2 is B. How far is C?', `מיתר 2 הוא ${H('B')}. כמה רחוק ${H('C')}?`),
-      options: [L('A semitone — fret 1', 'חצי טון — שריג 1'), L('A tone — fret 2', 'טון — שריג 2')],
+      options: [L('A semitone — fret 1', 'חצי טון — סריג 1'), L('A tone — fret 2', 'טון — סריג 2')],
       answer: 0,
       why: L(
         'B–C, like E–F, is a semitone with no note between, so C is at fret 1.',
-        `${H('B–C')}, בדומה ל־${H('E–F')}, הוא חצי טון שאין בו צליל ביניים, ולכן ${H('C')} נמצא בשריג 1.`
+        `${H('B–C')}, בדומה ל־${H('E–F')}, הוא חצי טון שאין בו צליל ביניים, ולכן ${H('C')} נמצא בסריג 1.`
       ),
     },
     {
       kind: 'checklist',
       title: L('A clean note', 'צליל נקי'),
-      text: L('Press fret 1 on string 1 with your index finger and pick it. Check:', 'לחץ על שריג 1 במיתר 1 עם האצבע המורה ופרוט. בדוק:'),
+      text: L('Press fret 1 on string 1 with your index finger and pick it. Check:', 'לחץ על סריג 1 במיתר 1 עם האצבע המורה ופרוט. בדוק:'),
       items: [
         L('The very tip of the finger presses, the finger curved.', 'קצה האצבע לוחץ, והאצבע מעוגלת.'),
-        L('Just behind the fret wire, on the head’s side — not on the wire, not in the middle of the space.', 'ממש לפני פס המתכת של השריג, בצד של הראש — לא על הפס ולא באמצע המרווח.'),
+        L('Just behind the fret wire, on the head’s side — not on the wire, not in the middle of the space.', 'ממש לפני פס המתכת של הסריג, בצד של הראש — לא על הפס ולא באמצע המרווח.'),
         L('If it buzzes, move closer to the fret wire before pressing harder.', 'אם יש זמזום, קרב את האצבע לפס המתכת לפני שאתה לוחץ חזק יותר.'),
-        L('One finger per fret: index on fret 1, middle on 2, ring on 3, pinky on 4.', 'אצבע לכל שריג: מורה על שריג 1, אמה על 2, קמיצה על 3, זרת על 4.'),
+        L('One finger per fret: index on fret 1, middle on 2, ring on 3, pinky on 4.', 'אצבע לכל סריג: מורה על סריג 1, אמה על 2, קמיצה על 3, זרת על 4.'),
       ],
     },
     {
@@ -914,7 +914,7 @@ const lessonCleanNotes = {
       title: L('Play E F G F E', `נגן ${H('E F G F E')}`),
       text: L(
         'E is the open string; F is at fret 1 with finger 1, a semitone above E; G is at fret 3 with finger 3, a tone above F. Keep finger 1 down on F while you add finger 3, then lift finger 3 to return to F.',
-        `${H('E')} — המיתר הפתוח; ${H('F')} — שריג 1, אצבע 1, חצי טון מעל ${H('E')}; ${H('G')} — שריג 3, אצבע 3, טון מעל ${H('F')}. השאר את אצבע 1 על ${H('F')} כשאתה מוסיף את אצבע 3, ואז הרם את אצבע 3 כדי לחזור ל־${H('F')}.`
+        `${H('E')} — המיתר הפתוח; ${H('F')} — סריג 1, אצבע 1, חצי טון מעל ${H('E')}; ${H('G')} — סריג 3, אצבע 3, טון מעל ${H('F')}. השאר את אצבע 1 על ${H('F')} כשאתה מוסיף את אצבע 3, ואז הרם את אצבע 3 כדי לחזור ל־${H('F')}.`
       ),
     },
     {
@@ -924,7 +924,7 @@ const lessonCleanNotes = {
       title: L('Same on string 2: B C D C B', `אותו דבר על מיתר 2: ${H('B C D C B')}`),
       text: L(
         'B is the open string; C is at fret 1, a semitone above B; D is at fret 3, a tone above C. Same fingers as on string 1.',
-        `${H('B')} — המיתר הפתוח; ${H('C')} — שריג 1, חצי טון מעל ${H('B')}; ${H('D')} — שריג 3, טון מעל ${H('C')}. אותן אצבעות כמו במיתר 1.`
+        `${H('B')} — המיתר הפתוח; ${H('C')} — סריג 1, חצי טון מעל ${H('B')}; ${H('D')} — סריג 3, טון מעל ${H('C')}. אותן אצבעות כמו במיתר 1.`
       ),
     },
     {
@@ -945,7 +945,7 @@ const lessonCleanNotes = {
       title: L('Four semitones, four fingers', 'ארבעה חצאי טון, ארבע אצבעות'),
       text: L(
         'A chromatic warm-up for finger independence: frets 1-2-3-4 on string 1 with fingers 1-2-3-4, and back — F, F♯, G, G♯, a semitone apart. The fingers not playing stay close above the string.',
-        `חימום כרומטי לעצמאות האצבעות: שריגים ${H('1-2-3-4')} במיתר 1 באצבעות ${H('1-2-3-4')}, ובחזרה — ${H('F, F♯, G, G♯')}, חצי טון זה מזה. האצבעות שאינן מנגנות נשארות קרוב מעל המיתר.`
+        `חימום כרומטי לעצמאות האצבעות: סריגים ${H('1-2-3-4')} במיתר 1 באצבעות ${H('1-2-3-4')}, ובחזרה — ${H('F, F♯, G, G♯')}, חצי טון זה מזה. האצבעות שאינן מנגנות נשארות קרוב מעל המיתר.`
       ),
     },
     {
@@ -980,7 +980,7 @@ const lessonFirstChord = {
       shape: 'Em',
       text: L(
         'A chord is three or more notes sounding together. E minor is a triad of three notes: E, the root, which gives the chord its name; G, the minor 3rd, three semitones above E, which gives the chord its minor quality; and B, the perfect 5th, seven semitones above E. On the guitar it takes two fingers, both at fret 2: the middle finger (2) on string 5 and the ring finger (3) on string 4. All six strings are played; from low to high they sound E B E G B E.',
-        `אקורד הוא שלושה צלילים או יותר שנשמעים יחד. ${H('E')} מינור הוא משולש של שלושה צלילים: ${H('E')} — היסוד, שנותן לאקורד את שמו; ${H('G')} — הטרצה הקטנה, שלושה חצאי טון מעל ${H('E')}, שמקנה לאקורד את אופי המינור; ו־${H('B')} — הקווינטה הזכה, שבעה חצאי טון מעל ${H('E')}. בגיטרה הוא דורש שתי אצבעות, שתיהן בשריג 2: האמה (אצבע 2) במיתר 5 והקמיצה (אצבע 3) במיתר 4. מנגנים את כל ששת המיתרים; מהנמוך לגבוה הם נשמעים ${H('E B E G B E')}.`
+        `אקורד הוא שלושה צלילים או יותר שנשמעים יחד. ${H('E')} מינור הוא משולש של שלושה צלילים: ${H('E')} — היסוד, שנותן לאקורד את שמו; ${H('G')} — הטרצה הקטנה, שלושה חצאי טון מעל ${H('E')}, שמקנה לאקורד את אופי המינור; ו־${H('B')} — הקווינטה הזכה, שבעה חצאי טון מעל ${H('E')}. בגיטרה הוא דורש שתי אצבעות, שתיהן בסריג 2: האמה (אצבע 2) במיתר 5 והקמיצה (אצבע 3) במיתר 4. מנגנים את כל ששת המיתרים; מהנמוך לגבוה הם נשמעים ${H('E B E G B E')}.`
       ),
     },
     {
@@ -1085,7 +1085,7 @@ const lessonChordE = {
       shape: 'E',
       text: L(
         'You already know Em: middle finger (2) on string 5, ring finger (3) on string 4, both at fret 2. Keep them and add the index finger (1) on string 3, fret 1. That finger turns G into G♯ — the minor 3rd becomes the major 3rd. E major = E (the root), G♯ (the major 3rd) and B (the 5th). All six strings are played.',
-        `את ${H('Em')} אתה כבר מכיר: אמה (2) על מיתר 5, קמיצה (3) על מיתר 4, שתיהן בשריג 2. השאר אותן והוסף את האצבע המורה (1) על מיתר 3, שריג 1. האצבע הזו הופכת את ${H('G')} ל־${H('G♯')} — הטרצה הקטנה הופכת לטרצה גדולה. ${H('E')} מז׳ור = ${H('E')} (היסוד), ${H('G♯')} (הטרצה הגדולה) ו־${H('B')} (הקווינטה). מנגנים את כל ששת המיתרים.`
+        `את ${H('Em')} אתה כבר מכיר: אמה (2) על מיתר 5, קמיצה (3) על מיתר 4, שתיהן בסריג 2. השאר אותן והוסף את האצבע המורה (1) על מיתר 3, סריג 1. האצבע הזו הופכת את ${H('G')} ל־${H('G♯')} — הטרצה הקטנה הופכת לטרצה גדולה. ${H('E')} מז׳ור = ${H('E')} (היסוד), ${H('G♯')} (הטרצה הגדולה) ו־${H('B')} (הקווינטה). מנגנים את כל ששת המיתרים.`
       ),
     },
     {
@@ -1103,14 +1103,14 @@ const lessonChordE = {
       title: L('Minor to major', 'ממינור למז׳ור'),
       question: L('What makes E different from Em?', `מה מבדיל בין ${H('E')} ל־${H('Em')}?`),
       options: [
-        L('The index finger on string 3, fret 1 — it raises the 3rd by a semitone', 'האצבע המורה על מיתר 3, שריג 1 — היא מעלה את הטרצה בחצי טון'),
+        L('The index finger on string 3, fret 1 — it raises the 3rd by a semitone', 'האצבע המורה על מיתר 3, סריג 1 — היא מעלה את הטרצה בחצי טון'),
         L('E is played on five strings only', `את ${H('E')} מנגנים רק על חמישה מיתרים`),
-        L('The whole shape moves up one fret', 'כל הצורה זזה שריג אחד למעלה'),
+        L('The whole shape moves up one fret', 'כל הצורה זזה סריג אחד למעלה'),
       ],
       answer: 0,
       why: L(
         'Em has G, the minor 3rd. Pressing string 3 at fret 1 makes it G♯, the major 3rd — root and 5th stay the same. One semitone changes the whole colour of the chord.',
-        `ב־${H('Em')} יש ${H('G')}, הטרצה הקטנה. לחיצה על מיתר 3 בשריג 1 הופכת אותו ל־${H('G♯')}, הטרצה הגדולה — היסוד והקווינטה נשארים. חצי טון אחד משנה את כל הצבע של האקורד.`
+        `ב־${H('Em')} יש ${H('G')}, הטרצה הקטנה. לחיצה על מיתר 3 בסריג 1 הופכת אותו ל־${H('G♯')}, הטרצה הגדולה — היסוד והקווינטה נשארים. חצי טון אחד משנה את כל הצבע של האקורד.`
       ),
     },
     {
@@ -1118,7 +1118,7 @@ const lessonChordE = {
       title: L('Changing to E', `המעבר ל־${H('E')}`),
       text: L(
         'D to E: the index finger stays on string 3 — it just slides back from fret 2 to fret 1 while the other two fingers jump to strings 5 and 4. Keep it lightly touching the string: it is your guide finger. A to E: no finger stays, so move the shape as one — look at it in the air before you land, then press all three together.',
-        `מ־${H('D')} ל־${H('E')}: האצבע המורה נשארת על מיתר 3 — היא רק מחליקה אחורה משריג 2 לשריג 1, ושתי האצבעות האחרות קופצות למיתרים 5 ו־4. השאר אותה נוגעת קלות במיתר: היא אצבע המנחה שלך. מ־${H('A')} ל־${H('E')}: אף אצבע לא נשארת, אז הזז את הצורה כיחידה אחת — ראה אותה באוויר לפני הנחיתה, ולחץ את שלוש האצבעות יחד.`
+        `מ־${H('D')} ל־${H('E')}: האצבע המורה נשארת על מיתר 3 — היא רק מחליקה אחורה מסריג 2 לסריג 1, ושתי האצבעות האחרות קופצות למיתרים 5 ו־4. השאר אותה נוגעת קלות במיתר: היא אצבע המנחה שלך. מ־${H('A')} ל־${H('E')}: אף אצבע לא נשארת, אז הזז את הצורה כיחידה אחת — ראה אותה באוויר לפני הנחיתה, ולחץ את שלוש האצבעות יחד.`
       ),
     },
     {
@@ -1367,7 +1367,7 @@ const lessonMinorChords = {
       shape: 'Am',
       text: L(
         'Make an E, then move all three fingers one string towards the floor: middle (2) on string 4 fret 2, ring (3) on string 3 fret 2, index (1) on string 2 fret 1. Strum from string 5 — string 6 stays silent. A minor = A (the root), C (the minor 3rd), E (the 5th).',
-        `עשה ${H('E')}, והזז את שלוש האצבעות מיתר אחד לכיוון הרצפה: אמה (2) על מיתר 4 שריג 2, קמיצה (3) על מיתר 3 שריג 2, מורה (1) על מיתר 2 שריג 1. פורטים ממיתר 5 — מיתר 6 שקט. ${H('A')} מינור = ${H('A')} (היסוד), ${H('C')} (הטרצה הקטנה), ${H('E')} (הקווינטה).`
+        `עשה ${H('E')}, והזז את שלוש האצבעות מיתר אחד לכיוון הרצפה: אמה (2) על מיתר 4 סריג 2, קמיצה (3) על מיתר 3 סריג 2, מורה (1) על מיתר 2 סריג 1. פורטים ממיתר 5 — מיתר 6 שקט. ${H('A')} מינור = ${H('A')} (היסוד), ${H('C')} (הטרצה הקטנה), ${H('E')} (הקווינטה).`
       ),
     },
     {
@@ -1391,7 +1391,7 @@ const lessonMinorChords = {
       shape: 'Dm',
       text: L(
         'In D the middle finger holds F♯ on string 1, fret 2 — the major 3rd. Lower it one fret to F and you have D minor = D (root), F (minor 3rd), A (5th). Because the 1st fret is now on string 1, the fingering changes: middle (2) on string 3 fret 2, ring (3) on string 2 fret 3, index (1) on string 1 fret 1. Strum strings 4 to 1.',
-        `ב־${H('D')} האמה מחזיקה ${H('F♯')} על מיתר 1, שריג 2 — הטרצה הגדולה. הורד אותה שריג אחד ל־${H('F')} וקיבלת ${H('D')} מינור = ${H('D')} (יסוד), ${H('F')} (טרצה קטנה), ${H('A')} (קווינטה). כיוון ששריג 1 נמצא עכשיו על מיתר 1, האצבוע משתנה: אמה (2) על מיתר 3 שריג 2, קמיצה (3) על מיתר 2 שריג 3, מורה (1) על מיתר 1 שריג 1. פורטים מיתרים 4 עד 1.`
+        `ב־${H('D')} האמה מחזיקה ${H('F♯')} על מיתר 1, סריג 2 — הטרצה הגדולה. הורד אותה סריג אחד ל־${H('F')} וקיבלת ${H('D')} מינור = ${H('D')} (יסוד), ${H('F')} (טרצה קטנה), ${H('A')} (קווינטה). כיוון שסריג 1 נמצא עכשיו על מיתר 1, האצבוע משתנה: אמה (2) על מיתר 3 סריג 2, קמיצה (3) על מיתר 2 סריג 3, מורה (1) על מיתר 1 סריג 1. פורטים מיתרים 4 עד 1.`
       ),
     },
     {
@@ -1457,7 +1457,7 @@ const lessonGC = {
       shape: 'G',
       text: L(
         'Middle finger (2) on string 6 fret 3, index (1) on string 5 fret 2, ring (3) on string 1 fret 3; strings 4, 3 and 2 open. All six strings. G major = G (root), B (major 3rd), D (5th) — the open strings give you D, G and B for free.',
-        `אמה (2) על מיתר 6 שריג 3, מורה (1) על מיתר 5 שריג 2, קמיצה (3) על מיתר 1 שריג 3; מיתרים 4, 3 ו־2 פתוחים. כל ששת המיתרים. ${H('G')} מז׳ור = ${H('G')} (יסוד), ${H('B')} (טרצה גדולה), ${H('D')} (קווינטה) — המיתרים הפתוחים נותנים לך ${H('D')}, ${H('G')} ו־${H('B')} בחינם.`
+        `אמה (2) על מיתר 6 סריג 3, מורה (1) על מיתר 5 סריג 2, קמיצה (3) על מיתר 1 סריג 3; מיתרים 4, 3 ו־2 פתוחים. כל ששת המיתרים. ${H('G')} מז׳ור = ${H('G')} (יסוד), ${H('B')} (טרצה גדולה), ${H('D')} (קווינטה) — המיתרים הפתוחים נותנים לך ${H('D')}, ${H('G')} ו־${H('B')} בחינם.`
       ),
     },
     {
@@ -1472,7 +1472,7 @@ const lessonGC = {
       shape: 'C',
       text: L(
         'A diagonal: ring (3) on string 5 fret 3, middle (2) on string 4 fret 2, index (1) on string 2 fret 1; strings 3 and 1 open. Strum from string 5. C major = C (root), E (major 3rd), G (5th).',
-        `אלכסון: קמיצה (3) על מיתר 5 שריג 3, אמה (2) על מיתר 4 שריג 2, מורה (1) על מיתר 2 שריג 1; מיתרים 3 ו־1 פתוחים. פורטים ממיתר 5. ${H('C')} מז׳ור = ${H('C')} (יסוד), ${H('E')} (טרצה גדולה), ${H('G')} (קווינטה).`
+        `אלכסון: קמיצה (3) על מיתר 5 סריג 3, אמה (2) על מיתר 4 סריג 2, מורה (1) על מיתר 2 סריג 1; מיתרים 3 ו־1 פתוחים. פורטים ממיתר 5. ${H('C')} מז׳ור = ${H('C')} (יסוד), ${H('E')} (טרצה גדולה), ${H('G')} (קווינטה).`
       ),
     },
     {
@@ -1486,7 +1486,7 @@ const lessonGC = {
       title: L('Anchor fingers: C to Am', `אצבעות עוגן: מ־${H('C')} ל־${H('Am')}`),
       text: L(
         'Look at C and Am: index on string 2 fret 1, middle on string 4 fret 2 — the same in both! Leave them pressed and move only the ring finger, from string 5 fret 3 to string 3 fret 2. Fingers that stay are “anchors”: the fastest change is the one where fewer fingers move.',
-        `הסתכל על ${H('C')} ועל ${H('Am')}: מורה על מיתר 2 שריג 1, אמה על מיתר 4 שריג 2 — אותו דבר בשניהם! השאר אותן לחוצות והזז רק את הקמיצה, ממיתר 5 שריג 3 למיתר 3 שריג 2. אצבעות שנשארות הן "עוגנים": ההחלפה המהירה ביותר היא זו שבה פחות אצבעות זזות.`
+        `הסתכל על ${H('C')} ועל ${H('Am')}: מורה על מיתר 2 סריג 1, אמה על מיתר 4 סריג 2 — אותו דבר בשניהם! השאר אותן לחוצות והזז רק את הקמיצה, ממיתר 5 סריג 3 למיתר 3 סריג 2. אצבעות שנשארות הן "עוגנים": ההחלפה המהירה ביותר היא זו שבה פחות אצבעות זזות.`
       ),
     },
     {
@@ -1545,10 +1545,10 @@ const lessonMinorPent = {
       kind: 'arp',
       arp: 'am-penta-1',
       labels: 'degree',
-      title: L('The box at fret 5', 'התיבה בשריג 5'),
+      title: L('The box at fret 5', 'התיבה בסריג 5'),
       text: L(
         'Two notes on each string, at frets 5 and 7 or 5 and 8. One finger per fret: index (1) plays fret 5, ring (3) fret 7, pinky (4) fret 8. Hear it, then look at the numbers on the neck: each note’s role in the scale.',
-        'שני צלילים על כל מיתר, בשריגים 5 ו־7 או 5 ו־8. אצבע לכל שריג: מורה (1) מנגנת שריג 5, קמיצה (3) שריג 7, זרת (4) שריג 8. שמע, ואז הסתכל על המספרים על הצוואר: התפקיד של כל צליל בסולם.'
+        'שני צלילים על כל מיתר, בסריגים 5 ו־7 או 5 ו־8. אצבע לכל סריג: מורה (1) מנגנת סריג 5, קמיצה (3) סריג 7, זרת (4) סריג 8. שמע, ואז הסתכל על המספרים על הצוואר: התפקיד של כל צליל בסולם.'
       ),
     },
     {
@@ -1558,7 +1558,7 @@ const lessonMinorPent = {
       title: L('Play it up', 'נגן אותו למעלה'),
       text: L(
         'From string 6 fret 5 to string 1 fret 8, one note at a time. The teacher lights the next note when it hears the right one — go slowly, let each note ring.',
-        'ממיתר 6 שריג 5 עד מיתר 1 שריג 8, צליל אחד בכל פעם. המורה מדליק את הצליל הבא כשהוא שומע את הנכון — לאט, תן לכל צליל לצלצל.'
+        'ממיתר 6 סריג 5 עד מיתר 1 סריג 8, צליל אחד בכל פעם. המורה מדליק את הצליל הבא כשהוא שומע את הנכון — לאט, תן לכל צליל לצלצל.'
       ),
     },
     {
@@ -1566,7 +1566,7 @@ const lessonMinorPent = {
       arp: 'am-penta-1',
       updown: true,
       title: L('Up and back down', 'למעלה ובחזרה למטה'),
-      text: L('All the way up and back down to string 6 fret 5 — the root.', 'כל הדרך למעלה ובחזרה למטה עד מיתר 6 שריג 5 — היסוד.'),
+      text: L('All the way up and back down to string 6 fret 5 — the root.', 'כל הדרך למעלה ובחזרה למטה עד מיתר 6 סריג 5 — היסוד.'),
     },
     {
       kind: 'quiz',
@@ -1575,14 +1575,14 @@ const lessonMinorPent = {
       title: L('Where is home?', 'איפה הבית?'),
       question: L('Where are the A roots in this box?', `איפה היסודות ${H('A')} בתיבה הזו?`),
       options: [
-        L('String 6 fret 5, string 4 fret 7, string 1 fret 5', 'מיתר 6 שריג 5, מיתר 4 שריג 7, מיתר 1 שריג 5'),
-        L('Every note at fret 5', 'כל צליל בשריג 5'),
-        L('Only string 6 fret 5', 'רק מיתר 6 שריג 5'),
+        L('String 6 fret 5, string 4 fret 7, string 1 fret 5', 'מיתר 6 סריג 5, מיתר 4 סריג 7, מיתר 1 סריג 5'),
+        L('Every note at fret 5', 'כל צליל בסריג 5'),
+        L('Only string 6 fret 5', 'רק מיתר 6 סריג 5'),
       ],
       answer: 0,
       why: L(
         'Three A’s in the box, an octave apart: string 6 fret 5, string 4 fret 7, string 1 fret 5. A solo sounds finished when it lands on one of them.',
-        `שלושה ${H('A')} בתיבה, אוקטבה זה מזה: מיתר 6 שריג 5, מיתר 4 שריג 7, מיתר 1 שריג 5. סולו נשמע גמור כשהוא נוחת על אחד מהם.`
+        `שלושה ${H('A')} בתיבה, אוקטבה זה מזה: מיתר 6 סריג 5, מיתר 4 סריג 7, מיתר 1 סריג 5. סולו נשמע גמור כשהוא נוחת על אחד מהם.`
       ),
     },
     {
@@ -1632,7 +1632,7 @@ const lessonSmallF = {
       shape: 'Fmaj7',
       text: L(
         'F is the first chord where one finger presses two strings at once — a barre. We get there in two steps: first Fmaj7 (no barre), then the small F (a barre over two strings). Fmaj7: ring (3) on string 4 fret 3, middle (2) on string 3 fret 2, index (1) on string 2 fret 1, string 1 open. Strum strings 4 to 1 only.',
-        `${H('F')} הוא האקורד הראשון שבו אצבע אחת לוחצת שני מיתרים בבת אחת — ברה. נגיע לשם בשני צעדים: קודם ${H('Fmaj7')} (בלי ברה), ואז ${H('F')} הקטן (ברה על שני מיתרים). ${H('Fmaj7')}: קמיצה (3) על מיתר 4 שריג 3, אמה (2) על מיתר 3 שריג 2, מורה (1) על מיתר 2 שריג 1, מיתר 1 פתוח. פורטים רק את מיתרים 4 עד 1.`
+        `${H('F')} הוא האקורד הראשון שבו אצבע אחת לוחצת שני מיתרים בבת אחת — ברה. נגיע לשם בשני צעדים: קודם ${H('Fmaj7')} (בלי ברה), ואז ${H('F')} הקטן (ברה על שני מיתרים). ${H('Fmaj7')}: קמיצה (3) על מיתר 4 סריג 3, אמה (2) על מיתר 3 סריג 2, מורה (1) על מיתר 2 סריג 1, מיתר 1 פתוח. פורטים רק את מיתרים 4 עד 1.`
       ),
     },
     {
@@ -1647,7 +1647,7 @@ const lessonSmallF = {
       shape: 'C',
       text: L(
         'Play C, then look: the index stays on string 2 fret 1 (an anchor). The ring and middle fingers keep their shape and both move one string thinner — ring from string 5 to 4 (fret 3), middle from string 4 to 3 (fret 2). The same hand shape, one string lower.',
-        `נגן ${H('C')} והסתכל: המורה נשארת על מיתר 2 שריג 1 (עוגן). הקמיצה והאמה שומרות על הצורה ושתיהן זזות מיתר אחד דק יותר — הקמיצה ממיתר 5 ל־4 (שריג 3), האמה ממיתר 4 ל־3 (שריג 2). אותה צורת יד, מיתר אחד למטה.`
+        `נגן ${H('C')} והסתכל: המורה נשארת על מיתר 2 סריג 1 (עוגן). הקמיצה והאמה שומרות על הצורה ושתיהן זזות מיתר אחד דק יותר — הקמיצה ממיתר 5 ל־4 (סריג 3), האמה ממיתר 4 ל־3 (סריג 2). אותה צורת יד, מיתר אחד למטה.`
       ),
     },
     {
@@ -1667,7 +1667,7 @@ const lessonSmallF = {
       answer: 0,
       why: L(
         'F (root), A (major 3rd), C (5th) make F major; E, a semitone under the next F, is the major 7th — the soft, dreamy colour of “maj7”. Press string 1 at fret 1 and the E becomes F: the 7th is gone and you have plain F major.',
-        `${H('F')} (יסוד), ${H('A')} (טרצה גדולה), ${H('C')} (קווינטה) יוצרים ${H('F')} מז׳ור; ${H('E')}, חצי טון מתחת ל־${H('F')} הבא, הוא הספטימה הגדולה — הצבע הרך והחולמני של ${H('maj7')}. לחץ את מיתר 1 בשריג 1 וה־${H('E')} הופך ל־${H('F')}: הספטימה נעלמת ויש לך ${H('F')} מז׳ור פשוט.`
+        `${H('F')} (יסוד), ${H('A')} (טרצה גדולה), ${H('C')} (קווינטה) יוצרים ${H('F')} מז׳ור; ${H('E')}, חצי טון מתחת ל־${H('F')} הבא, הוא הספטימה הגדולה — הצבע הרך והחולמני של ${H('maj7')}. לחץ את מיתר 1 בסריג 1 וה־${H('E')} הופך ל־${H('F')}: הספטימה נעלמת ויש לך ${H('F')} מז׳ור פשוט.`
       ),
     },
     {
@@ -1676,7 +1676,7 @@ const lessonSmallF = {
       shape: 'F',
       text: L(
         'Keep Fmaj7 and lay the index flat so it presses strings 2 AND 1 at fret 1. That is a barre. Now the chord is F (root), A (3rd), C (5th) and F again an octave up. Use the side of the index nearer the thumb, close to the fret wire; the thumb goes lower behind the neck. Squeeze lightly — position beats force.',
-        `השאר את ${H('Fmaj7')} והשכב את המורה כך שתלחץ את מיתר 2 וגם את מיתר 1 בשריג 1. זה ברה. עכשיו האקורד הוא ${H('F')} (יסוד), ${H('A')} (טרצה), ${H('C')} (קווינטה) ושוב ${H('F')} אוקטבה מעל. השתמש בצד של המורה הקרוב לאגודל, צמוד לשריג; האגודל יורד נמוך יותר מאחורי הצוואר. לחץ קלות — מיקום חשוב יותר מכוח.`
+        `השאר את ${H('Fmaj7')} והשכב את המורה כך שתלחץ את מיתר 2 וגם את מיתר 1 בסריג 1. זה ברה. עכשיו האקורד הוא ${H('F')} (יסוד), ${H('A')} (טרצה), ${H('C')} (קווינטה) ושוב ${H('F')} אוקטבה מעל. השתמש בצד של המורה הקרוב לאגודל, צמוד לסריג; האגודל יורד נמוך יותר מאחורי הצוואר. לחץ קלות — מיקום חשוב יותר מכוח.`
       ),
     },
     {
@@ -1686,7 +1686,7 @@ const lessonSmallF = {
       items: [
         L('Strings 1 and 2 both ring under the index (roll it slightly toward the thumb if one dies).', 'מיתרים 1 ו־2 מצלצלים שניהם מתחת למורה (גלגל אותה מעט לכיוון האגודל אם אחד מת).'),
         L('String 3 rings: the middle finger stands on its tip.', 'מיתר 3 מצלצל: האמה עומדת על הקצה.'),
-        L('No pain: if it hurts, press less and move closer to the fret.', 'בלי כאב: אם כואב, לחץ פחות והתקרב לשריג.'),
+        L('No pain: if it hurts, press less and move closer to the fret.', 'בלי כאב: אם כואב, לחץ פחות והתקרב לסריג.'),
       ],
     },
     {
@@ -1709,7 +1709,7 @@ const lessonSmallF = {
       title: L('A song in C', `שיר ב־${H('C')}`),
       text: L(
         'C – Am – F – G: in the key of C these are I (tonic), vi (the relative minor), IV (subdominant) and V (dominant) — the “50s progression”. One bar each, the common pattern. Hear it first. Notice C, Am and F all keep the index on string 2 fret 1.',
-        `${H('C – Am – F – G')}: בסולם ${H('C')} אלה ${H('I')} (טוניקה), ${H('vi')} (המינור המקביל), ${H('IV')} (סובדומיננטה) ו־${H('V')} (דומיננטה) — "מהלך שנות ה־50". תיבה לכל אחד, הדפוס הנפוץ. קודם שמע. שים לב: ב־${H('C')}, ${H('Am')} ו־${H('F')} המורה נשארת על מיתר 2 שריג 1.`
+        `${H('C – Am – F – G')}: בסולם ${H('C')} אלה ${H('I')} (טוניקה), ${H('vi')} (המינור המקביל), ${H('IV')} (סובדומיננטה) ו־${H('V')} (דומיננטה) — "מהלך שנות ה־50". תיבה לכל אחד, הדפוס הנפוץ. קודם שמע. שים לב: ב־${H('C')}, ${H('Am')} ו־${H('F')} המורה נשארת על מיתר 2 סריג 1.`
       ),
       chart: { bars: ['C', 'Am', 'F', 'G'], pattern: 'D-DU-UDU' },
       items: [L('Four rounds without stopping.', 'ארבעה סיבובים בלי לעצור.'), L('F rings on all four strings inside the song.', `${H('F')} מצלצל בכל ארבעת המיתרים גם בתוך השיר.`)],
@@ -1749,7 +1749,7 @@ const lessonSevenths = {
       shape: 'A7',
       text: L(
         'A dominant 7th chord is a major chord plus one note: the minor 7th (♭7), a whole tone below the next root. A7 = A (root), C♯ (3rd), E (5th) and G (♭7). That G makes the chord restless — it wants to move on. It is the sound of the blues. The shape: index on string 4 fret 2, middle on string 2 fret 2; strings 5, 3 and 1 open, string 6 not played. The open G string is the ♭7.',
-        `אקורד ספטימה דומיננטי הוא אקורד מז׳ור ועוד צליל אחד: הספטימה הקטנה (${H('♭7')}), טון שלם מתחת ליסוד הבא. ${H('A7')} = ${H('A')} (יסוד), ${H('C♯')} (טרצה), ${H('E')} (קווינטה) ו־${H('G')} (${H('♭7')}). ה־${H('G')} הזה הופך את האקורד לחסר מנוחה — הוא רוצה להמשיך. זה הצליל של הבלוז. הצורה: מורה על מיתר 4 שריג 2, אמה על מיתר 2 שריג 2; מיתרים 5, 3 ו־1 פתוחים, מיתר 6 לא מנוגן. מיתר ${H('G')} הפתוח הוא ה־${H('♭7')}.`
+        `אקורד ספטימה דומיננטי הוא אקורד מז׳ור ועוד צליל אחד: הספטימה הקטנה (${H('♭7')}), טון שלם מתחת ליסוד הבא. ${H('A7')} = ${H('A')} (יסוד), ${H('C♯')} (טרצה), ${H('E')} (קווינטה) ו־${H('G')} (${H('♭7')}). ה־${H('G')} הזה הופך את האקורד לחסר מנוחה — הוא רוצה להמשיך. זה הצליל של הבלוז. הצורה: מורה על מיתר 4 סריג 2, אמה על מיתר 2 סריג 2; מיתרים 5, 3 ו־1 פתוחים, מיתר 6 לא מנוגן. מיתר ${H('G')} הפתוח הוא ה־${H('♭7')}.`
       ),
     },
     {
@@ -1764,14 +1764,14 @@ const lessonSevenths = {
       shape: 'D7',
       text: L(
         'D7 = D (root), F♯ (3rd), A (5th) and C (♭7). Compare with D: the triangle turns over. Middle on string 3 fret 2 (A), index on string 2 fret 1 (C — the ♭7), ring on string 1 fret 2 (F♯). Strum strings 4 to 1.',
-        `${H('D7')} = ${H('D')} (יסוד), ${H('F♯')} (טרצה), ${H('A')} (קווינטה) ו־${H('C')} (${H('♭7')}). השווה ל־${H('D')}: המשולש מתהפך. אמה על מיתר 3 שריג 2 (${H('A')}), מורה על מיתר 2 שריג 1 (${H('C')} — ה־${H('♭7')}), קמיצה על מיתר 1 שריג 2 (${H('F♯')}). פורטים מיתרים 4 עד 1.`
+        `${H('D7')} = ${H('D')} (יסוד), ${H('F♯')} (טרצה), ${H('A')} (קווינטה) ו־${H('C')} (${H('♭7')}). השווה ל־${H('D')}: המשולש מתהפך. אמה על מיתר 3 סריג 2 (${H('A')}), מורה על מיתר 2 סריג 1 (${H('C')} — ה־${H('♭7')}), קמיצה על מיתר 1 סריג 2 (${H('F♯')}). פורטים מיתרים 4 עד 1.`
       ),
     },
     {
       kind: 'chord',
       chord: 'D7',
       title: L('Play D7', `נגן ${H('D7')}`),
-      text: L('Four strings only. The index on fret 1 must not touch string 1.', 'ארבעה מיתרים בלבד. המורה בשריג 1 לא נוגעת במיתר 1.'),
+      text: L('Four strings only. The index on fret 1 must not touch string 1.', 'ארבעה מיתרים בלבד. המורה בסריג 1 לא נוגעת במיתר 1.'),
     },
     {
       kind: 'explain',
@@ -1779,7 +1779,7 @@ const lessonSevenths = {
       shape: 'E7',
       text: L(
         'Play E, then lift the ring finger off string 4: the open D that rings now is the ♭7. E7 = E (root), G♯ (3rd), B (5th) and D (♭7). Middle on string 5 fret 2, index on string 3 fret 1, the rest open.',
-        `נגן ${H('E')} והרם את הקמיצה ממיתר 4: ה־${H('D')} הפתוח שמצלצל עכשיו הוא ה־${H('♭7')}. ${H('E7')} = ${H('E')} (יסוד), ${H('G♯')} (טרצה), ${H('B')} (קווינטה) ו־${H('D')} (${H('♭7')}). אמה על מיתר 5 שריג 2, מורה על מיתר 3 שריג 1, השאר פתוחים.`
+        `נגן ${H('E')} והרם את הקמיצה ממיתר 4: ה־${H('D')} הפתוח שמצלצל עכשיו הוא ה־${H('♭7')}. ${H('E7')} = ${H('E')} (יסוד), ${H('G♯')} (טרצה), ${H('B')} (קווינטה) ו־${H('D')} (${H('♭7')}). אמה על מיתר 5 סריג 2, מורה על מיתר 3 סריג 1, השאר פתוחים.`
       ),
     },
     {
@@ -1854,7 +1854,7 @@ const lessonPower = {
       shape: 'E5',
       text: L(
         'A power chord is just the root and the 5th, often with the root again an octave up. There is no 3rd, so it is neither major nor minor — it fits both, and stays clear under distortion. It is written with a 5: E5 = E (root), B (5th), E (octave). Open E5: string 6 open, index on string 5 fret 2, middle on string 4 fret 2. Strum only those three strings.',
-        `אקורד פאוור הוא רק היסוד והקווינטה, ולעיתים שוב היסוד אוקטבה מעל. אין בו טרצה, ולכן הוא לא מז׳ור ולא מינור — מתאים לשניהם, ונשאר צלול גם עם דיסטורשן. כותבים אותו עם 5: ${H('E5')} = ${H('E')} (יסוד), ${H('B')} (קווינטה), ${H('E')} (אוקטבה). ${H('E5')} פתוח: מיתר 6 פתוח, מורה על מיתר 5 שריג 2, אמה על מיתר 4 שריג 2. פורטים רק את שלושת המיתרים האלה.`
+        `אקורד פאוור הוא רק היסוד והקווינטה, ולעיתים שוב היסוד אוקטבה מעל. אין בו טרצה, ולכן הוא לא מז׳ור ולא מינור — מתאים לשניהם, ונשאר צלול גם עם דיסטורשן. כותבים אותו עם 5: ${H('E5')} = ${H('E')} (יסוד), ${H('B')} (קווינטה), ${H('E')} (אוקטבה). ${H('E5')} פתוח: מיתר 6 פתוח, מורה על מיתר 5 סריג 2, אמה על מיתר 4 סריג 2. פורטים רק את שלושת המיתרים האלה.`
       ),
     },
     {
@@ -1863,7 +1863,7 @@ const lessonPower = {
       shape: 'G5',
       text: L(
         'Now with no open string: index on string 6 fret 3 (G, the root), ring on string 5 fret 5 (D, the 5th), pinky on string 4 fret 5 (G, the octave). The undersides of the fingers lightly touch strings 3–1 so they stay silent. That is G5 — and the same hand shape works on every fret.',
-        `עכשיו בלי מיתר פתוח: מורה על מיתר 6 שריג 3 (${H('G')}, היסוד), קמיצה על מיתר 5 שריג 5 (${H('D')}, הקווינטה), זרת על מיתר 4 שריג 5 (${H('G')}, האוקטבה). צד האצבעות נוגע קלות במיתרים 3–1 כדי שישתקו. זה ${H('G5')} — ואותה צורת יד עובדת בכל שריג.`
+        `עכשיו בלי מיתר פתוח: מורה על מיתר 6 סריג 3 (${H('G')}, היסוד), קמיצה על מיתר 5 סריג 5 (${H('D')}, הקווינטה), זרת על מיתר 4 סריג 5 (${H('G')}, האוקטבה). צד האצבעות נוגע קלות במיתרים 3–1 כדי שישתקו. זה ${H('G5')} — ואותה צורת יד עובדת בכל סריג.`
       ),
     },
     {
@@ -1879,7 +1879,7 @@ const lessonPower = {
       title: L('The notes on string 6', 'הצלילים על מיתר 6'),
       text: L(
         'A movable shape takes its name from the note under the index on string 6, so learn the natural notes there: E (open), F 1, G 3, A 5, B 7, C 8, D 10, E 12. Two frets between each — except E–F and B–C, one fret apart (the semitones from the first lessons).',
-        `צורה נעה מקבלת את שמה מהצליל שמתחת למורה על מיתר 6, אז לומדים את הצלילים הטבעיים שם: ${H('E')} (פתוח), ${H('F')} 1, ${H('G')} 3, ${H('A')} 5, ${H('B')} 7, ${H('C')} 8, ${H('D')} 10, ${H('E')} 12. בין כל שניים שני שריגים — חוץ מ־${H('E–F')} ו־${H('B–C')}, שריג אחד בלבד (חצאי הטון מהשיעורים הראשונים).`
+        `צורה נעה מקבלת את שמה מהצליל שמתחת למורה על מיתר 6, אז לומדים את הצלילים הטבעיים שם: ${H('E')} (פתוח), ${H('F')} 1, ${H('G')} 3, ${H('A')} 5, ${H('B')} 7, ${H('C')} 8, ${H('D')} 10, ${H('E')} 12. בין כל שניים שני סריגים — חוץ מ־${H('E–F')} ו־${H('B–C')}, סריג אחד בלבד (חצאי הטון מהשיעורים הראשונים).`
       ),
     },
     {
@@ -1887,7 +1887,7 @@ const lessonPower = {
       arp: 'notes-6',
       skill: 'notes-string6',
       title: L('Play them, saying the names', 'נגן אותם ואמור את השמות'),
-      text: L('From E open to E at fret 12. The teacher listens and moves on with each right note.', `מ־${H('E')} פתוח עד ${H('E')} בשריג 12. המורה מקשיב ומתקדם עם כל צליל נכון.`),
+      text: L('From E open to E at fret 12. The teacher listens and moves on with each right note.', `מ־${H('E')} פתוח עד ${H('E')} בסריג 12. המורה מקשיב ומתקדם עם כל צליל נכון.`),
     },
     {
       kind: 'arp',
@@ -1896,7 +1896,7 @@ const lessonPower = {
       title: L('String 5: the second map', 'מיתר 5: המפה השנייה'),
       text: L(
         'The same shape one string higher has its root on string 5: index on string 5, ring and pinky on strings 4 and 3, two frets up. At fret 3 that is C5. The natural notes on string 5: A (open), B 2, C 3, D 5, E 7, F 8, G 10, A 12.',
-        `אותה צורה מיתר אחד גבוה יותר — היסוד על מיתר 5: מורה על מיתר 5, קמיצה וזרת על מיתרים 4 ו־3, שני שריגים מעל. בשריג 3 זה ${H('C5')}. הצלילים הטבעיים על מיתר 5: ${H('A')} (פתוח), ${H('B')} 2, ${H('C')} 3, ${H('D')} 5, ${H('E')} 7, ${H('F')} 8, ${H('G')} 10, ${H('A')} 12.`
+        `אותה צורה מיתר אחד גבוה יותר — היסוד על מיתר 5: מורה על מיתר 5, קמיצה וזרת על מיתרים 4 ו־3, שני סריגים מעל. בסריג 3 זה ${H('C5')}. הצלילים הטבעיים על מיתר 5: ${H('A')} (פתוח), ${H('B')} 2, ${H('C')} 3, ${H('D')} 5, ${H('E')} 7, ${H('F')} 8, ${H('G')} 10, ${H('A')} 12.`
       ),
     },
     {
@@ -1904,17 +1904,17 @@ const lessonPower = {
       arp: 'notes-5',
       skill: 'notes-string5',
       title: L('Play string 5', 'נגן את מיתר 5'),
-      text: L('From A open to A at fret 12.', `מ־${H('A')} פתוח עד ${H('A')} בשריג 12.`),
+      text: L('From A open to A at fret 12.', `מ־${H('A')} פתוח עד ${H('A')} בסריג 12.`),
     },
     {
       kind: 'quiz',
       id: 'power-names',
       skill: 'power-names',
       title: L('Name the chord', 'מה שם האקורד'),
-      question: L('A power chord with the index on string 5, fret 7, is…', 'אקורד פאוור עם המורה על מיתר 5, שריג 7, הוא…'),
+      question: L('A power chord with the index on string 5, fret 7, is…', 'אקורד פאוור עם המורה על מיתר 5, סריג 7, הוא…'),
       options: [L('E5', `${H('E5')}`), L('D5', `${H('D5')}`), L('B5', `${H('B5')}`)],
       answer: 0,
-      why: L('String 5, fret 7 is E — the root names the chord. (On string 6, fret 7 would be B5.)', `מיתר 5, שריג 7 הוא ${H('E')} — היסוד נותן את השם. (על מיתר 6, שריג 7 היה ${H('B5')}.)`),
+      why: L('String 5, fret 7 is E — the root names the chord. (On string 6, fret 7 would be B5.)', `מיתר 5, סריג 7 הוא ${H('E')} — היסוד נותן את השם. (על מיתר 6, סריג 7 היה ${H('B5')}.)`),
     },
     {
       kind: 'explain',
@@ -1933,7 +1933,7 @@ const lessonPower = {
       title: L('A rock riff', 'ריף רוק'),
       text: L(
         'Our riff: two bars of E5 in eighths, palm-muted; then G5 and A5 (root on string 6, frets 3 and 5), one bar each, ringing open.',
-        `הריף שלנו: שתי תיבות של ${H('E5')} בשמיניות, בהשתקת כף יד; ואז ${H('G5')} ו־${H('A5')} (יסוד על מיתר 6, שריגים 3 ו־5), תיבה לכל אחד, מצלצלים פתוח.`
+        `הריף שלנו: שתי תיבות של ${H('E5')} בשמיניות, בהשתקת כף יד; ואז ${H('G5')} ו־${H('A5')} (יסוד על מיתר 6, סריגים 3 ו־5), תיבה לכל אחד, מצלצלים פתוח.`
       ),
       chart: { bars: ['E5', 'E5', 'G5', 'A5'], pattern: 'DDDDDDDD' },
       items: [
@@ -1948,7 +1948,7 @@ const lessonPower = {
       shape: 'A5o',
       text: L(
         'The rhythm behind a thousand blues and rock ’n’ roll songs: open string 5 (A) with the index on string 4 fret 2 (E, the 5th) — twice — then the ring finger reaches fret 4 (F♯, the 6th) — twice. Root–5th, root–6th, in a swung “long–short” feel. For D move it to strings 4 and 3, for E to strings 6 and 5 — same frets.',
-        `הקצב שמאחורי אלף שירי בלוז ורוקנרול: מיתר 5 פתוח (${H('A')}) עם המורה על מיתר 4 שריג 2 (${H('E')}, הקווינטה) — פעמיים — ואז הקמיצה מגיעה לשריג 4 (${H('F♯')}, הסקסטה) — פעמיים. יסוד–קווינטה, יסוד–סקסטה, בתחושה מסווינגת "ארוך–קצר". ל־${H('D')} מעבירים למיתרים 4 ו־3, ל־${H('E')} למיתרים 6 ו־5 — אותם שריגים.`
+        `הקצב שמאחורי אלף שירי בלוז ורוקנרול: מיתר 5 פתוח (${H('A')}) עם המורה על מיתר 4 סריג 2 (${H('E')}, הקווינטה) — פעמיים — ואז הקמיצה מגיעה לסריג 4 (${H('F♯')}, הסקסטה) — פעמיים. יסוד–קווינטה, יסוד–סקסטה, בתחושה מסווינגת "ארוך–קצר". ל־${H('D')} מעבירים למיתרים 4 ו־3, ל־${H('E')} למיתרים 6 ו־5 — אותם סריגים.`
       ),
     },
     {
@@ -1978,7 +1978,7 @@ const lessonBarreE = {
   title: L('The E-shape barre chord', 'אקורד ברה בצורת E'),
   objective: L(
     'Play the full E-shape barre, major and minor, name it on any fret and use it in a song.',
-    `לנגן ברה מלא בצורת ${H('E')}, מז׳ור ומינור, לתת לו שם בכל שריג ולנגן אותו בשיר.`
+    `לנגן ברה מלא בצורת ${H('E')}, מז׳ור ומינור, לתת לו שם בכל סריג ולנגן אותו בשיר.`
   ),
   minutes: 30,
   skills: ['chord-A-barre', 'chord-F-barre', 'barre-names', 'chord-Am-barre', 'changes-AmF', 'song-barre'],
@@ -1989,16 +1989,16 @@ const lessonBarreE = {
       shape: 'E234',
       text: L(
         'Play E with a new fingering: middle on string 3 fret 1, ring on string 5 fret 2, pinky on string 4 fret 2. It sounds the same — but the index is free. In the next step it becomes the nut.',
-        `נגן ${H('E')} באצבעות חדשות: אמה על מיתר 3 שריג 1, קמיצה על מיתר 5 שריג 2, זרת על מיתר 4 שריג 2. זה נשמע אותו דבר — אבל המורה פנויה. בצעד הבא היא תהפוך לאוכף.`
+        `נגן ${H('E')} באצבעות חדשות: אמה על מיתר 3 סריג 1, קמיצה על מיתר 5 סריג 2, זרת על מיתר 4 סריג 2. זה נשמע אותו דבר — אבל המורה פנויה. בצעד הבא היא תהפוך לאוכף.`
       ),
     },
     {
       kind: 'explain',
-      title: L('Slide it up: A at fret 5', `מזיזים למעלה: ${H('A')} בשריג 5`),
+      title: L('Slide it up: A at fret 5', `מזיזים למעלה: ${H('A')} בסריג 5`),
       shape: 'barA5',
       text: L(
         'Move that shape up four frets and lay the index flat across all six strings at fret 5. The index does the nut’s job: this is E moved up five frets — A. A (root) on string 6, E (5th), A, C♯ (3rd), E, A. Its name is the note under the index on string 6 — you learned them last lesson. We start at fret 5 on purpose: the frets are narrower and the strings softer than near the nut.',
-        `הזז את הצורה ארבעה שריגים למעלה והשכב את המורה על כל ששת המיתרים בשריג 5. המורה עושה את העבודה של האוכף: זה ${H('E')} שזז חמישה שריגים למעלה — ${H('A')}. ${H('A')} (יסוד) על מיתר 6, ${H('E')} (קווינטה), ${H('A')}, ${H('C♯')} (טרצה), ${H('E')}, ${H('A')}. השם שלו הוא הצליל שמתחת למורה על מיתר 6 — למדת אותם בשיעור הקודם. מתחילים בשריג 5 בכוונה: השריגים צרים יותר והמיתרים רכים יותר מאשר ליד האוכף.`
+        `הזז את הצורה ארבעה סריגים למעלה והשכב את המורה על כל ששת המיתרים בסריג 5. המורה עושה את העבודה של האוכף: זה ${H('E')} שזז חמישה סריגים למעלה — ${H('A')}. ${H('A')} (יסוד) על מיתר 6, ${H('E')} (קווינטה), ${H('A')}, ${H('C♯')} (טרצה), ${H('E')}, ${H('A')}. השם שלו הוא הצליל שמתחת למורה על מיתר 6 — למדת אותם בשיעור הקודם. מתחילים בסריג 5 בכוונה: הסריגים צרים יותר והמיתרים רכים יותר מאשר ליד האוכף.`
       ),
     },
     {
@@ -2006,42 +2006,42 @@ const lessonBarreE = {
       title: L('Barre technique', 'טכניקת ברה'),
       text: L('Pick the six strings one at a time. A dead or buzzing string tells you what to fix.', 'פרוט את ששת המיתרים אחד אחד. מיתר מת או מזמזם אומר לך מה לתקן.'),
       items: [
-        L('Index straight and close to the fret, rolled slightly onto its bony side.', 'המורה ישרה וצמודה לשריג, מגולגלת מעט על הצד הגרמי שלה.'),
+        L('Index straight and close to the fret, rolled slightly onto its bony side.', 'המורה ישרה וצמודה לסריג, מגולגלת מעט על הצד הגרמי שלה.'),
         L('Thumb behind the neck, opposite the index; let the arm’s weight pull back, don’t squeeze with the thumb.', 'האגודל מאחורי הצוואר, מול המורה; תן למשקל היד למשוך אחורה, אל תלחץ עם האגודל.'),
         L('Only strings 6, 2 and 1 need the index — the others are under your fingers.', 'רק מיתרים 6, 2 ו־1 צריכים את המורה — את השאר לוחצות האצבעות האחרות.'),
-        L('No pain: press less, move closer to the fret, rest after a minute.', 'בלי כאב: לחץ פחות, התקרב לשריג, נוח אחרי דקה.'),
+        L('No pain: press less, move closer to the fret, rest after a minute.', 'בלי כאב: לחץ פחות, התקרב לסריג, נוח אחרי דקה.'),
       ],
     },
     {
       kind: 'chord',
       chord: 'barA5',
       title: L('Play the A barre', `נגן את ברה ${H('A')}`),
-      text: L('All six strings at fret 5.', 'כל ששת המיתרים בשריג 5.'),
+      text: L('All six strings at fret 5.', 'כל ששת המיתרים בסריג 5.'),
     },
     {
       kind: 'explain',
-      title: L('Same shape, any fret', 'אותה צורה, בכל שריג'),
+      title: L('Same shape, any fret', 'אותה צורה, בכל סריג'),
       shape: 'barF1',
       text: L(
         'Fret 3 is G, fret 1 is F — the hardest, because the strings are tightest near the nut. If F won’t ring yet, play G and A for a week and come back down. The small F you know still works meanwhile.',
-        `שריג 3 הוא ${H('G')}, שריג 1 הוא ${H('F')} — הקשה ביותר, כי המיתרים הכי מתוחים ליד האוכף. אם ${H('F')} עוד לא מצלצל, נגן ${H('G')} ו־${H('A')} שבוע וחזור למטה. ה־${H('F')} הקטן שאתה מכיר עדיין עובד בינתיים.`
+        `סריג 3 הוא ${H('G')}, סריג 1 הוא ${H('F')} — הקשה ביותר, כי המיתרים הכי מתוחים ליד האוכף. אם ${H('F')} עוד לא מצלצל, נגן ${H('G')} ו־${H('A')} שבוע וחזור למטה. ה־${H('F')} הקטן שאתה מכיר עדיין עובד בינתיים.`
       ),
     },
     {
       kind: 'chord',
       chord: 'barF1',
       title: L('Play F as a full barre', `נגן ${H('F')} בברה מלא`),
-      text: L('Aim for all six strings. If it doesn’t pass yet, play G at fret 3 and try again tomorrow.', `כוון לכל ששת המיתרים. אם זה עוד לא עובר, נגן ${H('G')} בשריג 3 ונסה שוב מחר.`),
+      text: L('Aim for all six strings. If it doesn’t pass yet, play G at fret 3 and try again tomorrow.', `כוון לכל ששת המיתרים. אם זה עוד לא עובר, נגן ${H('G')} בסריג 3 ונסה שוב מחר.`),
     },
     {
       kind: 'quiz',
       id: 'barre-names',
       skill: 'barre-names',
       title: L('Name the barre', 'מה שם הברה'),
-      question: L('An E-shape barre with the index at fret 7 is…', `ברה בצורת ${H('E')} עם המורה בשריג 7 הוא…`),
+      question: L('An E-shape barre with the index at fret 7 is…', `ברה בצורת ${H('E')} עם המורה בסריג 7 הוא…`),
       options: [L('B', `${H('B')}`), L('A', `${H('A')}`), L('C', `${H('C')}`)],
       answer: 0,
-      why: L('String 6, fret 7 is B — the note under the index names the chord.', `מיתר 6, שריג 7 הוא ${H('B')} — הצליל שמתחת למורה נותן לאקורד את שמו.`),
+      why: L('String 6, fret 7 is B — the note under the index names the chord.', `מיתר 6, סריג 7 הוא ${H('B')} — הצליל שמתחת למורה נותן לאקורד את שמו.`),
     },
     {
       kind: 'explain',
@@ -2049,7 +2049,7 @@ const lessonBarreE = {
       shape: 'barAm5',
       text: L(
         'E becomes Em when you lift the finger on the 3rd. Same here: lift the middle finger and the barre itself presses the minor 3rd on string 3. Am at fret 5 = A (root), E (5th), A, C (minor 3rd), E, A. Ring and pinky stay.',
-        `${H('E')} הופך ל־${H('Em')} כשמרימים את האצבע מהטרצה. כך גם כאן: הרם את האמה, והברה עצמו לוחץ את הטרצה הקטנה על מיתר 3. ${H('Am')} בשריג 5 = ${H('A')} (יסוד), ${H('E')} (קווינטה), ${H('A')}, ${H('C')} (טרצה קטנה), ${H('E')}, ${H('A')}. הקמיצה והזרת נשארות.`
+        `${H('E')} הופך ל־${H('Em')} כשמרימים את האצבע מהטרצה. כך גם כאן: הרם את האמה, והברה עצמו לוחץ את הטרצה הקטנה על מיתר 3. ${H('Am')} בסריג 5 = ${H('A')} (יסוד), ${H('E')} (קווינטה), ${H('A')}, ${H('C')} (טרצה קטנה), ${H('E')}, ${H('A')}. הקמיצה והזרת נשארות.`
       ),
     },
     {
@@ -2062,7 +2062,7 @@ const lessonBarreE = {
       kind: 'changes',
       pair: ['Am', 'F'],
       title: L('One-minute changes: Am and the F barre', `החלפות בדקה: ${H('Am')} וברה ${H('F')}`),
-      text: L('Open Am to the barre F at fret 1. Goal: 20 for now — barre changes take weeks.', `${H('Am')} פתוח לברה ${H('F')} בשריג 1. היעד: 20 בינתיים — החלפות ברה לוקחות שבועות.`),
+      text: L('Open Am to the barre F at fret 1. Goal: 20 for now — barre changes take weeks.', `${H('Am')} פתוח לברה ${H('F')} בסריג 1. היעד: 20 בינתיים — החלפות ברה לוקחות שבועות.`),
     },
     {
       kind: 'checklist',
@@ -2072,7 +2072,7 @@ const lessonBarreE = {
       title: L('One shape, a whole song', 'צורה אחת, שיר שלם'),
       text: L(
         'Am – F – G – Am with one shape only: minor at fret 5, major at frets 1 and 3. In A minor these are i – ♭VI – ♭VII – i, the sound of the rock ballad.',
-        `${H('Am – F – G – Am')} בצורה אחת בלבד: מינור בשריג 5, מז׳ור בשריגים 1 ו־3. בלה מינור אלה ${H('i – ♭VI – ♭VII – i')}, הצליל של בלדת הרוק.`
+        `${H('Am – F – G – Am')} בצורה אחת בלבד: מינור בסריג 5, מז׳ור בסריגים 1 ו־3. בלה מינור אלה ${H('i – ♭VI – ♭VII – i')}, הצליל של בלדת הרוק.`
       ),
       chart: { bars: ['barAm5', 'barF1', 'barG3', 'barAm5'], pattern: 'D-DU-UDU' },
       items: [
@@ -2084,7 +2084,7 @@ const lessonBarreE = {
   ],
   homework: [
     { id: 'amf-hw', kind: 'changes', pair: ['Am', 'F'], min: 20, perDay: 1, text: L('One-minute changes Am–F (barre), once a day. Goal: 20.', `החלפות בדקה ${H('Am–F')} (ברה), פעם ביום. יעד: 20.`) },
-    { id: 'barre-hw', kind: 'self', text: L('Once a day: the barre at frets 5, 3 and 1, each string ringing; then Am – F – G – Am.', `פעם ביום: הברה בשריגים 5, 3 ו־1, כל מיתר מצלצל; ואז ${H('Am – F – G – Am')}.`) },
+    { id: 'barre-hw', kind: 'self', text: L('Once a day: the barre at frets 5, 3 and 1, each string ringing; then Am – F – G – Am.', `פעם ביום: הברה בסריגים 5, 3 ו־1, כל מיתר מצלצל; ואז ${H('Am – F – G – Am')}.`) },
   ],
 };
 
@@ -2105,7 +2105,7 @@ const lessonBarreA = {
       shape: 'barB2',
       text: L(
         'This one comes from open A. Index across strings 5 to 1 at fret 2; then the A shape two frets higher — the ring finger flat over strings 4, 3 and 2 at fret 4 (a small barre), string 1 ringing under the index. That is B: B (root), F♯ (5th), B, D♯ (3rd), F♯. The index tip touches string 6 to keep it silent. If string 1 won’t ring under the ring finger, let it be muted — many players do — or use fingers 2, 3 and 4 instead.',
-        `הצורה הזו באה מ־${H('A')} הפתוח. מורה על מיתרים 5 עד 1 בשריג 2; ואז צורת ${H('A')} שני שריגים מעל — הקמיצה שטוחה על מיתרים 4, 3 ו־2 בשריג 4 (ברה קטן), ומיתר 1 מצלצל מתחת למורה. זה ${H('B')}: ${H('B')} (יסוד), ${H('F♯')} (קווינטה), ${H('B')}, ${H('D♯')} (טרצה), ${H('F♯')}. קצה המורה נוגע במיתר 6 כדי שישתוק. אם מיתר 1 לא מצלצל מתחת לקמיצה, תן לו להיות מושתק — נגנים רבים עושים כך — או השתמש באצבעות 2, 3 ו־4 במקום.`
+        `הצורה הזו באה מ־${H('A')} הפתוח. מורה על מיתרים 5 עד 1 בסריג 2; ואז צורת ${H('A')} שני סריגים מעל — הקמיצה שטוחה על מיתרים 4, 3 ו־2 בסריג 4 (ברה קטן), ומיתר 1 מצלצל מתחת למורה. זה ${H('B')}: ${H('B')} (יסוד), ${H('F♯')} (קווינטה), ${H('B')}, ${H('D♯')} (טרצה), ${H('F♯')}. קצה המורה נוגע במיתר 6 כדי שישתוק. אם מיתר 1 לא מצלצל מתחת לקמיצה, תן לו להיות מושתק — נגנים רבים עושים כך — או השתמש באצבעות 2, 3 ו־4 במקום.`
       ),
     },
     {
@@ -2120,7 +2120,7 @@ const lessonBarreA = {
       shape: 'barC3',
       text: L(
         'The name is the note under the index on string 5: fret 1 B♭, fret 2 B, fret 3 C, fret 5 D, fret 7 E. Here is C at fret 3.',
-        `השם הוא הצליל שמתחת למורה על מיתר 5: שריג 1 ${H('B♭')}, שריג 2 ${H('B')}, שריג 3 ${H('C')}, שריג 5 ${H('D')}, שריג 7 ${H('E')}. הנה ${H('C')} בשריג 3.`
+        `השם הוא הצליל שמתחת למורה על מיתר 5: סריג 1 ${H('B♭')}, סריג 2 ${H('B')}, סריג 3 ${H('C')}, סריג 5 ${H('D')}, סריג 7 ${H('E')}. הנה ${H('C')} בסריג 3.`
       ),
     },
     {
@@ -2128,10 +2128,10 @@ const lessonBarreA = {
       id: 'barreA-names',
       skill: 'barreA-names',
       title: L('Name the barre', 'מה שם הברה'),
-      question: L('An A-shape barre with the index at fret 5 is…', `ברה בצורת ${H('A')} עם המורה בשריג 5 הוא…`),
+      question: L('An A-shape barre with the index at fret 5 is…', `ברה בצורת ${H('A')} עם המורה בסריג 5 הוא…`),
       options: [L('D', `${H('D')}`), L('E', `${H('E')}`), L('C', `${H('C')}`)],
       answer: 0,
-      why: L('String 5, fret 5 is D.', `מיתר 5, שריג 5 הוא ${H('D')}.`),
+      why: L('String 5, fret 5 is D.', `מיתר 5, סריג 5 הוא ${H('D')}.`),
     },
     {
       kind: 'explain',
@@ -2139,7 +2139,7 @@ const lessonBarreA = {
       shape: 'barBm2',
       text: L(
         'From open Am: index across strings 5 to 1 at fret 2, middle on string 2 fret 3, ring on string 4 fret 4, pinky on string 3 fret 4. Bm = B (root), F♯ (5th), B, D (minor 3rd), F♯. The 3rd sits on string 2 — one fret lower than in B.',
-        `מ־${H('Am')} הפתוח: מורה על מיתרים 5 עד 1 בשריג 2, אמה על מיתר 2 שריג 3, קמיצה על מיתר 4 שריג 4, זרת על מיתר 3 שריג 4. ${H('Bm')} = ${H('B')} (יסוד), ${H('F♯')} (קווינטה), ${H('B')}, ${H('D')} (טרצה קטנה), ${H('F♯')}. הטרצה יושבת על מיתר 2 — שריג אחד נמוך יותר מאשר ב־${H('B')}.`
+        `מ־${H('Am')} הפתוח: מורה על מיתרים 5 עד 1 בסריג 2, אמה על מיתר 2 סריג 3, קמיצה על מיתר 4 סריג 4, זרת על מיתר 3 סריג 4. ${H('Bm')} = ${H('B')} (יסוד), ${H('F♯')} (קווינטה), ${H('B')}, ${H('D')} (טרצה קטנה), ${H('F♯')}. הטרצה יושבת על מיתר 2 — סריג אחד נמוך יותר מאשר ב־${H('B')}.`
       ),
     },
     {
@@ -2174,14 +2174,14 @@ const lessonBarreA = {
       title: L('Two places for every chord', 'שני מקומות לכל אקורד'),
       question: L('With the two barre shapes, where can you play C major?', `עם שתי צורות הברה, איפה אפשר לנגן ${H('C')} מז׳ור?`),
       options: [
-        L('E shape at fret 8, A shape at fret 3', `צורת ${H('E')} בשריג 8, צורת ${H('A')} בשריג 3`),
-        L('E shape at fret 3, A shape at fret 8', `צורת ${H('E')} בשריג 3, צורת ${H('A')} בשריג 8`),
-        L('E shape at fret 1, A shape at fret 5', `צורת ${H('E')} בשריג 1, צורת ${H('A')} בשריג 5`),
+        L('E shape at fret 8, A shape at fret 3', `צורת ${H('E')} בסריג 8, צורת ${H('A')} בסריג 3`),
+        L('E shape at fret 3, A shape at fret 8', `צורת ${H('E')} בסריג 3, צורת ${H('A')} בסריג 8`),
+        L('E shape at fret 1, A shape at fret 5', `צורת ${H('E')} בסריג 1, צורת ${H('A')} בסריג 5`),
       ],
       answer: 0,
       why: L(
         'String 6, fret 8 is C; string 5, fret 3 is C. With the two shapes and the two string maps you can now play every major and minor chord in two places on the neck. Next: arpeggios, which connect those places.',
-        `מיתר 6, שריג 8 הוא ${H('C')}; מיתר 5, שריג 3 הוא ${H('C')}. עם שתי הצורות ושתי מפות המיתרים אפשר עכשיו לנגן כל אקורד מז׳ור ומינור בשני מקומות על הצוואר. הבא: ארפג׳יו, שמחברים בין המקומות האלה.`
+        `מיתר 6, סריג 8 הוא ${H('C')}; מיתר 5, סריג 3 הוא ${H('C')}. עם שתי הצורות ושתי מפות המיתרים אפשר עכשיו לנגן כל אקורד מז׳ור ומינור בשני מקומות על הצוואר. הבא: ארפג׳יו, שמחברים בין המקומות האלה.`
       ),
     },
   ],

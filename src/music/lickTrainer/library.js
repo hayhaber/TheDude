@@ -113,7 +113,7 @@ const TAPPING_LICKS = [
     genre: 'tapping', level: 'intermediate', key: 'Em', scale: 'E natural minor', bpm: 80, source: 'dudestar',
     about: {
       en: 'Melodic tapping: the index holds E (B string, fret 5) while the tap sings B C D E D C B above it, each tap pulled off back to the pedal.',
-      he: 'טאפינג מלודי: אצבע 1 מחזיקה E (מיתר B, שריג 5) וההקשה שרה מעליה B C D E D C B, וכל הקשה חוזרת ב־pull-off אל צליל העוגב.',
+      he: 'טאפינג מלודי: אצבע 1 מחזיקה E (מיתר B, סריג 5) וההקשה שרה מעליה B C D E D C B, וכל הקשה חוזרת ב־pull-off אל צליל העוגב.',
     },
     notes: pedalMelody(2, 5, [12, 13, 15, 17, 15, 13, 12]),
   },
@@ -123,7 +123,7 @@ const TAPPING_LICKS = [
     genre: 'tapping', level: 'advanced', key: 'G', scale: 'G major', bpm: 84, source: 'dudestar',
     about: {
       en: 'The same melodic idea in a major key: index on D (B string, fret 3), the tap plays A B C D C B A (frets 10 12 13 15) — the top of the G major scale over its 5th.',
-      he: 'אותו רעיון מלודי בטונליות מז׳ור: אצבע 1 על D (מיתר B, שריג 3), וההקשה מנגנת A B C D C B A (שריגים 10 12 13 15) — החלק העליון של סולם G מז׳ור מעל הקווינטה שלו.',
+      he: 'אותו רעיון מלודי בטונליות מז׳ור: אצבע 1 על D (מיתר B, סריג 3), וההקשה מנגנת A B C D C B A (סריגים 10 12 13 15) — החלק העליון של סולם G מז׳ור מעל הקווינטה שלו.',
     },
     notes: pedalMelody(2, 3, [10, 12, 13, 15, 13, 12, 10]),
   },
@@ -255,7 +255,7 @@ const COUNTRY_LICKS = [
     genre: 'country', level: 'advanced', key: 'A', scale: 'A major pentatonic + ♭3', bpm: 92, source: 'dudestar',
     about: {
       en: 'Sixteenths through the A major pentatonic at the 5th fret, with the country move twice: C hammered to C♯ (♭3 to 3). Clean and even beats fast.',
-      he: 'שש־עשריות בפנטטוני A מז׳ור בשריג 5, עם המהלך של קאנטרי פעמיים: C בפטיש אל C♯ (♭3 אל 3). נקי ואחיד לפני מהיר.',
+      he: 'שש־עשריות בפנטטוני A מז׳ור בסריג 5, עם המהלך של קאנטרי פעמיים: C בפטיש אל C♯ (♭3 אל 3). נקי ואחיד לפני מהיר.',
     },
     notes: [
       n(0, 0.25, 5, 3),
@@ -546,7 +546,7 @@ const RAW_LICKS = [
   },
   {
     id: 'rock-e-minor-12',
-    title: { en: 'E Minor at the 12th', he: 'E מינור בשריג 12' },
+    title: { en: 'E Minor at the 12th', he: 'E מינור בסריג 12' },
     genre: 'rock',
     level: 'intermediate',
     key: 'E',
@@ -555,7 +555,7 @@ const RAW_LICKS = [
     source: 'dudestar',
     about: {
       en: 'Eighths down the 12th-fret box, finishing on a whole-step bend from D to E held with vibrato.',
-      he: 'שמיניות במורד הקופסה בשריג 12, וסיום בכפיפה של טון שלם מ-D ל-E עם ויברטו.',
+      he: 'שמיניות במורד הקופסה בסריג 12, וסיום בכפיפה של טון שלם מ-D ל-E עם ויברטו.',
     },
     notes: [
       n(0, 0.5, 1, 15),
@@ -844,7 +844,7 @@ const RAW_LICKS = [
     credit: 'Guitar Player — 22 Guitar Licks You Must Know, Fig. 16',
     about: {
       en: 'A fast descending sequence in triplets with pull-offs, down the 12th-fret box to a long E with vibrato.',
-      he: 'רצף יורד מהיר בטריולות עם פול-אופים, במורד הקופסה בשריג 12, עד E ארוך עם ויברטו.',
+      he: 'רצף יורד מהיר בטריולות עם פול-אופים, במורד הקופסה בסריג 12, עד E ארוך עם ויברטו.',
     },
     notes: [
       n(0, T, 1, 15),

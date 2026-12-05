@@ -158,7 +158,7 @@ export const COMMON_PROGRESSIONS = [
   // to "just I-IV-V again."
   {
     id: '12-bar-blues',
-    name: { en: '12-Bar Blues', he: 'בלוז 12 שריגים' },
+    name: { en: '12-Bar Blues', he: 'בלוז 12 סריגים' },
     degrees: [0, 0, 0, 0, 3, 3, 0, 0, 4, 3, 0, 4],
   },
   {

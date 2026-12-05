@@ -45,7 +45,7 @@ export const TIPS_ARP = {
     'arp.repeat.1': 'פעם אחת',
     'arp.repeat.2': 'פעמיים',
     'arp.position': 'התחלה',
-    'arp.position.high': 'גבוה (סביב שריג 17)',
+    'arp.position.high': 'גבוה (סביב סריג 17)',
     'arp.position.mid': 'אמצע (סביב 12)',
     'arp.position.low': 'נמוך (סביב 7)',
     'arp.build': 'בנה',

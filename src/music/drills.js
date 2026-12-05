@@ -25,7 +25,7 @@ export const DRILLS = [
     source: 'Classic warm-up exercise',
     description: {
       en: 'One finger per fret, crawling up each string before moving to the next. Keep your thumb behind the neck and minimize finger movement.',
-      he: 'אצבע אחת לכל שריג, זוחלים במעלה כל מיתר לפני המעבר לבא. השאירו את האגודל מאחורי הצוואר וצמצמו את תנועת האצבעות.',
+      he: 'אצבע אחת לכל סריג, זוחלים במעלה כל מיתר לפני המעבר לבא. השאירו את האגודל מאחורי הצוואר וצמצמו את תנועת האצבעות.',
     },
     difficulty: 'Beginner',
     bpmSuggested: 80,
@@ -43,7 +43,7 @@ export const DRILLS = [
     source: 'Classic warm-up exercise',
     description: {
       en: 'The same one-finger-per-fret idea, but skipping a string each time — builds picking-hand accuracy for jumps you can\'t just slide into.',
-      he: 'אותו רעיון של אצבע אחת לכל שריג, אך תוך דילוג על מיתר בכל פעם — בונה דיוק ליד הפורטת עבור קפיצות שאי אפשר פשוט להחליק אליהן.',
+      he: 'אותו רעיון של אצבע אחת לכל סריג, אך תוך דילוג על מיתר בכל פעם — בונה דיוק ליד הפורטת עבור קפיצות שאי אפשר פשוט להחליק אליהן.',
     },
     difficulty: 'Beginner',
     bpmSuggested: 75,
@@ -116,7 +116,7 @@ export const DRILLS = [
         'Climb the C major scale straight through the C-shape (open position) into the A-shape (2nd-4th fret) without ' +
         'stopping — the classic first CAGED "connecting the boxes" exercise every certified teacher builds on.',
       he:
-        'טפסו על סולם דו מז\'ור ישר דרך צורת C (פוזיציה פתוחה) אל צורת A (שריג 2-4) בלי לעצור — תרגיל "חיבור הקופסאות" ' +
+        'טפסו על סולם דו מז\'ור ישר דרך צורת C (פוזיציה פתוחה) אל צורת A (סריג 2-4) בלי לעצור — תרגיל "חיבור הקופסאות" ' +
         'הקלאסי הראשון של CAGED שכל מורה מוסמך בונה עליו.',
     },
     difficulty: 'Beginner',
@@ -163,7 +163,7 @@ export const DRILLS = [
         'connecting slide — Satriani\'s own signature way of escaping "the box" instead of treating each pentatonic ' +
         'position as its own separate island.',
       he:
-        'פנטטוני מינור המטפס מפוזיציית השורש (שריג 5) עד האוקטבה (שריג 12) דרך סליידה מחברת אחת — הדרך החתומה של ' +
+        'פנטטוני מינור המטפס מפוזיציית השורש (סריג 5) עד האוקטבה (סריג 12) דרך סליידה מחברת אחת — הדרך החתומה של ' +
         'סטריאני לצאת "מהקופסה" במקום להתייחס לכל פוזיציה פנטטונית כאי נפרד.',
     },
     difficulty: 'Intermediate',
@@ -181,7 +181,7 @@ export const DRILLS = [
     source: "Inspired by Guthrie Govan's string-tracking exercises",
     description: {
       en: 'The same fret, alternating strings — trains your picking hand to track accurately across strings without looking.',
-      he: 'אותו שריג, מיתרים מתחלפים — מאמן את יד הפריטה לעקוב בדיוק בין מיתרים בלי להסתכל.',
+      he: 'אותו סריג, מיתרים מתחלפים — מאמן את יד הפריטה לעקוב בדיוק בין מיתרים בלי להסתכל.',
     },
     difficulty: 'Advanced',
     bpmSuggested: 95,
@@ -202,7 +202,7 @@ export const DRILLS = [
         'across the top strings, in position, at a fixed tempo — no shortcuts, just clean down-up picking.',
       he:
         'שגרת האימון המפורסמת של ואי בונה מהירות פריטה מתחלפת גולמית באמצעות ריצות כרומטיות קפדניות של אצבע אחת ' +
-        'לכל שריג, לאורך המיתרים העליונים, בפוזיציה קבועה ובקצב קבוע — בלי קיצורי דרך, רק פריטה נקייה למטה-למעלה.',
+        'לכל סריג, לאורך המיתרים העליונים, בפוזיציה קבועה ובקצב קבוע — בלי קיצורי דרך, רק פריטה נקייה למטה-למעלה.',
     },
     difficulty: 'Advanced',
     bpmSuggested: 100,
@@ -224,7 +224,7 @@ export const DRILLS = [
         "attention goes to a single, consistent picking motion, the foundation Grady's analysis identifies behind " +
         'high-speed alternate picking.',
       he:
-        'שני שריגים, מיתר אחד, פריטה מתחלפת קפדנית — מסיר את יד ההצמדה מהמשוואה כך שכל תשומת הלב מופנית לתנועת ' +
+        'שני סריגים, מיתר אחד, פריטה מתחלפת קפדנית — מסיר את יד ההצמדה מהמשוואה כך שכל תשומת הלב מופנית לתנועת ' +
         'פריטה יחידה ועקבית, היסוד שהניתוח של גריידי מזהה מאחורי פריטה מתחלפת במהירות גבוהה.',
     },
     difficulty: 'Intermediate',
@@ -305,7 +305,7 @@ export const DRILLS = [
     source: "Inspired by Jeff Beck's fast trill technique",
     description: {
       en: 'Rapid hammer-on/pull-off between two frets, starting from the open string — clean, even trills with no pick attack after the first note, and no scuffing on the idle strings around it.',
-      he: 'האמר-און/פול-אוף מהיר בין שני שריגים, החל מהמיתר הפתוח — טריל נקי ואחיד ללא פגיעת מפרט אחרי התו הראשון, ובלי חיכוך במיתרים הסמוכים הדוממים.',
+      he: 'האמר-און/פול-אוף מהיר בין שני סריגים, החל מהמיתר הפתוח — טריל נקי ואחיד ללא פגיעת מפרט אחרי התו הראשון, ובלי חיכוך במיתרים הסמוכים הדוממים.',
     },
     difficulty: 'Intermediate',
     bpmSuggested: 100,
@@ -383,12 +383,12 @@ export const DRILLS = [
   },
   {
     id: 'beck-harmonics-melody',
-    title: { en: 'Natural-Harmonics Melody (5th/7th/12th)', he: 'מנגינת הרמוניות טבעיות (שריג 5/7/12)' },
+    title: { en: 'Natural-Harmonics Melody (5th/7th/12th)', he: 'מנגינת הרמוניות טבעיות (סריג 5/7/12)' },
     category: 'pro_drills',
     source: "Inspired by Jeff Beck's use of natural harmonics in melodic lines",
     description: {
       en: 'Touch the string lightly directly over the fret wire at each position (never press down) and pluck — a bell-like melodic line built entirely from natural harmonics at the 5th, 7th, and 12th frets.',
-      he: 'געו במיתר בעדינות ישירות מעל חוט השריג בכל מיקום (לעולם לא ללחוץ) ופרטו — קו מלודי מצלצל כמו פעמון, בנוי כולו מהרמוניות טבעיות בשריגים 5, 7 ו-12.',
+      he: 'געו במיתר בעדינות ישירות מעל חוט הסריג בכל מיקום (לעולם לא ללחוץ) ופרטו — קו מלודי מצלצל כמו פעמון, בנוי כולו מהרמוניות טבעיות בסריגים 5, 7 ו-12.',
     },
     difficulty: 'Advanced',
     bpmSuggested: 60,

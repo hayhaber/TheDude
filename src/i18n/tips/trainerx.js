@@ -81,7 +81,7 @@ export const TIPS_TRAINERX = {
 
     'trainerx.wait.status': 'צליל {n} מתוך {total}: נגן {note}',
     'trainerx.wait.bend': 'כיפוף עד {note}',
-    'trainerx.wait.where': 'מיתר {string}, שריג {fret}',
+    'trainerx.wait.where': 'מיתר {string}, סריג {fret}',
     'trainerx.wait.hint.higher': 'נמוך מדי — גבוה יותר',
     'trainerx.wait.hint.lower': 'גבוה מדי — נמוך יותר',
     'trainerx.wait.hint.octave': 'הצליל נכון, האוקטבה לא',

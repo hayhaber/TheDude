@@ -45,7 +45,7 @@ export const TIPS_INTRO = {
     'try.changes': 'החלפת אקורדים בזמן',
     'try.changesDesc': 'מעבר נקי על הפעמה, עם מטרונום',
     'try.drills': 'תרגילי אצבעות',
-    'try.drillsDesc': 'אצבע לכל שריג, לאט ובאחידות',
+    'try.drillsDesc': 'אצבע לכל סריג, לאט ובאחידות',
     'try.lick': 'מאמן ליקים',
     'try.lickArpDesc': 'ארפג׳יו של משולשים מעל מהלך אקורדים',
     'try.lickTapDesc': 'ליקי הקשה, עם משוב לכל צליל',

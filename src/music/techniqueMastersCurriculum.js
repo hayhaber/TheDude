@@ -226,7 +226,7 @@ export const TECHNIQUE_MASTERS_EXERCISES = [
     },
     practiceRoutine: {
       en: 'Pick a repeated open or low-fret note as your pedal tone. Between each pedal-tone hit, hammer-on/pull-off a short run using notes from both the minor and major pentatonic scales of the same root, palm-muting the pedal-tone hits for a percussive contrast against the smoother legato notes. Start at a slow, deliberate tempo (70 BPM) to keep the pedal tone rhythmically even, then increase speed once the pattern is solid.',
-      he: 'בחרו תו פתוח או בשריג נמוך שחוזר על עצמו כתו הפדל שלכם. בין כל פגיעה בתו הפדל, בצעו האמר-און/פול-אוף לריצה קצרה תוך שימוש בתווים משני הסולמות הפנטטוניים, המינורי והמז\'ורי, מאותו השורש, ועשו פאלם-מיוט לפגיעות תו הפדל ליצירת ניגוד פרקושיבי מול תווי הלגאטו החלקים יותר. התחילו בקצב איטי ומכוון (70 BPM) כדי לשמור על תו הפדל אחיד קצבית, ואז הגבירו מהירות ברגע שהתבנית יציבה.',
+      he: 'בחרו תו פתוח או בסריג נמוך שחוזר על עצמו כתו הפדל שלכם. בין כל פגיעה בתו הפדל, בצעו האמר-און/פול-אוף לריצה קצרה תוך שימוש בתווים משני הסולמות הפנטטוניים, המינורי והמז\'ורי, מאותו השורש, ועשו פאלם-מיוט לפגיעות תו הפדל ליצירת ניגוד פרקושיבי מול תווי הלגאטו החלקים יותר. התחילו בקצב איטי ומכוון (70 BPM) כדי לשמור על תו הפדל אחיד קצבית, ואז הגבירו מהירות ברגע שהתבנית יציבה.',
     },
     fretboardMapping: {
       positions: [

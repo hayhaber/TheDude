@@ -325,28 +325,28 @@ export const EXERCISES = [
   },
   {
     id: 'chromatic-5th', cat: 'technique', level: 1, bpm: 60, build: chromatic5th, labels: 'finger',
-    title: T('Chromatic 1-2-3-4 at the 5th fret', 'כרומטי ' + L('1-2-3-4') + ' בשריג ' + L('5')),
+    title: T('Chromatic 1-2-3-4 at the 5th fret', 'כרומטי ' + L('1-2-3-4') + ' בסריג ' + L('5')),
     how: T(
       'One finger per fret, frets 5-8, up across all four strings and back down. Keep each finger down until the next one is placed; thumb behind the neck, opposite the 2nd finger.',
-      'אצבע לכל שריג, שריגים ' + L('5-8') + ', עולים על כל ארבעת המיתרים ויורדים חזרה. כל אצבע נשארת לחוצה עד שהבאה מונחת; האגודל מאחורי הצוואר, מול האצבע השנייה.'
+      'אצבע לכל סריג, סריגים ' + L('5-8') + ', עולים על כל ארבעת המיתרים ויורדים חזרה. כל אצבע נשארת לחוצה עד שהבאה מונחת; האגודל מאחורי הצוואר, מול האצבע השנייה.'
     ),
-    why: T('Bass frets are wide: teachers start one-finger-per-fret at the 5th position, where the stretch is easier, and move lower as the hand opens up.', 'השריגים בבס רחבים: מורים מתחילים "אצבע לכל שריג" בפוזיציה ' + L('5') + ', שם המתיחה קלה יותר, ויורדים נמוך יותר כשהיד נפתחת.'),
+    why: T('Bass frets are wide: teachers start one-finger-per-fret at the 5th position, where the stretch is easier, and move lower as the hand opens up.', 'הסריגים בבס רחבים: מורים מתחילים "אצבע לכל סריג" בפוזיציה ' + L('5') + ', שם המתיחה קלה יותר, ויורדים נמוך יותר כשהיד נפתחת.'),
   },
   {
     id: 'simandl-124', cat: 'technique', level: 1, bpm: 60, build: simandl, labels: 'finger',
     title: T('Simandl fingering 1-2-4 (1st position)', 'אצבוע סימנדל ' + L('1-2-4') + ' (פוזיציה ראשונה)'),
     how: T(
       'Frets 1-2-3 on each string with fingers 1-2-4 — the ring finger helps the pinky but does not play alone. Up all strings and back down.',
-      'שריגים ' + L('1-2-3') + ' בכל מיתר עם אצבעות ' + L('1-2-4') + ' — הקמיצה עוזרת לזרת אבל לא מנגנת לבד. עולים על כל המיתרים ויורדים.'
+      'סריגים ' + L('1-2-3') + ' בכל מיתר עם אצבעות ' + L('1-2-4') + ' — הקמיצה עוזרת לזרת אבל לא מנגנת לבד. עולים על כל המיתרים ויורדים.'
     ),
-    why: T('The standard double-bass fingering, used by many electric players in the low positions where 1-2-3-4 over four frets is a big stretch.', 'האצבוע התקני בקונטרבס, וגם הרבה נגני בס חשמלי משתמשים בו בפוזיציות הנמוכות, שבהן ' + L('1-2-3-4') + ' על ארבעה שריגים היא מתיחה גדולה.'),
+    why: T('The standard double-bass fingering, used by many electric players in the low positions where 1-2-3-4 over four frets is a big stretch.', 'האצבוע התקני בקונטרבס, וגם הרבה נגני בס חשמלי משתמשים בו בפוזיציות הנמוכות, שבהן ' + L('1-2-3-4') + ' על ארבעה סריגים היא מתיחה גדולה.'),
   },
   {
     id: 'octaves', cat: 'technique', level: 1, bpm: 70, build: octaves, labels: 'degree',
     title: T('Octave shape', 'צורת האוקטבה'),
     how: T(
       'Root with the index, the octave two strings higher and two frets up with the pinky (or ring finger). G, A, C, D — mute the string in between with the fretting fingers.',
-      'השורש עם המורה, האוקטבה שני מיתרים מעל ושני שריגים קדימה עם הזרת (או הקמיצה). ' + L('G, A, C, D') + ' — משתיקים את המיתר שבאמצע עם אצבעות היד השמאלית.'
+      'השורש עם המורה, האוקטבה שני מיתרים מעל ושני סריגים קדימה עם הזרת (או הקמיצה). ' + L('G, A, C, D') + ' — משתיקים את המיתר שבאמצע עם אצבעות היד השמאלית.'
     ),
     why: T('The octave is the bass player\'s ruler: find any root\'s octave instantly, and it is the basis of disco/funk octave grooves.', 'האוקטבה היא הסרגל של הבסיסט: מוצאים מיד את האוקטבה של כל שורש, והיא הבסיס לגרובים של אוקטבות בדיסקו ובפאנק.'),
   },
@@ -355,7 +355,7 @@ export const EXERCISES = [
     title: T('String crossing and raking', 'מעבר מיתרים וגריפה (raking)'),
     how: T(
       'Index on fret 5, rolling across the strings G-D-A-E and back. Going down to a lower string, let the same plucking finger "rake" onto it; going up, keep alternating.',
-      'המורה על שריג ' + L('5') + ', מתגלגלת על המיתרים ' + L('G-D-A-E') + ' וחזרה. כשיורדים למיתר נמוך יותר, אותה אצבע פורטת "גורפת" אליו; כשעולים, ממשיכים להחליף.'
+      'המורה על סריג ' + L('5') + ', מתגלגלת על המיתרים ' + L('G-D-A-E') + ' וחזרה. כשיורדים למיתר נמוך יותר, אותה אצבע פורטת "גורפת" אליו; כשעולים, ממשיכים להחליף.'
     ),
     why: T('Clean string changes without wasted motion — the plucking-hand skill behind fast lines.', 'מעברי מיתרים נקיים בלי תנועות מיותרות — המיומנות של היד הפורטת שמאחורי קווים מהירים.'),
   },
@@ -364,7 +364,7 @@ export const EXERCISES = [
     title: T('Finger permutation 1-3-2-4', 'פרמוטציית אצבעות ' + L('1-3-2-4')),
     how: T(
       'Frets 5-7-6-8 (fingers 1-3-2-4) on each string, up and back down (4-2-3-1). Slow and even; fingers stay close to the strings.',
-      'שריגים ' + L('5-7-6-8') + ' (אצבעות ' + L('1-3-2-4') + ') בכל מיתר, עולים ויורדים (' + L('4-2-3-1') + '). לאט ושווה; האצבעות נשארות קרובות למיתרים.'
+      'סריגים ' + L('5-7-6-8') + ' (אצבעות ' + L('1-3-2-4') + ') בכל מיתר, עולים ויורדים (' + L('4-2-3-1') + '). לאט ושווה; האצבעות נשארות קרובות למיתרים.'
     ),
     why: T('Finger independence: permutations break the habit of fingers moving together.', 'עצמאות אצבעות: פרמוטציות שוברות את ההרגל של אצבעות שזזות יחד.'),
   },
@@ -373,7 +373,7 @@ export const EXERCISES = [
     title: T('Shifting climb', 'טיפוס עם תזוזות'),
     how: T(
       'Four frets per string, starting one fret higher on each string (5-8, 6-9, 7-10, 8-11), then back down. Shift the whole hand with the thumb — don\'t stretch.',
-      'ארבעה שריגים בכל מיתר, ובכל מיתר מתחילים שריג אחד גבוה יותר (' + L('5-8, 6-9, 7-10, 8-11') + '), ואז יורדים. מזיזים את כל היד עם האגודל — לא מותחים.'
+      'ארבעה סריגים בכל מיתר, ובכל מיתר מתחילים סריג אחד גבוה יותר (' + L('5-8, 6-9, 7-10, 8-11') + '), ואז יורדים. מזיזים את כל היד עם האגודל — לא מותחים.'
     ),
     why: T('Smooth position shifts keep long lines connected up and down the neck.', 'תזוזות פוזיציה חלקות שומרות על קווים ארוכים מחוברים לאורך הצוואר.'),
   },
@@ -388,12 +388,12 @@ export const EXERCISES = [
   ].map(([id, level, title, how, why]) => ({ id: 'scale-' + id, cat: 'scales', level, bpm: 70, keyed: true, shape: 'scale:' + id, labels: 'degree', title, how, why })),
   // ---- arpeggios (keyed)
   ...[
-    ['r58', 1, T('Root - 5th - octave', 'שורש – קווינטה – אוקטבה'), T('Root (finger 1), 5th one string up two frets (3), octave two strings up two frets (4).', 'שורש (אצבע ' + L('1') + '), קווינטה מיתר אחד מעל ושני שריגים קדימה (' + L('3') + '), אוקטבה שני מיתרים מעל ושני שריגים קדימה (' + L('4') + ').'), T('Fits over any major or minor chord — the backbone of countless lines.', 'מתאים מעל כל אקורד מז׳ור או מינור — עמוד השדרה של אינספור קווים.')],
-    ['major', 1, T('Major triad 1-3-5-8', 'משולש מז׳ור ' + L('1-3-5-8')), T('Root with finger 2, the 3rd one string up one fret back (finger 1), 5th and octave with the pinky.', 'השורש עם אצבע ' + L('2') + ', הטרצה מיתר אחד מעל ושריג אחד אחורה (אצבע ' + L('1') + '), הקווינטה והאוקטבה עם הזרת.'), T('Chord tones: root, 3rd, 5th. C major = C E G.', 'צלילי האקורד: יסוד, טרצה, קווינטה. ' + L('C') + ' מז׳ור = ' + L('C E G') + '.')],
-    ['minor', 1, T('Minor triad 1-♭3-5-8', 'משולש מינור ' + L('1-♭3-5-8')), T('Root with finger 1, ♭3 three frets up on the same string (finger 4), 5th and octave with finger 3.', 'השורש עם אצבע ' + L('1') + ', ה־' + L('♭3') + ' שלושה שריגים קדימה באותו מיתר (אצבע ' + L('4') + '), הקווינטה והאוקטבה עם אצבע ' + L('3') + '.'), T('A minor = A C E — only the 3rd differs from major.', L('A') + ' מינור = ' + L('A C E') + ' — רק הטרצה שונה ממז׳ור.')],
-    ['dom7', 2, T('Dominant 7 arpeggio 1-3-5-♭7', 'ארפג׳יו ספטים דומיננטי ' + L('1-3-5-♭7')), T('Major triad plus the ♭7 (finger 2, two strings above the root on the same fret).', 'משולש מז׳ור ועוד ' + L('♭7') + ' (אצבע ' + L('2') + ', שני מיתרים מעל השורש באותו שריג).'), T('G7 = G B D F — the chord of the blues and of every V–I.', L('G7') + ' = ' + L('G B D F') + ' — האקורד של הבלוז ושל כל ' + L('V–I') + '.')],
+    ['r58', 1, T('Root - 5th - octave', 'שורש – קווינטה – אוקטבה'), T('Root (finger 1), 5th one string up two frets (3), octave two strings up two frets (4).', 'שורש (אצבע ' + L('1') + '), קווינטה מיתר אחד מעל ושני סריגים קדימה (' + L('3') + '), אוקטבה שני מיתרים מעל ושני סריגים קדימה (' + L('4') + ').'), T('Fits over any major or minor chord — the backbone of countless lines.', 'מתאים מעל כל אקורד מז׳ור או מינור — עמוד השדרה של אינספור קווים.')],
+    ['major', 1, T('Major triad 1-3-5-8', 'משולש מז׳ור ' + L('1-3-5-8')), T('Root with finger 2, the 3rd one string up one fret back (finger 1), 5th and octave with the pinky.', 'השורש עם אצבע ' + L('2') + ', הטרצה מיתר אחד מעל וסריג אחד אחורה (אצבע ' + L('1') + '), הקווינטה והאוקטבה עם הזרת.'), T('Chord tones: root, 3rd, 5th. C major = C E G.', 'צלילי האקורד: יסוד, טרצה, קווינטה. ' + L('C') + ' מז׳ור = ' + L('C E G') + '.')],
+    ['minor', 1, T('Minor triad 1-♭3-5-8', 'משולש מינור ' + L('1-♭3-5-8')), T('Root with finger 1, ♭3 three frets up on the same string (finger 4), 5th and octave with finger 3.', 'השורש עם אצבע ' + L('1') + ', ה־' + L('♭3') + ' שלושה סריגים קדימה באותו מיתר (אצבע ' + L('4') + '), הקווינטה והאוקטבה עם אצבע ' + L('3') + '.'), T('A minor = A C E — only the 3rd differs from major.', L('A') + ' מינור = ' + L('A C E') + ' — רק הטרצה שונה ממז׳ור.')],
+    ['dom7', 2, T('Dominant 7 arpeggio 1-3-5-♭7', 'ארפג׳יו ספטים דומיננטי ' + L('1-3-5-♭7')), T('Major triad plus the ♭7 (finger 2, two strings above the root on the same fret).', 'משולש מז׳ור ועוד ' + L('♭7') + ' (אצבע ' + L('2') + ', שני מיתרים מעל השורש באותו סריג).'), T('G7 = G B D F — the chord of the blues and of every V–I.', L('G7') + ' = ' + L('G B D F') + ' — האקורד של הבלוז ושל כל ' + L('V–I') + '.')],
     ['maj7', 2, T('Major 7 arpeggio 1-3-5-7', 'ארפג׳יו מז׳ור ספטים ' + L('1-3-5-7')), T('Major triad plus the 7, a half step under the octave (finger 3).', 'משולש מז׳ור ועוד ה־' + L('7') + ', חצי טון מתחת לאוקטבה (אצבע ' + L('3') + ').'), T('Cmaj7 = C E G B — the I chord in jazz and soul.', L('Cmaj7') + ' = ' + L('C E G B') + ' — אקורד ה־' + L('I') + ' בג׳אז ובסול.')],
-    ['m7', 2, T('Minor 7 arpeggio 1-♭3-5-♭7', 'ארפג׳יו מינור ספטים ' + L('1-♭3-5-♭7')), T('Minor triad plus the ♭7 (finger 1, two strings above the root on the same fret).', 'משולש מינור ועוד ' + L('♭7') + ' (אצבע ' + L('1') + ', שני מיתרים מעל השורש באותו שריג).'), T('Dm7 = D F A C — the ii chord of ii–V–I, the walking-bass workhorse.', L('Dm7') + ' = ' + L('D F A C') + ' — אקורד ה־' + L('ii') + ' ב־' + L('ii–V–I') + ', סוס העבודה של ה־' + L('walking') + '.')],
+    ['m7', 2, T('Minor 7 arpeggio 1-♭3-5-♭7', 'ארפג׳יו מינור ספטים ' + L('1-♭3-5-♭7')), T('Minor triad plus the ♭7 (finger 1, two strings above the root on the same fret).', 'משולש מינור ועוד ' + L('♭7') + ' (אצבע ' + L('1') + ', שני מיתרים מעל השורש באותו סריג).'), T('Dm7 = D F A C — the ii chord of ii–V–I, the walking-bass workhorse.', L('Dm7') + ' = ' + L('D F A C') + ' — אקורד ה־' + L('ii') + ' ב־' + L('ii–V–I') + ', סוס העבודה של ה־' + L('walking') + '.')],
   ].map(([id, level, title, how, why]) => ({ id: 'arp-' + id, cat: 'arpeggios', level, bpm: 70, keyed: true, shape: 'arp:' + id, labels: 'degree', title, how, why })),
   // ---- grooves (keyed)
   {
@@ -411,7 +411,7 @@ export const EXERCISES = [
   {
     id: 'groove-twofeel', cat: 'grooves', level: 1, bpm: 90, keyed: true, groove: { prog: 'country', pattern: 'twoFeel' }, labels: 'degree',
     title: T('Root – 5th two-feel (country, I–IV–V–I)', 'שורש – קווינטה ב"שתיים" (קאנטרי, ' + L('I–IV–V–I') + ')'),
-    how: T('Root on beat 1, the 5th below on beat 3 (half notes). The 5th sits on the next lower string, same fret.', 'השורש בפעמה ' + L('1') + ', הקווינטה מתחת בפעמה ' + L('3') + ' (חצאים). הקווינטה נמצאת במיתר הנמוך הבא, באותו שריג.'),
+    how: T('Root on beat 1, the 5th below on beat 3 (half notes). The 5th sits on the next lower string, same fret.', 'השורש בפעמה ' + L('1') + ', הקווינטה מתחת בפעמה ' + L('3') + ' (חצאים). הקווינטה נמצאת במיתר הנמוך הבא, באותו סריג.'),
     why: T('The alternating bass of country, folk and two-beat feels.', 'הבס המתחלף של קאנטרי, פולק ותחושות "שתיים".'),
   },
   {

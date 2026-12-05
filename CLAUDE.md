@@ -5187,3 +5187,6 @@ no tools).
   diagram a semitone (B–C, E–F) is drawn as a caret ^ (SVG polyline,
   orange, `.ns-step-caret`) instead of the flat bracket a tone keeps — as
   in his sketch A_B^C_D_E^F_G; the legend's ½ has the same small caret.
+- v1.0.334 (user: "כותבים סריג"): the Hebrew word for fret is "סריג"
+  everywhere (every "שריג" in src — ~390 — replaced; plural סריגים).
+  New Hebrew text uses "סריג" only.

@@ -117,7 +117,7 @@ export const CAGED_LESSONS = [
         'saying each note name and its role (root, 3rd, 5th). Then do the next string.',
       he:
         'לפני הצורות, חומר הגלם. כל אקורד {key} מז\'ור בגיטרה בנוי משלושה תווים בלבד: {key} (השורש, 1), {third} ' +
-        '(הטרצה, 3) ו-{fifth} (הקווינטה, 5). המסרגה מציגה את כולם מהאוכף ועד השריג ה-15, והשורש מודגש.\n\n' +
+        '(הטרצה, 3) ו-{fifth} (הקווינטה, 5). המסרגה מציגה את כולם מהאוכף ועד הסריג ה-15, והשורש מודגש.\n\n' +
         'הסתכלו היטב ותראו כבר את 5 צורות ה-CAGED: כל צורה היא פשוט קבוצה אחת של התווים האלה שנכנסת מתחת ליד. ' +
         'נסו כך: בחרו מיתר אחד, מצאו עליו את שלושת התווים, ונגנו אותם תוך אמירת שם כל תו ותפקידו (שורש, טרצה, ' +
         'קווינטה). אחר כך עברו למיתר הבא.',
@@ -241,7 +241,7 @@ export const CAGED_LESSONS = [
         'נמצא למטה ({key}-{third}-{fifth}). בהיפוך ראשון הטרצה נמצאת למטה ({third}-{fifth}-{key}), ונכתב ' +
         '{key}/{third}. בהיפוך שני הקווינטה נמצאת למטה ({fifth}-{key}-{third}), ונכתב {key}/{fifth}. זה תמיד ' +
         'אותו אקורד; רק הסדר משתנה.\n\n' +
-        'המסרגה מציגה את {key} במצב יסודי על מיתרים 3-2-1 (שריגים {introFrets}): {key} על מיתר G הוא השורש (1), ' +
+        'המסרגה מציגה את {key} במצב יסודי על מיתרים 3-2-1 (סריגים {introFrets}): {key} על מיתר G הוא השורש (1), ' +
         '{third} על מיתר B הוא הטרצה (3), ו-{fifth} על מיתר E הגבוה הוא הקווינטה (5). שלושת התווים האלה יושבים ' +
         'בתוך {introShapeHe} שאתם כבר מכירים. כל צורת CAGED היא למעשה ערימה של טריאדות קטנות כמו זו, וההיפוכים ' +
         'הם הדרך למצוא אותן.',
@@ -743,7 +743,7 @@ export function cagedLessonFacts(lesson, keyValue, positions) {
   const key = cagedKeyLabel(keyValue);
   const strings = rootStringNumbers(position).join(', ');
   const whereEn = position.baseFret === 0 ? 'open position' : `fret ${position.baseFret}`;
-  const whereHe = position.baseFret === 0 ? 'פוזיציה פתוחה' : `שריג ${position.baseFret}`;
+  const whereHe = position.baseFret === 0 ? 'פוזיציה פתוחה' : `סריג ${position.baseFret}`;
   return {
     en: `${key} major in the ${lesson.shapeName}: ${whereEn} · root on strings ${strings}`,
     he: `${key} מז'ור ב${shapeHe(lesson.shapeName)}: ${whereHe} · שורש על מיתרים ${strings}`,

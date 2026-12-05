@@ -374,7 +374,7 @@ export function findWeaknesses(perf, now = Date.now()) {
         detail: L(`Average ${Math.round(mean)} cents from the target.`, `בממוצע ${Math.round(mean)} סנט מהצליל.`),
         remedy: L(
           'Play the target note at the higher fret first, then bend up to match it. Support the bending finger with the fingers behind it.',
-          'נגנו קודם את צליל היעד בשריג הגבוה, ואז כופפו עד שתגיעו אליו. תמכו באצבע הכופפת עם האצבעות שמאחוריה.'
+          'נגנו קודם את צליל היעד בסריג הגבוה, ואז כופפו עד שתגיעו אליו. תמכו באצבע הכופפת עם האצבעות שמאחוריה.'
         ),
         block: { tool: 'bending', minutes: 4 },
       });
@@ -614,7 +614,7 @@ function goalBlocks(goal, params, rung, perf, minutes) {
         title: L('Bends to the target pitch', 'כפיפות אל צליל היעד'),
         how: L(
           `Before each bend play the target note (the fret shown), then bend up to it and hold. Aim: ${rung.min} % in tune.`,
-          `לפני כל כפיפה נגנו את צליל היעד (השריג המסומן), ואז כופפו אליו והחזיקו. יעד: ${rung.min}% מדויק.`
+          `לפני כל כפיפה נגנו את צליל היעד (הסריג המסומן), ואז כופפו אליו והחזיקו. יעד: ${rung.min}% מדויק.`
         ),
         minutes,
         launch: { tool: 'bending' },
@@ -664,7 +664,7 @@ export function buildSession(state, perf, weaknesses = findWeaknesses(perf), day
     title: L('Spider walk', 'הליכת העכביש'),
     how: L(
       'Slow and relaxed, one finger per fret, every note clean. Loosen the hands and shoulders first — no strain.',
-      'לאט ורפוי, אצבע לכל שריג, כל תו נקי. קודם שחררו ידיים וכתפיים — בלי מאמץ.'
+      'לאט ורפוי, אצבע לכל סריג, כל תו נקי. קודם שחררו ידיים וכתפיים — בלי מאמץ.'
     ),
     minutes: t.warm,
     launch: { tool: 'drill', drillId: 'spider-walk-1234', bpm: level === 'advanced' ? 90 : 60 },

@@ -116,7 +116,7 @@ export const TIPS_CHORDLIB = {
     'chordlib.tuning': 'כיוון',
     'chordlib.capo': 'קאפו',
     'chordlib.capoOff': 'בלי',
-    'chordlib.capoFret': 'שריג {n}',
+    'chordlib.capoFret': 'סריג {n}',
     'chordlib.capoShape': 'קאפו {n} · בצורת {shape}',
     'chordlib.labels': 'על הצוואר',
     'chordlib.labels.note': 'תווים',

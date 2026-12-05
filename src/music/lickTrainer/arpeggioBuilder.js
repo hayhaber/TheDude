@@ -223,7 +223,7 @@ function shapeAbout(shape) {
     };
   return {
     en: 'Per chord: high E 5th, pull-off to the 3rd, B root, G 5th, B root, E 3rd (5-3-1-5-1-3). Minor = a 4-fret pull-off, major = 3 frets.',
-    he: 'לכל אקורד: ‏5 על E הגבוה, ‏pull-off ל־3, יסוד על B, ‏5 על G, יסוד על B, ‏3 על E ‏(5-3-1-5-1-3). במינור ה־pull-off רחוק 4 שריגים, במז׳ור 3.',
+    he: 'לכל אקורד: ‏5 על E הגבוה, ‏pull-off ל־3, יסוד על B, ‏5 על G, יסוד על B, ‏3 על E ‏(5-3-1-5-1-3). במינור ה־pull-off רחוק 4 סריגים, במז׳ור 3.',
   };
 }
 
@@ -250,7 +250,7 @@ export function buildArpeggioLick({ id, chords: text, shape = 'roll3', rhythm = 
     arp: { chords: text, shape, rhythm, repeat, startFret, flats: !!flats },
     about: {
       en: `${NAME_EN[shape]} over ${names}. ${about.en} Positions (fret): ${positions}.`,
-      he: `${NAME_HE[shape]} על ${L(names)}. ${about.he} מיקומים (שריג): ${L(positions)}.`,
+      he: `${NAME_HE[shape]} על ${L(names)}. ${about.he} מיקומים (סריג): ${L(positions)}.`,
     },
     notes,
   };

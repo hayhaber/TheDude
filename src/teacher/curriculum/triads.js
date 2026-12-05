@@ -81,10 +81,10 @@ const unit1 = {
     },
     {
       kind: 'explain',
-      title: L('Thirds: 3 or 4 frets', 'טרצות: 3 או 4 שריגים'),
+      title: L('Thirds: 3 or 4 frets', 'טרצות: 3 או 4 סריגים'),
       text: L(
         'A third is the distance from one chord tone to the next. On one string you measure it in frets: a MAJOR third (M3) is 4 frets (two whole tones), a MINOR third (m3) is 3 frets (a tone and a half). C to E = 4 frets = major third. E to G = 3 frets = minor third. So C major = M3 + m3. Every triad is two thirds on top of each other — only their order changes.',
-        `טרצה היא המרחק מצליל אקורד אחד לבא. על מיתר אחד מודדים אותה בשריגים: טרצה גדולה (${H('M3')}) היא 4 שריגים (שני טונים), טרצה קטנה (${H('m3')}) היא 3 שריגים (טון וחצי). מ־${H('C')} ל־${H('E')} = 4 שריגים = טרצה גדולה. מ־${H('E')} ל־${H('G')} = 3 שריגים = טרצה קטנה. לכן ${H('C')} מז׳ור = ${H('M3 + m3')}. כל טריאדה היא שתי טרצות זו על זו — רק הסדר שלהן משתנה.`
+        `טרצה היא המרחק מצליל אקורד אחד לבא. על מיתר אחד מודדים אותה בסריגים: טרצה גדולה (${H('M3')}) היא 4 סריגים (שני טונים), טרצה קטנה (${H('m3')}) היא 3 סריגים (טון וחצי). מ־${H('C')} ל־${H('E')} = 4 סריגים = טרצה גדולה. מ־${H('E')} ל־${H('G')} = 3 סריגים = טרצה קטנה. לכן ${H('C')} מז׳ור = ${H('M3 + m3')}. כל טריאדה היא שתי טרצות זו על זו — רק הסדר שלהן משתנה.`
       ),
     },
     {
@@ -95,7 +95,7 @@ const unit1 = {
       title: L('The four qualities', 'ארבעת הסוגים'),
       text: L(
         'From the same root, four kinds of triad. MAJOR = M3 + m3 (1 3 5): C E G — bright. MINOR = m3 + M3 (1 ♭3 5): C E♭ G — darker; only the 3rd moved down a fret. DIMINISHED = m3 + m3 (1 ♭3 ♭5): C E♭ G♭ — tense, wants to move. AUGMENTED = M3 + M3 (1 3 ♯5): C E G♯ — floating, unresolved. Hear all four in that order; the neck shows C major.',
-        `מאותו יסוד יש ארבעה סוגי טריאדה. מז׳ור = ${H('M3 + m3')} (${H('1 3 5')}): ${H('C E G')} — בהיר. מינור = ${H('m3 + M3')} (${H('1 ♭3 5')}): ${H('C E♭ G')} — כהה יותר; רק הטרצה ירדה שריג. מוקטן = ${H('m3 + m3')} (${H('1 ♭3 ♭5')}): ${H('C E♭ G♭')} — מתוח, רוצה להמשיך. מוגדל = ${H('M3 + M3')} (${H('1 3 ♯5')}): ${H('C E G♯')} — מרחף, לא נפתר. הקשב לארבעתם בסדר הזה; הצוואר מראה ${H('C')} מז׳ור.`
+        `מאותו יסוד יש ארבעה סוגי טריאדה. מז׳ור = ${H('M3 + m3')} (${H('1 3 5')}): ${H('C E G')} — בהיר. מינור = ${H('m3 + M3')} (${H('1 ♭3 5')}): ${H('C E♭ G')} — כהה יותר; רק הטרצה ירדה סריג. מוקטן = ${H('m3 + m3')} (${H('1 ♭3 ♭5')}): ${H('C E♭ G♭')} — מתוח, רוצה להמשיך. מוגדל = ${H('M3 + M3')} (${H('1 3 ♯5')}): ${H('C E G♯')} — מרחף, לא נפתר. הקשב לארבעתם בסדר הזה; הצוואר מראה ${H('C')} מז׳ור.`
       ),
     },
     {
@@ -108,14 +108,14 @@ const unit1 = {
       answer: 1,
       why: L(
         'D -> F♯ is 4 frets (M3), F♯ -> A is 3 frets (m3): D F♯ A = root, 3rd, 5th. D F A is D minor (m3 + M3); D F♯ A♯ is D augmented (M3 + M3).',
-        `${H('D → F♯')} הם 4 שריגים (${H('M3')}), ${H('F♯ → A')} הם 3 שריגים (${H('m3')}): ${H('D F♯ A')} = יסוד, טרצה, קווינטה. ${H('D F A')} הוא ${H('D')} מינור (${H('m3 + M3')}); ${H('D F♯ A♯')} הוא ${H('D')} מוגדל (${H('M3 + M3')}).`
+        `${H('D → F♯')} הם 4 סריגים (${H('M3')}), ${H('F♯ → A')} הם 3 סריגים (${H('m3')}): ${H('D F♯ A')} = יסוד, טרצה, קווינטה. ${H('D F A')} הוא ${H('D')} מינור (${H('m3 + M3')}); ${H('D F♯ A♯')} הוא ${H('D')} מוגדל (${H('M3 + M3')}).`
       ),
     },
     {
       kind: 'quiz',
       id: 'tri-qual-1',
       title: L('Which quality?', 'איזה סוג?'),
-      question: L('B D F: B -> D is 3 frets, D -> F is 3 frets. This triad is…', `${H('B D F')}: ${H('B → D')} הם 3 שריגים, ${H('D → F')} הם 3 שריגים. הטריאדה הזו היא…`),
+      question: L('B D F: B -> D is 3 frets, D -> F is 3 frets. This triad is…', `${H('B D F')}: ${H('B → D')} הם 3 סריגים, ${H('D → F')} הם 3 סריגים. הטריאדה הזו היא…`),
       options: [L('Minor', 'מינור'), L('Diminished', 'מוקטנת'), L('Augmented', 'מוגדלת')],
       answer: 1,
       why: L('Two minor thirds = diminished (1 ♭3 ♭5). It is the triad built on the 7th degree of C major.', `שתי טרצות קטנות = מוקטנת (${H('1 ♭3 ♭5')}). זו הטריאדה שנבנית על הדרגה השביעית של ${H('C')} מז׳ור.`),
@@ -142,7 +142,7 @@ const unit1 = {
     },
   ],
   homework: [
-    { id: 'tri1-hw', kind: 'self', text: L('Spell the triads of G, A, E and F (major and minor) aloud, root -> 3rd -> 5th, counting the frets of each third.', `אמור בקול את הטריאדות של ${H('G')}, ${H('A')}, ${H('E')} ו־${H('F')} (מז׳ור ומינור), יסוד → טרצה → קווינטה, וספור את השריגים של כל טרצה.`) },
+    { id: 'tri1-hw', kind: 'self', text: L('Spell the triads of G, A, E and F (major and minor) aloud, root -> 3rd -> 5th, counting the frets of each third.', `אמור בקול את הטריאדות של ${H('G')}, ${H('A')}, ${H('E')} ו־${H('F')} (מז׳ור ומינור), יסוד → טרצה → קווינטה, וספור את הסריגים של כל טרצה.`) },
   ],
 };
 
@@ -165,7 +165,7 @@ const unit2 = {
       text: L('Triads use only three strings, so the others must stay silent:', 'טריאדה משתמשת בשלושה מיתרים בלבד, ולכן כל השאר צריכים לשתוק:'),
       items: [
         L('Rest the side of the picking hand lightly on strings 6, 5 and 4 — they must not ring.', 'הנח את צד כף יד ימין בעדינות על מיתרים 6, 5 ו־4 — הם לא אמורים לצלצל.'),
-        L('Fret with the fingertips, close behind the fret, thumb behind the neck.', 'לחץ בקצות האצבעות, קרוב לשריג, אגודל מאחורי הצוואר.'),
+        L('Fret with the fingertips, close behind the fret, thumb behind the neck.', 'לחץ בקצות האצבעות, קרוב לסריג, אגודל מאחורי הצוואר.'),
         L('Pick each string separately first; strum the three together only when every note rings.', 'פרוט קודם כל מיתר לחוד; רק כשכל צליל מצלצל — פרוט את שלושתם יחד.'),
       ],
     },
@@ -177,7 +177,7 @@ const unit2 = {
       title: L('Shape 1 — root position (root on string 3)', 'צורה 1 — מצב יסודי (יסוד על מיתר 3)'),
       text: L(
         'C major, frets 5-5-3 (read from string 3 to string 1; string 1 = the thinnest): string 3 fret 5 = C (root), string 2 fret 5 = E (3rd), string 1 fret 3 = G (5th). Fingers: index on string 1 (fret 3), ring on string 3 and pinky on string 2 (fret 5) — or a small ring-finger barre over strings 3 and 2. The root is on the LOWEST string of the shape.',
-        `${H('C')} מז׳ור, שריגים ${H('5-5-3')} (קוראים ממיתר 3 עד מיתר 1; מיתר 1 = הדק ביותר): מיתר 3 שריג 5 = ${H('C')} (יסוד), מיתר 2 שריג 5 = ${H('E')} (טרצה), מיתר 1 שריג 3 = ${H('G')} (קווינטה). אצבעות: אצבע 1 על מיתר 1 (שריג 3), אצבע 3 על מיתר 3 ואצבע 4 על מיתר 2 (שריג 5) — או ברה קטן באצבע 3 על מיתרים 3 ו־2. היסוד נמצא על המיתר הנמוך של הצורה.`
+        `${H('C')} מז׳ור, סריגים ${H('5-5-3')} (קוראים ממיתר 3 עד מיתר 1; מיתר 1 = הדק ביותר): מיתר 3 סריג 5 = ${H('C')} (יסוד), מיתר 2 סריג 5 = ${H('E')} (טרצה), מיתר 1 סריג 3 = ${H('G')} (קווינטה). אצבעות: אצבע 1 על מיתר 1 (סריג 3), אצבע 3 על מיתר 3 ואצבע 4 על מיתר 2 (סריג 5) — או ברה קטן באצבע 3 על מיתרים 3 ו־2. היסוד נמצא על המיתר הנמוך של הצורה.`
       ),
     },
     {
@@ -195,7 +195,7 @@ const unit2 = {
       title: L('Shape 2 — 1st inversion (root on string 1)', 'צורה 2 — היפוך ראשון (יסוד על מיתר 1)'),
       text: L(
         'Up the neck, frets 9-8-8: E (3rd) on string 3, G (5th) on string 2, C (root) on string 1. Fingers: middle on string 3, index barring strings 2 and 1 at fret 8. The root is on the HIGHEST string — the 3rd is in the bass.',
-        `למעלה בצוואר, שריגים ${H('9-8-8')}: ${H('E')} (טרצה) על מיתר 3, ${H('G')} (קווינטה) על מיתר 2, ${H('C')} (יסוד) על מיתר 1. אצבעות: אצבע 2 על מיתר 3, אצבע 1 בברה על מיתרים 2 ו־1 בשריג 8. היסוד על המיתר הגבוה — הטרצה בבס.`
+        `למעלה בצוואר, סריגים ${H('9-8-8')}: ${H('E')} (טרצה) על מיתר 3, ${H('G')} (קווינטה) על מיתר 2, ${H('C')} (יסוד) על מיתר 1. אצבעות: אצבע 2 על מיתר 3, אצבע 1 בברה על מיתרים 2 ו־1 בסריג 8. היסוד על המיתר הגבוה — הטרצה בבס.`
       ),
     },
     {
@@ -213,7 +213,7 @@ const unit2 = {
       title: L('Shape 3 — 2nd inversion (root on string 2)', 'צורה 3 — היפוך שני (יסוד על מיתר 2)'),
       text: L(
         'Higher again, frets 12-13-12: G (5th) on string 3, C (root) on string 2, E (3rd) on string 1. Fingers: the index barres strings 3 to 1 at fret 12, the middle finger presses string 2 at fret 13. The root is in the MIDDLE. The same shape at fret 0-1-0 is the top of your open C chord.',
-        `גבוה יותר, שריגים ${H('12-13-12')}: ${H('G')} (קווינטה) על מיתר 3, ${H('C')} (יסוד) על מיתר 2, ${H('E')} (טרצה) על מיתר 1. אצבעות: אצבע 1 בברה על מיתרים 3 עד 1 בשריג 12, ואצבע 2 על מיתר 2 בשריג 13. היסוד באמצע. אותה צורה בשריגים ${H('0-1-0')} היא החלק העליון של אקורד ${H('C')} הפתוח.`
+        `גבוה יותר, סריגים ${H('12-13-12')}: ${H('G')} (קווינטה) על מיתר 3, ${H('C')} (יסוד) על מיתר 2, ${H('E')} (טרצה) על מיתר 1. אצבעות: אצבע 1 בברה על מיתרים 3 עד 1 בסריג 12, ואצבע 2 על מיתר 2 בסריג 13. היסוד באמצע. אותה צורה בסריגים ${H('0-1-0')} היא החלק העליון של אקורד ${H('C')} הפתוח.`
       ),
     },
     {
@@ -230,7 +230,7 @@ const unit2 = {
       title: L('The ladder: 1 2 3 8', 'הסולם: 1 2 3 8'),
       text: L(
         'Line the shapes up: root position (fret 5) -> 1st inversion (fret 8) -> 2nd inversion (fret 12) -> root position again an octave up (fret 15-17). Each shape begins on the next chord tone of the one below it: C, E, G, C. That is the whole map of C major on these strings — it repeats every 12 frets.',
-        `סדר את הצורות: מצב יסודי (שריג 5) ← היפוך ראשון (שריג 8) ← היפוך שני (שריג 12) ← שוב מצב יסודי אוקטבה למעלה (שריג ${H('15-17')}). כל צורה מתחילה בצליל האקורד הבא אחרי זו שמתחתיה: ${H('C, E, G, C')}. זו כל המפה של ${H('C')} מז׳ור על המיתרים האלה — והיא חוזרת כל 12 שריגים.`
+        `סדר את הצורות: מצב יסודי (סריג 5) ← היפוך ראשון (סריג 8) ← היפוך שני (סריג 12) ← שוב מצב יסודי אוקטבה למעלה (סריג ${H('15-17')}). כל צורה מתחילה בצליל האקורד הבא אחרי זו שמתחתיה: ${H('C, E, G, C')}. זו כל המפה של ${H('C')} מז׳ור על המיתרים האלה — והיא חוזרת כל 12 סריגים.`
       ),
     },
     {
@@ -247,7 +247,7 @@ const unit2 = {
       title: L('Same shapes, new root: G', `אותן צורות, יסוד חדש: ${H('G')}`),
       text: L(
         'Shapes are movable: put the ROOT on the right note and the shape is that chord. G is on string 1 at fret 3, so shape 2 sits at frets 4-3-3 (B D G). G on string 2 is fret 8: shape 3 at 7-8-7 (D G B). G on string 3 is fret 12: shape 1 at 12-12-10 (G B D). Find the root first, then hang the shape on it.',
-        `הצורות ניידות: שים את היסוד על הצליל הנכון והצורה היא האקורד הזה. ${H('G')} על מיתר 1 בשריג 3, ולכן צורה 2 יושבת בשריגים ${H('4-3-3')} (${H('B D G')}). ${H('G')} על מיתר 2 בשריג 8: צורה 3 ב־${H('7-8-7')} (${H('D G B')}). ${H('G')} על מיתר 3 בשריג 12: צורה 1 ב־${H('12-12-10')} (${H('G B D')}). קודם מוצאים את היסוד, ואז תולים עליו את הצורה.`
+        `הצורות ניידות: שים את היסוד על הצליל הנכון והצורה היא האקורד הזה. ${H('G')} על מיתר 1 בסריג 3, ולכן צורה 2 יושבת בסריגים ${H('4-3-3')} (${H('B D G')}). ${H('G')} על מיתר 2 בסריג 8: צורה 3 ב־${H('7-8-7')} (${H('D G B')}). ${H('G')} על מיתר 3 בסריג 12: צורה 1 ב־${H('12-12-10')} (${H('G B D')}). קודם מוצאים את היסוד, ואז תולים עליו את הצורה.`
       ),
     },
     {
@@ -255,12 +255,12 @@ const unit2 = {
       id: 'tri-move',
       skill: 'tri-move',
       title: L('Move it', 'הזז אותה'),
-      question: L('A major in root position on strings 3-2-1: the root A on string 3 is at fret 2. Which frets?', `${H('A')} מז׳ור במצב יסודי על מיתרים 3-2-1: היסוד ${H('A')} על מיתר 3 בשריג 2. אילו שריגים?`),
+      question: L('A major in root position on strings 3-2-1: the root A on string 3 is at fret 2. Which frets?', `${H('A')} מז׳ור במצב יסודי על מיתרים 3-2-1: היסוד ${H('A')} על מיתר 3 בסריג 2. אילו סריגים?`),
       options: [L('2-2-0', H('2-2-0')), L('2-1-0', H('2-1-0')), L('2-3-2', H('2-3-2'))],
       answer: 0,
       why: L(
         'Shape 1 = the root fret, the same fret, then two frets lower (C was 5-5-3). With the root at 2: 2-2-0 = A C♯ E. (2-1-0 lowers the 3rd = A minor.)',
-        `צורה 1 = שריג היסוד, אותו שריג, ואז שני שריגים נמוך יותר (${H('C')} היה ${H('5-5-3')}). עם יסוד בשריג 2: ${H('2-2-0')} = ${H('A C♯ E')}. (${H('2-1-0')} מוריד את הטרצה = ${H('A')} מינור.)`
+        `צורה 1 = סריג היסוד, אותו סריג, ואז שני סריגים נמוך יותר (${H('C')} היה ${H('5-5-3')}). עם יסוד בסריג 2: ${H('2-2-0')} = ${H('A C♯ E')}. (${H('2-1-0')} מוריד את הטרצה = ${H('A')} מינור.)`
       ),
     },
     {
@@ -272,7 +272,7 @@ const unit2 = {
         L('At 60 bpm: strum each C shape 4 times (one per click), then move to the next — up the ladder and back (1 2 3 8 3 2).', 'ב־60 BPM: פרוט כל צורת C ארבע פעמים (אחת בכל קליק), ואז עבור לבאה — למעלה בסולם ובחזרה (1 2 3 8 3 2).'),
         L('Change on beat 1 without stopping the click — if you are late, slow down rather than stop.', 'החלף בפעמה 1 בלי לעצור את הקליק — אם אתה מאחר, האט במקום לעצור.'),
         L('When it is clean 3 times in a row, add 5 bpm; the goal is 2 strums per click at 70.', 'כשזה נקי 3 פעמים ברצף, הוסף 5 BPM; המטרה היא 2 פריטות בכל קליק ב־70.'),
-        L('Do the same with G (shapes at frets 3-4, 7-8 and 10-12).', `עשה אותו דבר עם ${H('G')} (צורות בשריגים ${H('3-4')}, ${H('7-8')} ו־${H('10-12')}).`),
+        L('Do the same with G (shapes at frets 3-4, 7-8 and 10-12).', `עשה אותו דבר עם ${H('G')} (צורות בסריגים ${H('3-4')}, ${H('7-8')} ו־${H('10-12')}).`),
       ],
     },
   ],
@@ -307,10 +307,10 @@ const unit3 = {
       kind: 'arp',
       arp: ['t3-C', 't3-F', 't3-G'],
       labels: 'note',
-      title: L('Area 1: around fret 4', 'אזור 1: סביב שריג 4'),
+      title: L('Area 1: around fret 4', 'אזור 1: סביב סריג 4'),
       text: L(
         'C root position (5-5-3: C E G), F 2nd inversion (5-6-5: C F A), G 1st inversion (4-3-3: B D G). Look at string 3: C and F share the note C — it does not move. From C to F the C stays, E moves up one fret to F and G two frets to A. From C to G the G stays (string 1, fret 3), C moves down one fret to B and E two frets to D. The hand stays between frets 3 and 6 — this is what “one area” means.',
-        `${H('C')} במצב יסודי (${H('5-5-3')}: ${H('C E G')}), ${H('F')} בהיפוך שני (${H('5-6-5')}: ${H('C F A')}), ${H('G')} בהיפוך ראשון (${H('4-3-3')}: ${H('B D G')}). הסתכל על מיתר 3: ל־${H('C')} ול־${H('F')} יש צליל משותף, ${H('C')} — הוא לא זז. מ־${H('C')} ל־${H('F')} ה־${H('C')} נשאר, ${H('E')} עולה שריג אחד ל־${H('F')} ו־${H('G')} עולה שני שריגים ל־${H('A')}. מ־${H('C')} ל־${H('G')} ה־${H('G')} נשאר (מיתר 1, שריג 3), ${H('C')} יורד שריג ל־${H('B')} ו־${H('E')} יורד שני שריגים ל־${H('D')}. היד נשארת בין שריג 3 לשריג 6 — זו המשמעות של "אזור אחד".`
+        `${H('C')} במצב יסודי (${H('5-5-3')}: ${H('C E G')}), ${H('F')} בהיפוך שני (${H('5-6-5')}: ${H('C F A')}), ${H('G')} בהיפוך ראשון (${H('4-3-3')}: ${H('B D G')}). הסתכל על מיתר 3: ל־${H('C')} ול־${H('F')} יש צליל משותף, ${H('C')} — הוא לא זז. מ־${H('C')} ל־${H('F')} ה־${H('C')} נשאר, ${H('E')} עולה סריג אחד ל־${H('F')} ו־${H('G')} עולה שני סריגים ל־${H('A')}. מ־${H('C')} ל־${H('G')} ה־${H('G')} נשאר (מיתר 1, סריג 3), ${H('C')} יורד סריג ל־${H('B')} ו־${H('E')} יורד שני סריגים ל־${H('D')}. היד נשארת בין סריג 3 לסריג 6 — זו המשמעות של "אזור אחד".`
       ),
     },
     {
@@ -333,10 +333,10 @@ const unit3 = {
       kind: 'arp',
       arp: ['t3b-C', 't3b-F', 't3b-G'],
       labels: 'note',
-      title: L('Area 2: around fret 8', 'אזור 2: סביב שריג 8'),
+      title: L('Area 2: around fret 8', 'אזור 2: סביב סריג 8'),
       text: L(
         'The same three chords higher up: C 1st inversion (9-8-8: E G C), F root position (10-10-8: F A C), G 2nd inversion (7-8-7: D G B). Again the common tones stay: C and F share C (string 1, fret 8), C and G share G (string 2, fret 8). Two areas = the whole key covered from fret 3 to fret 10.',
-        `אותם שלושה אקורדים גבוה יותר: ${H('C')} בהיפוך ראשון (${H('9-8-8')}: ${H('E G C')}), ${H('F')} במצב יסודי (${H('10-10-8')}: ${H('F A C')}), ${H('G')} בהיפוך שני (${H('7-8-7')}: ${H('D G B')}). שוב הצלילים המשותפים נשארים: ל־${H('C')} ול־${H('F')} משותף ${H('C')} (מיתר 1, שריג 8), ול־${H('C')} ול־${H('G')} משותף ${H('G')} (מיתר 2, שריג 8). שני אזורים = כל המפתח מכוסה משריג 3 עד שריג 10.`
+        `אותם שלושה אקורדים גבוה יותר: ${H('C')} בהיפוך ראשון (${H('9-8-8')}: ${H('E G C')}), ${H('F')} במצב יסודי (${H('10-10-8')}: ${H('F A C')}), ${H('G')} בהיפוך שני (${H('7-8-7')}: ${H('D G B')}). שוב הצלילים המשותפים נשארים: ל־${H('C')} ול־${H('F')} משותף ${H('C')} (מיתר 1, סריג 8), ול־${H('C')} ול־${H('G')} משותף ${H('G')} (מיתר 2, סריג 8). שני אזורים = כל המפתח מכוסה מסריג 3 עד סריג 10.`
       ),
     },
     {
@@ -381,7 +381,7 @@ const unit4 = {
       title: L('The B-string shift', `ההזזה של מיתר ${H('B')}`),
       text: L(
         'Every pair of neighbouring strings is tuned a 4th apart (5 frets) — except G to B, which is a major 3rd (4 frets). So any note that crosses from string 3 to string 2 sits ONE FRET HIGHER than the pattern on the other strings would suggest. That is why the shapes on 4-3-2 look different from those on 3-2-1, even though the notes are the same chord tones in the same orders.',
-        `כל זוג מיתרים שכנים מכוון בקוורטה (5 שריגים) — חוץ מ־${H('G')} ל־${H('B')}, שהם טרצה גדולה (4 שריגים). לכן כל צליל שעובר ממיתר 3 למיתר 2 יושב שריג אחד גבוה יותר ממה שהדפוס במיתרים האחרים היה מנבא. זו הסיבה שהצורות על ${H('4-3-2')} נראות אחרת מאלה של ${H('3-2-1')}, למרות שאלה אותם צלילי אקורד באותם סדרים.`
+        `כל זוג מיתרים שכנים מכוון בקוורטה (5 סריגים) — חוץ מ־${H('G')} ל־${H('B')}, שהם טרצה גדולה (4 סריגים). לכן כל צליל שעובר ממיתר 3 למיתר 2 יושב סריג אחד גבוה יותר ממה שהדפוס במיתרים האחרים היה מנבא. זו הסיבה שהצורות על ${H('4-3-2')} נראות אחרת מאלה של ${H('3-2-1')}, למרות שאלה אותם צלילי אקורד באותם סדרים.`
       ),
     },
     {
@@ -389,10 +389,10 @@ const unit4 = {
       arp: 't-C432-1',
       labels: 'degree',
       compare: true,
-      title: L('1st inversion: frets 2-0-1', 'היפוך ראשון: שריגים 2-0-1'),
+      title: L('1st inversion: frets 2-0-1', 'היפוך ראשון: סריגים 2-0-1'),
       text: L(
         'C major with E (3rd) on string 4 fret 2, G (5th) open string 3, C (root) on string 2 fret 1 — the middle of your open C chord. The root is on the top string of the set.',
-        `${H('C')} מז׳ור עם ${H('E')} (טרצה) על מיתר 4 שריג 2, ${H('G')} (קווינטה) מיתר 3 פתוח, ${H('C')} (יסוד) על מיתר 2 שריג 1 — האמצע של אקורד ${H('C')} הפתוח. היסוד על המיתר העליון של הקבוצה.`
+        `${H('C')} מז׳ור עם ${H('E')} (טרצה) על מיתר 4 סריג 2, ${H('G')} (קווינטה) מיתר 3 פתוח, ${H('C')} (יסוד) על מיתר 2 סריג 1 — האמצע של אקורד ${H('C')} הפתוח. היסוד על המיתר העליון של הקבוצה.`
       ),
     },
     {
@@ -400,10 +400,10 @@ const unit4 = {
       arp: 't-C432-2',
       labels: 'degree',
       compare: true,
-      title: L('2nd inversion: frets 5-5-5', 'היפוך שני: שריגים 5-5-5'),
+      title: L('2nd inversion: frets 5-5-5', 'היפוך שני: סריגים 5-5-5'),
       text: L(
         'G (5th) string 4, C (root) string 3, E (3rd) string 2 — all at fret 5: a one-finger barre (or three fingers). The root is in the middle. Note how the B-string shift made a straight line here.',
-        `${H('G')} (קווינטה) מיתר 4, ${H('C')} (יסוד) מיתר 3, ${H('E')} (טרצה) מיתר 2 — כולם בשריג 5: ברה של אצבע אחת (או שלוש אצבעות). היסוד באמצע. שים לב שהזזת מיתר ${H('B')} יצרה כאן קו ישר.`
+        `${H('G')} (קווינטה) מיתר 4, ${H('C')} (יסוד) מיתר 3, ${H('E')} (טרצה) מיתר 2 — כולם בסריג 5: ברה של אצבע אחת (או שלוש אצבעות). היסוד באמצע. שים לב שהזזת מיתר ${H('B')} יצרה כאן קו ישר.`
       ),
     },
     {
@@ -411,10 +411,10 @@ const unit4 = {
       arp: 't-C432-r',
       labels: 'degree',
       compare: true,
-      title: L('Root position: frets 10-9-8', 'מצב יסודי: שריגים 10-9-8'),
+      title: L('Root position: frets 10-9-8', 'מצב יסודי: סריגים 10-9-8'),
       text: L(
         'C (root) string 4 fret 10, E (3rd) string 3 fret 9, G (5th) string 2 fret 8 — a diagonal: ring, middle, index. The root is on the lowest string. Three shapes = C at frets 2, 5 and 10, repeating every 12.',
-        `${H('C')} (יסוד) מיתר 4 שריג 10, ${H('E')} (טרצה) מיתר 3 שריג 9, ${H('G')} (קווינטה) מיתר 2 שריג 8 — אלכסון: אצבעות 3, 2, 1. היסוד על המיתר הנמוך. שלוש צורות = ${H('C')} בשריגים 2, 5 ו־10, וחוזר כל 12.`
+        `${H('C')} (יסוד) מיתר 4 סריג 10, ${H('E')} (טרצה) מיתר 3 סריג 9, ${H('G')} (קווינטה) מיתר 2 סריג 8 — אלכסון: אצבעות 3, 2, 1. היסוד על המיתר הנמוך. שלוש צורות = ${H('C')} בסריגים 2, 5 ו־10, וחוזר כל 12.`
       ),
     },
     {
@@ -428,10 +428,10 @@ const unit4 = {
       kind: 'arp',
       arp: ['t4-C', 't4-F', 't4-G'],
       labels: 'note',
-      title: L('I-IV-V around fret 5', 'I-IV-V סביב שריג 5'),
+      title: L('I-IV-V around fret 5', 'I-IV-V סביב סריג 5'),
       text: L(
         'C 2nd inversion (5-5-5: G C E), F 1st inversion (7-5-6: A C F), G root position (5-4-3: G B D). C and F share C (string 3, fret 5); C and G share G (string 4, fret 5) — the hand barely moves.',
-        `${H('C')} בהיפוך שני (${H('5-5-5')}: ${H('G C E')}), ${H('F')} בהיפוך ראשון (${H('7-5-6')}: ${H('A C F')}), ${H('G')} במצב יסודי (${H('5-4-3')}: ${H('G B D')}). ל־${H('C')} ול־${H('F')} משותף ${H('C')} (מיתר 3, שריג 5); ל־${H('C')} ול־${H('G')} משותף ${H('G')} (מיתר 4, שריג 5) — היד כמעט לא זזה.`
+        `${H('C')} בהיפוך שני (${H('5-5-5')}: ${H('G C E')}), ${H('F')} בהיפוך ראשון (${H('7-5-6')}: ${H('A C F')}), ${H('G')} במצב יסודי (${H('5-4-3')}: ${H('G B D')}). ל־${H('C')} ול־${H('F')} משותף ${H('C')} (מיתר 3, סריג 5); ל־${H('C')} ול־${H('G')} משותף ${H('G')} (מיתר 4, סריג 5) — היד כמעט לא זזה.`
       ),
     },
     {
@@ -464,7 +464,7 @@ const unit5 = {
       title: L('No B string, no shift', `בלי מיתר ${H('B')}, בלי הזזה`),
       text: L(
         'Strings 6-5-4 and 5-4-3 are all tuned in 4ths, so they share ONE set of three shapes: the same frets one string set LOWER give the chord a 4th lower (G on 5-4-3 -> the same frets on 6-5-4 = D), and one set higher a 4th higher. These low triads sound thick — use them for a bass-register part, riffs, or when a keyboard already covers the top. Together with 3-2-1 and 4-3-2 they complete the map: 4 sets x 3 shapes = 12 major shapes.',
-        `מיתרים ${H('6-5-4')} ו־${H('5-4-3')} כולם מכוונים בקוורטות, ולכן יש להם סט אחד של שלוש צורות: אותה צורה בקבוצה אחת למטה היא אקורד קוורטה מתחת (${H('G')} על ${H('5-4-3')} ← אותם שריגים על ${H('6-5-4')} = ${H('D')}). הטריאדות הנמוכות נשמעות עבות — משתמשים בהן לקו נמוך, לריפים, או כשקלידים כבר מכסים את הגבוה. יחד עם ${H('3-2-1')} ו־${H('4-3-2')} הן משלימות את המפה: 4 קבוצות × 3 צורות = 12 צורות מז׳ור.`
+        `מיתרים ${H('6-5-4')} ו־${H('5-4-3')} כולם מכוונים בקוורטות, ולכן יש להם סט אחד של שלוש צורות: אותה צורה בקבוצה אחת למטה היא אקורד קוורטה מתחת (${H('G')} על ${H('5-4-3')} ← אותם סריגים על ${H('6-5-4')} = ${H('D')}). הטריאדות הנמוכות נשמעות עבות — משתמשים בהן לקו נמוך, לריפים, או כשקלידים כבר מכסים את הגבוה. יחד עם ${H('3-2-1')} ו־${H('4-3-2')} הן משלימות את המפה: 4 קבוצות × 3 צורות = 12 צורות מז׳ור.`
       ),
     },
     {
@@ -487,10 +487,10 @@ const unit5 = {
       kind: 'arp',
       arp: ['t-D654-1', 't-D654-2', 't-D654-r'],
       labels: 'degree',
-      title: L('The same frets on 6-5-4 = D', `אותם שריגים על 6-5-4 = ${H('D')}`),
+      title: L('The same frets on 6-5-4 = D', `אותם סריגים על 6-5-4 = ${H('D')}`),
       text: L(
         'Move the three shapes down one string set without changing a fret: 2-0-0 is now F♯ A D, 5-5-4 is A D F♯, 10-9-7 is D F♯ A — D major, a 4th below G.',
-        `הזז את שלוש הצורות קבוצה אחת למטה בלי לשנות שריג: ${H('2-0-0')} הוא עכשיו ${H('F♯ A D')}, ${H('5-5-4')} הוא ${H('A D F♯')}, ${H('10-9-7')} הוא ${H('D F♯ A')} — ${H('D')} מז׳ור, קוורטה מתחת ל־${H('G')}.`
+        `הזז את שלוש הצורות קבוצה אחת למטה בלי לשנות סריג: ${H('2-0-0')} הוא עכשיו ${H('F♯ A D')}, ${H('5-5-4')} הוא ${H('A D F♯')}, ${H('10-9-7')} הוא ${H('D F♯ A')} — ${H('D')} מז׳ור, קוורטה מתחת ל־${H('G')}.`
       ),
     },
     {
@@ -504,7 +504,7 @@ const unit5 = {
       kind: 'quiz',
       id: 'tri-sets',
       title: L('Across the sets', 'בין הקבוצות'),
-      question: L('A shape on strings 5-4-3 is C major. The same frets on strings 6-5-4 give…', `צורה על מיתרים 5-4-3 היא ${H('C')} מז׳ור. אותם שריגים על מיתרים 6-5-4 נותנים…`),
+      question: L('A shape on strings 5-4-3 is C major. The same frets on strings 6-5-4 give…', `צורה על מיתרים 5-4-3 היא ${H('C')} מז׳ור. אותם סריגים על מיתרים 6-5-4 נותנים…`),
       options: [L('F major', `${H('F')} מז׳ור`), L('G major', `${H('G')} מז׳ור`), L('C minor', `${H('C')} מינור`)],
       answer: 1,
       why: L(
@@ -536,10 +536,10 @@ const unit6 = {
       arp: 't1-C-minor',
       labels: 'degree',
       hear: ['t1-C-major', 't1-C-minor'],
-      title: L('Minor = the 3rd one fret down', 'מינור = הטרצה שריג למטה'),
+      title: L('Minor = the 3rd one fret down', 'מינור = הטרצה סריג למטה'),
       text: L(
         'Take any major shape, find its 3rd, and lower it ONE fret: that is the minor triad (1 ♭3 5). C major 5-5-3 -> C minor 5-4-3 (the E became E♭). Nothing else moves. Hear major, then minor.',
-        `קח כל צורת מז׳ור, מצא את הטרצה שלה והורד אותה שריג אחד: זו טריאדת המינור (${H('1 ♭3 5')}). ${H('C')} מז׳ור ${H('5-5-3')} ← ${H('C')} מינור ${H('5-4-3')} (ה־${H('E')} הפך ל־${H('E♭')}). שום דבר אחר לא זז. הקשב למז׳ור ואז למינור.`
+        `קח כל צורת מז׳ור, מצא את הטרצה שלה והורד אותה סריג אחד: זו טריאדת המינור (${H('1 ♭3 5')}). ${H('C')} מז׳ור ${H('5-5-3')} ← ${H('C')} מינור ${H('5-4-3')} (ה־${H('E')} הפך ל־${H('E♭')}). שום דבר אחר לא זז. הקשב למז׳ור ואז למינור.`
       ),
     },
     {
@@ -583,17 +583,17 @@ const unit6 = {
       title: L('Diminished: lower the 5th too', 'מוקטן: להוריד גם את הקווינטה'),
       text: L(
         'From a minor triad, lower the 5th one fret: 1 ♭3 ♭5, two minor thirds. B diminished = B D F, root position at 4-3-1. In a major key it is the chord on the 7th degree, and it pulls hard to the tonic: hear B° move to C. Its root B is the leading tone — a half step under C — and wants to rise to it.',
-        `ממינור, הורד גם את הקווינטה שריג: ${H('1 ♭3 ♭5')}, שתי טרצות קטנות. ${H('B')} מוקטן = ${H('B D F')}, מצב יסודי ב־${H('4-3-1')}. במפתח מז׳ור זה האקורד של הדרגה השביעית, והוא מושך חזק לטוניקה: הקשב ל־${H('B°')} שעובר ל־${H('C')}. היסוד שלו, ${H('B')}, הוא הצליל המוביל: חצי טון מתחת ל־${H('C')}, והוא רוצה לעלות אליו.`
+        `ממינור, הורד גם את הקווינטה סריג: ${H('1 ♭3 ♭5')}, שתי טרצות קטנות. ${H('B')} מוקטן = ${H('B D F')}, מצב יסודי ב־${H('4-3-1')}. במפתח מז׳ור זה האקורד של הדרגה השביעית, והוא מושך חזק לטוניקה: הקשב ל־${H('B°')} שעובר ל־${H('C')}. היסוד שלו, ${H('B')}, הוא הצליל המוביל: חצי טון מתחת ל־${H('C')}, והוא רוצה לעלות אליו.`
       ),
     },
     {
       kind: 'arp',
       arp: ['t-Caug-a', 't-Caug-b', 't-Caug-c'],
       labels: 'degree',
-      title: L('Augmented: one shape, every 4 frets', 'מוגדל: צורה אחת, כל 4 שריגים'),
+      title: L('Augmented: one shape, every 4 frets', 'מוגדל: צורה אחת, כל 4 סריגים'),
       text: L(
         'From a major triad, raise the 5th one fret: 1 3 ♯5, two major thirds. C augmented = C E G♯ (5-5-4). Because M3 + M3 + M3 = an octave, every inversion has the SAME shape, just 4 frets higher (9-9-8, 13-13-12) — and the same notes also spell E+ and G♯+. One shape, three names.',
-        `ממז׳ור, הרם את הקווינטה שריג: ${H('1 3 ♯5')}, שתי טרצות גדולות. ${H('C')} מוגדל = ${H('C E G♯')} (${H('5-5-4')}). מכיוון ש־${H('M3 + M3 + M3')} = אוקטבה, לכל היפוך יש אותה צורה בדיוק, רק 4 שריגים גבוה יותר (${H('9-9-8')}, ${H('13-13-12')}) — ואותם צלילים הם גם ${H('E+')} ו־${H('G♯+')}. צורה אחת, שלושה שמות.`
+        `ממז׳ור, הרם את הקווינטה סריג: ${H('1 3 ♯5')}, שתי טרצות גדולות. ${H('C')} מוגדל = ${H('C E G♯')} (${H('5-5-4')}). מכיוון ש־${H('M3 + M3 + M3')} = אוקטבה, לכל היפוך יש אותה צורה בדיוק, רק 4 סריגים גבוה יותר (${H('9-9-8')}, ${H('13-13-12')}) — ואותם צלילים הם גם ${H('E+')} ו־${H('G♯+')}. צורה אחת, שלושה שמות.`
       ),
     },
     {
@@ -608,7 +608,7 @@ const unit6 = {
       id: 'tri-q6',
       title: L('From major', 'ממז׳ור'),
       question: L('G major on 3-2-1 at 4-3-3 is B D G (1st inversion). To make G minor you move…', `${H('G')} מז׳ור על 3-2-1 ב־${H('4-3-3')} הוא ${H('B D G')} (היפוך ראשון). כדי לקבל ${H('G')} מינור מזיזים…`),
-      options: [L('String 3 down a fret (B -> B♭)', `את מיתר 3 שריג למטה (${H('B → B♭')})`), L('String 2 down a fret (D -> C♯)', `את מיתר 2 שריג למטה (${H('D → C♯')})`), L('String 1 down a fret (G -> F♯)', `את מיתר 1 שריג למטה (${H('G → F♯')})`)],
+      options: [L('String 3 down a fret (B -> B♭)', `את מיתר 3 סריג למטה (${H('B → B♭')})`), L('String 2 down a fret (D -> C♯)', `את מיתר 2 סריג למטה (${H('D → C♯')})`), L('String 1 down a fret (G -> F♯)', `את מיתר 1 סריג למטה (${H('G → F♯')})`)],
       answer: 0,
       why: L('B is the 3rd of G, and in 1st inversion the 3rd is the lowest note: 3-3-3 = B♭ D G = G minor.', `${H('B')} הוא הטרצה של ${H('G')}, ובהיפוך ראשון הטרצה היא הצליל הנמוך: ${H('3-3-3')} = ${H('B♭ D G')} = ${H('G')} מינור.`),
     },
@@ -684,7 +684,7 @@ const unit7 = {
       text: L('Start the metronome below:', 'הפעל את המטרונום כאן למטה:'),
       items: [
         L('Strum the 8 chords up and back down, 2 strums each, at 70 bpm.', 'פרוט את 8 האקורדים למעלה ובחזרה, 2 פריטות לכל אחד, ב־70 BPM.'),
-        L('Then do it in G major: start on D G B (fret 7) and keep the same inversion.', `ואז ב־${H('G')} מז׳ור: התחל ב־${H('D G B')} (שריג 7) והשאר את אותו היפוך.`),
+        L('Then do it in G major: start on D G B (fret 7) and keep the same inversion.', `ואז ב־${H('G')} מז׳ור: התחל ב־${H('D G B')} (סריג 7) והשאר את אותו היפוך.`),
       ],
     },
   ],
@@ -712,7 +712,7 @@ const unit8 = {
       title: L('Three voices, not three shapes', 'שלושה קולות, לא שלוש צורות'),
       text: L(
         'Think of a triad as three singers: low, middle, high. Between two chords each singer moves to the NEAREST note of the new chord — a common tone stays where it is, the others move as little as possible (usually 1-2 frets). The rules teachers give: 1) keep common tones, 2) move the other voices by the smallest step, 3) listen to the top voice — it becomes a melody of its own. The inversion you end up in is a result, not a choice.',
-        'חשוב על טריאדה כעל שלושה זמרים: נמוך, אמצעי, גבוה. בין שני אקורדים כל זמר עובר לצליל הקרוב ביותר באקורד החדש — צליל משותף נשאר במקום, האחרים זזים כמה שפחות (בדרך כלל 1–2 שריגים). הכללים שמורים נותנים: 1) להשאיר צלילים משותפים, 2) להזיז את שאר הקולות בצעד הקטן ביותר, 3) להקשיב לקול העליון — הוא הופך למנגינה בפני עצמו. ההיפוך שאליו מגיעים הוא תוצאה, לא בחירה.'
+        'חשוב על טריאדה כעל שלושה זמרים: נמוך, אמצעי, גבוה. בין שני אקורדים כל זמר עובר לצליל הקרוב ביותר באקורד החדש — צליל משותף נשאר במקום, האחרים זזים כמה שפחות (בדרך כלל 1–2 סריגים). הכללים שמורים נותנים: 1) להשאיר צלילים משותפים, 2) להזיז את שאר הקולות בצעד הקטן ביותר, 3) להקשיב לקול העליון — הוא הופך למנגינה בפני עצמו. ההיפוך שאליו מגיעים הוא תוצאה, לא בחירה.'
       ),
     },
     {
@@ -722,7 +722,7 @@ const unit8 = {
       title: L('I - vi - IV - V: C Am F G', `${H('I - vi - IV - V')}: ${H('C Am F G')}`),
       text: L(
         'On 3-2-1 from C (5-5-3: C E G): to Am only the top voice moves, G -> A (5-5-5: C E A — C and E are common). To F the middle voice steps E -> F (5-6-5: C F A). To G all three move down (4-3-3: B D G): C -> B one fret, F -> D three frets, A -> G two frets. Top voice melody: G A A G. Four chords, and the hand never leaves frets 3-6.',
-        `על ${H('3-2-1')} מ־${H('C')} (${H('5-5-3')}: ${H('C E G')}): ל־${H('Am')} רק הקול העליון זז, ${H('G → A')} (${H('5-5-5')}: ${H('C E A')} — ${H('C')} ו־${H('E')} משותפים). ל־${H('F')} הקול האמצעי עולה ${H('E → F')} (${H('5-6-5')}: ${H('C F A')}). ל־${H('G')} שלושת הקולות יורדים (${H('4-3-3')}: ${H('B D G')}): ${H('C → B')} שריג אחד, ${H('F → D')} שלושה שריגים, ${H('A → G')} שני שריגים. מנגינת הקול העליון: ${H('G A A G')}. ארבעה אקורדים, והיד לא עוזבת את שריגים ${H('3-6')}.`
+        `על ${H('3-2-1')} מ־${H('C')} (${H('5-5-3')}: ${H('C E G')}): ל־${H('Am')} רק הקול העליון זז, ${H('G → A')} (${H('5-5-5')}: ${H('C E A')} — ${H('C')} ו־${H('E')} משותפים). ל־${H('F')} הקול האמצעי עולה ${H('E → F')} (${H('5-6-5')}: ${H('C F A')}). ל־${H('G')} שלושת הקולות יורדים (${H('4-3-3')}: ${H('B D G')}): ${H('C → B')} סריג אחד, ${H('F → D')} שלושה סריגים, ${H('A → G')} שני סריגים. מנגינת הקול העליון: ${H('G A A G')}. ארבעה אקורדים, והיד לא עוזבת את סריגים ${H('3-6')}.`
       ),
     },
     {
@@ -748,7 +748,7 @@ const unit8 = {
       title: L('ii - V - I: Dm G C on 4-3-2', `${H('ii - V - I')}: ${H('Dm G C')} על 4-3-2`),
       text: L(
         'The most important cadence in jazz and much pop. Dm 2nd inversion (7-7-6: A D F), G 1st inversion (9-7-8: B D G — D stays), C root position (10-9-8: C E G — G stays). Each step: one common tone, the other voices move a fret or two.',
-        `הקדנצה החשובה ביותר בג׳אז ובהרבה פופ. ${H('Dm')} בהיפוך שני (${H('7-7-6')}: ${H('A D F')}), ${H('G')} בהיפוך ראשון (${H('9-7-8')}: ${H('B D G')} — ${H('D')} נשאר), ${H('C')} במצב יסודי (${H('10-9-8')}: ${H('C E G')} — ${H('G')} נשאר). בכל צעד: צליל משותף אחד, ושאר הקולות זזים שריג או שניים.`
+        `הקדנצה החשובה ביותר בג׳אז ובהרבה פופ. ${H('Dm')} בהיפוך שני (${H('7-7-6')}: ${H('A D F')}), ${H('G')} בהיפוך ראשון (${H('9-7-8')}: ${H('B D G')} — ${H('D')} נשאר), ${H('C')} במצב יסודי (${H('10-9-8')}: ${H('C E G')} — ${H('G')} נשאר). בכל צעד: צליל משותף אחד, ושאר הקולות זזים סריג או שניים.`
       ),
     },
     {
@@ -764,7 +764,7 @@ const unit8 = {
       title: L('The cycle of 4ths drill', 'תרגיל מעגל הקוורטות'),
       text: L(
         'The classic triad workout: the chords of C in 4ths — C F B° Em Am Dm G C — each led to the nearest inversion. Every move keeps one common tone. Here it climbs on 3-2-1 from C 1st inversion (fret 8) to fret 17. It trains all three inversions, all qualities of the key, and voice leading at once.',
-        `אימון הטריאדות הקלאסי: אקורדי ${H('C')} בקוורטות — ${H('C F B° Em Am Dm G C')} — כל אחד מובל להיפוך הקרוב. בכל מעבר נשאר צליל משותף אחד. כאן הוא עולה על ${H('3-2-1')} מ־${H('C')} בהיפוך ראשון (שריג 8) עד שריג 17. הוא מאמן את שלושת ההיפוכים, את כל הסוגים במפתח והובלת קולות — בבת אחת.`
+        `אימון הטריאדות הקלאסי: אקורדי ${H('C')} בקוורטות — ${H('C F B° Em Am Dm G C')} — כל אחד מובל להיפוך הקרוב. בכל מעבר נשאר צליל משותף אחד. כאן הוא עולה על ${H('3-2-1')} מ־${H('C')} בהיפוך ראשון (סריג 8) עד סריג 17. הוא מאמן את שלושת ההיפוכים, את כל הסוגים במפתח והובלת קולות — בבת אחת.`
       ),
     },
     {
@@ -813,7 +813,7 @@ const unit9 = {
       title: L('Close vs spread', 'צפופה מול פתוחה'),
       text: L(
         'A close triad keeps its three notes inside one octave (G B D). A SPREAD triad takes the middle note up an octave: G D B (1 5 3) — the same chord, wider, like a string section or a piano’s two hands. On guitar it means skipping a string: root on string 6 (fret 3), 5th on string 4 (open D), 3rd on string 3 (fret 4). Hear close, then spread.',
-        `טריאדה צפופה שומרת את שלושת הצלילים בתוך אוקטבה אחת (${H('G B D')}). טריאדה פתוחה מעלה את הצליל האמצעי אוקטבה: ${H('G D B')} (${H('1 5 3')}) — אותו אקורד, רחב יותר, כמו כלי קשת או שתי ידיים בפסנתר. בגיטרה זה אומר לדלג על מיתר: יסוד על מיתר 6 (שריג 3), קווינטה על מיתר 4 (${H('D')} פתוח), טרצה על מיתר 3 (שריג 4). הקשב לצפופה ואחר כך לפתוחה.`
+        `טריאדה צפופה שומרת את שלושת הצלילים בתוך אוקטבה אחת (${H('G B D')}). טריאדה פתוחה מעלה את הצליל האמצעי אוקטבה: ${H('G D B')} (${H('1 5 3')}) — אותו אקורד, רחב יותר, כמו כלי קשת או שתי ידיים בפסנתר. בגיטרה זה אומר לדלג על מיתר: יסוד על מיתר 6 (סריג 3), קווינטה על מיתר 4 (${H('D')} פתוח), טרצה על מיתר 3 (סריג 4). הקשב לצפופה ואחר כך לפתוחה.`
       ),
     },
     {
@@ -926,7 +926,7 @@ const unit10 = {
       title: L('A song progression: G Em C D', `מהלך של שיר: ${H('G Em C D')}`),
       text: L(
         'I - vi - IV - V in G, the progression of hundreds of songs, led on 3-2-1 around fret 10-13: G (12-12-10), Em (12-12-12), C (12-13-12), D (11-10-10). Two common tones from G to Em and from Em to C; to D all three move down (G -> F♯, C -> A, E -> D).',
-        `${H('I - vi - IV - V')} ב־${H('G')}, המהלך של מאות שירים, בהובלת קולות על ${H('3-2-1')} סביב שריגים ${H('10-13')}: ${H('G (12-12-10)')}, ${H('Em (12-12-12)')}, ${H('C (12-13-12)')}, ${H('D (11-10-10)')}. שני צלילים משותפים מ־${H('G')} ל־${H('Em')} ומ־${H('Em')} ל־${H('C')}; ל־${H('D')} שלושת הקולות יורדים (${H('G → F♯')}, ${H('C → A')}, ${H('E → D')}).`
+        `${H('I - vi - IV - V')} ב־${H('G')}, המהלך של מאות שירים, בהובלת קולות על ${H('3-2-1')} סביב סריגים ${H('10-13')}: ${H('G (12-12-10)')}, ${H('Em (12-12-12)')}, ${H('C (12-13-12)')}, ${H('D (11-10-10)')}. שני צלילים משותפים מ־${H('G')} ל־${H('Em')} ומ־${H('Em')} ל־${H('C')}; ל־${H('D')} שלושת הקולות יורדים (${H('G → F♯')}, ${H('C → A')}, ${H('E → D')}).`
       ),
     },
     {
@@ -1091,7 +1091,7 @@ unit9.homework.push(song('tri9-song', L('Play a slow song in G with spread triad
 unit10.steps.find((st) => st.kind === 'checklist' && st.metronome).groove = 'reggae';
 unit10.steps.splice(unit10.steps.findIndex((st) => st.id === 'tri-final'), 0, etudeStep('e10',
   L('Etude: the song progression', 'אטיוד: מהלך השיר'),
-  L('G Em C D G around fret 12, each chord bass, top, middle, top (20 notes). Play it once with the teacher listening, then along with a song of your own.', `${H('G Em C D G')} סביב שריג 12, כל אקורד בס, עליון, אמצעי, עליון (20 צלילים). נגן פעם אחת כשהמורה מקשיב, ואז יחד עם שיר שלך.`)));
+  L('G Em C D G around fret 12, each chord bass, top, middle, top (20 notes). Play it once with the teacher listening, then along with a song of your own.', `${H('G Em C D G')} סביב סריג 12, כל אקורד בס, עליון, אמצעי, עליון (20 צלילים). נגן פעם אחת כשהמורה מקשיב, ואז יחד עם שיר שלך.`)));
 
 export const TRIAD_LESSONS = [unit1, unit2, unit3, unit4, unit5, unit6, unit7, unit8, unit9, unit10];
 export const triadLessonById = (id) => TRIAD_LESSONS.find((l) => l.id === id);

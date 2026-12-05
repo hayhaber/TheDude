@@ -45,6 +45,7 @@ export const SCRIPTS = [
   { n: 17, file: '017_gp_imports.sql', probe: [col('gp_imports', 'grp,records'), bucket('gp')] },
   // from 018 on: the version function says which ran (policies can't be read)
   { n: 18, file: '018_my_takes.sql', probe: atLeast(18) },
+  { n: 19, file: '019_admin.sql', probe: atLeast(19) },
 ];
 
 const netError = (e) => e?.name === 'TypeError' || /fetch|network|load failed|timed? ?out/i.test(e?.message || '');

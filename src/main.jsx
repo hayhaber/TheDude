@@ -1,6 +1,6 @@
 // Must stay the first import: per-profile localStorage (src/profile/).
 import './profile/install.js'
-import { StrictMode, useState } from 'react'
+import { StrictMode, useState, lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import './styles/liquid-glass.css'
@@ -16,6 +16,7 @@ import { InstallPage } from './install/InstallPage.jsx'
 import { startCloud } from './cloud/cloudState.js'
 import { CloudPrompt } from './cloud/CloudPrompt.jsx'
 import { PrivacyPage } from './privacy/PrivacyPage.jsx'
+const AdminPage = lazy(() => import('./admin/AdminPage.jsx'))
 import { installErrorLog } from './debug/errorLog.js'
 import { ErrorBoundary } from './debug/ErrorBoundary.jsx'
 
@@ -69,10 +70,25 @@ startCloud()
 
 // /privacy = the privacy policy (privacy/PrivacyPage.jsx); Back -> the app.
 const startOnPrivacy = /^\/privacy\/?$/.test(window.location.pathname)
+// /admin = the management screen (admin/AdminPage.jsx, its own chunk; the
+// server refuses everything unless the account is in app_admins).
+const startOnAdmin = /^\/admin\/?$/.test(window.location.pathname)
 
 function Root() {
   const [install, setInstall] = useState(startOnInstall)
   const [privacy, setPrivacy] = useState(startOnPrivacy)
+  const [admin, setAdmin] = useState(startOnAdmin)
+  if (admin)
+    return (
+      <Suspense fallback={null}>
+        <AdminPage
+          onBack={() => {
+            window.history.replaceState(null, '', '/')
+            setAdmin(false)
+          }}
+        />
+      </Suspense>
+    )
   if (privacy)
     return (
       <PrivacyPage

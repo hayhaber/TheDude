@@ -679,3 +679,49 @@
   gap: 8px;
   margin-top: 4px;
 }
+
+/* Settings › Advanced: the admin screen's row, admins only (v1.0.341) */
+.set-admin-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 14px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+.set-admin-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: #5856d6;
+  color: #fff;
+  flex: 0 0 auto;
+}
+.set-admin-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+}
+.set-admin-text strong {
+  font-weight: 500;
+  font-size: 16px;
+}
+.set-admin-text span {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.set-admin-chev {
+  color: var(--text-secondary);
+  font-size: 20px;
+}
+html[lang='he'] .set-admin-chev {
+  transform: scaleX(-1);
+}

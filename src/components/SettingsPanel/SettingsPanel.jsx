@@ -21,6 +21,7 @@ import { BackButton } from "../PracticeView/PracticeHome";
 import { InfoSwitchRow } from "./SwitchRow";
 import { ServerCheck } from "./ServerCheck";
 import { ErrorLogField } from "./ErrorLogField";
+import { AdminLink } from "./AdminLink";
 import { getAudioInputSettings } from "../../audio/audioInputSettingsStore";
 import { createPortal } from "react-dom";
 import { useLanguage } from "../../i18n/LanguageContext";
@@ -618,6 +619,7 @@ export function SettingsBody({
 
           {shown === "advanced" && (
             <div className="set-page settings-drawer-body">
+              <AdminLink />
               <h3 className="settings-drawer-subtitle">{t("srv.title")}</h3>
               <ServerCheck />
               <h3 className="settings-drawer-subtitle">{t("errlog.title")}</h3>

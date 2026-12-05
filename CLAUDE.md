@@ -5296,3 +5296,50 @@ no tools).
   label uses it. Pure check: every event = its chord's pitch classes;
   Playwright walked the whole lesson with the screen keys, 1180 EN + 390
   HE, no errors. NOT verified with a real piano.
+- ADMIN SCREEN (v1.0.341, 2026-12-05; user: "as part of making the system
+  commercial, build a management interface for the registered users + a
+  dashboard with all the needed info"). NO secret key in the app: NEW
+  `supabase/migrations/019_admin.sql` (THE USER RUNS IT; dudestar_schema
+  = 19): `app_admins` (emails; seeded dudestar365@gmail.com — more with an
+  insert), `is_app_admin()` (signed-in account's CONFIRMED email in the
+  list), `app_user_admin` (plan free / pro / gift / team + private note),
+  `app_admin_log` (every admin action); all three tables RLS with no
+  policies. SECURITY DEFINER rpcs, each starting with `app_admin_guard()`
+  (42501 otherwise): `admin_overview` (users, new 7 d vs the 7 before,
+  active today / 7 / 30 d = last sign-in or any user_kv change, 1-week
+  retention of who joined 7–30 d ago, suspended, providers, plans, 90-day
+  series of sign-ups and active users per day (Israel dates), first-run
+  answers from `dudestar-p-onboarding` (instruments, levels, goals,
+  styles), practice 30 d from `dudestar-perf-log` (runs, users, minutes,
+  per tool), feature counts, storage per bucket), `admin_users` (per user:
+  email, name (profile name > Google name), provider, joined, last sign-in
+  / active, confirmed, suspended, plan, note, onboarding, runs 30 d,
+  bands, charts, takes, storage bytes), `admin_user(u)` (data keys, lesson
+  progress guitar / piano, practice days 30 d, tools, recent runs, bands,
+  that user's admin history), `admin_set_user(u, plan, note)`,
+  `admin_suspend(u, on_off)` (Supabase's own `banned_until` = no sign-in /
+  token refresh; never yourself), `admin_delete_user(u, confirm_email)`
+  (email must match; cascades; Storage files stay), `admin_log()`.
+  `app_try_jsonb` survives non-JSON values. Checked on local Postgres 16
+  twice: non-admin refused everywhere, tables unreadable, bad plan /
+  self-suspend / wrong confirm refused, delete cascades, anon denied.
+  UI: `/admin` (vercel rewrite; main.jsx lazy chunk `admin/AdminPage.jsx`
+  + Admin.css; useTheme applied there): round back circle · large title ·
+  "Updated hh:mm" · Refresh; Segmented Overview | Users (n) | Activity.
+  Overview = 6 KPI tiles (equal heights), two day-bar charts (one hue,
+  rounded data-ends, hover tooltip, 30 | 90 days, "Show as a table"),
+  breakdown cards (horizontal bars + % of onboarded / users), practice,
+  features, storage. Users = search, Segmented All / Active / New /
+  Inactive / Suspended, Sort pop-up, Export (CSV with BOM), table (phones:
+  user + plan, last active under the email); a row -> a side sheet (full
+  on phones): avatar, email, tags, Copy / Email, Account, First-run
+  answers, Learning, Practice, Bands, Management (plan pop-up + private
+  note, Save), Suspend / Restore, Delete… (type the email), admin history.
+  States: signed out / not an admin / 019 missing / offline. Settings ›
+  Advanced shows an "Admin" row only when is_app_admin() (AdminLink.jsx).
+  Server check lists 019. Privacy page: admins see account details,
+  first-run answers and usage totals (5 Dec 2026). Strings
+  `i18n/tips/admin.js`. Playwright with a fake Supabase 1280 EN light +
+  390 HE dark / light: every tab, search, filters, sheet, save / suspend /
+  delete rpc calls with the right args, no errors. NOT run against the
+  real Supabase.

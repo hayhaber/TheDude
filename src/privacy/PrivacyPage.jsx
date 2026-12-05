@@ -15,7 +15,7 @@ const Mail = () => (
 
 const HE = {
   title: 'מדיניות פרטיות',
-  updated: 'עודכן לאחרונה: 30 בנובמבר 2026',
+  updated: 'עודכן לאחרונה: 5 בדצמבר 2026',
   back: 'חזרה',
   sections: [
     ['1. מי אנחנו', <>DudeStar (״האפליקציה״) היא אפליקציית אינטרנט ללימוד ולתרגול נגינה ושירה, בכתובת <bdi className="privacy-ltr">the-dude.vercel.app</bdi>. בכל נושא אפשר לפנות אלינו בכתובת <Mail />.</>],
@@ -40,7 +40,7 @@ const HE = {
             <b>הקלטות אינן מסונכרנות</b> ונשארות במכשיר.
           </li>
         </ul>
-        <p>המידע משמש רק כדי לספק לך את החשבון והסנכרון. איננו מוכרים אותו, איננו משתמשים בו לפרסום, ואיננו מעבירים אותו לאיש מלבד ספקי השירות שבסעיף 5.</p>
+        <p>המידע משמש רק כדי לספק לך את החשבון והסנכרון ולנהל את השירות. מנהלי השירות יכולים לראות, במסך ניהול פנימי, את פרטי החשבון (אימייל, שם, מועד ההצטרפות והפעילות האחרונה), את תשובות שאלות הפתיחה ונתוני שימוש מצרפיים (כמה תרגולים, להקות ואחסון) — כדי לתמוך בך, לשפר את האפליקציה ולנהל מסלולי מנוי. איננו מוכרים את המידע, איננו משתמשים בו לפרסום, ואיננו מעבירים אותו לאיש מלבד ספקי השירות שבסעיף 5.</p>
       </>,
     ],
     [
@@ -73,7 +73,7 @@ const HE = {
 
 const EN = {
   title: 'Privacy Policy',
-  updated: 'Last updated: 30 November 2026',
+  updated: 'Last updated: 5 December 2026',
   back: 'Back',
   sections: [
     ['1. Who we are', <>DudeStar (“the app”) is a web app for learning and practising music, at the-dude.vercel.app. For any matter, contact us at <Mail />.</>],
@@ -98,7 +98,7 @@ const EN = {
             <b>Recordings are not synced</b> and stay on your device.
           </li>
         </ul>
-        <p>We use this data only to provide your account and sync. We do not sell it, do not use it for advertising, and do not share it with anyone except the service providers in section 5.</p>
+        <p>We use this data only to provide your account and sync and to run the service. The service’s administrators can see, in an internal admin screen, your account details (email, name, when you joined and were last active), your first-run answers and usage totals (how many practice runs, bands and storage) — to support you, improve the app and manage subscription plans. We do not sell it, do not use it for advertising, and do not share it with anyone except the service providers in section 5.</p>
       </>,
     ],
     [

@@ -863,6 +863,8 @@ function App() {
   const [chordBuilderStage, setChordBuilderStage] = useState(null);
   const [gpSheetOpen, setGpSheetOpen] = useState(false);
   const [triadNeckStage, setTriadNeckStage] = useState(null); // Practice -> Triads across the neck
+  const [jamStage, setJamStage] = useState(null); // Create -> Improvise -> Jam: the scale box
+  const [jamSeed, setJamSeed] = useState(null); // a Band song opened in the Jam {songId, name, back, n}
   const [triadStage, setTriadStage] = useState(null); // Theory -> Triads: the open unit's neck
   // The teacher's neck: null = no neck (outside a lesson), {position} in a lesson.
   const [teacherStage, setTeacherStage] = useState(null);
@@ -1856,6 +1858,8 @@ function App() {
         : { position: null }
       : activeSection === 'guitarpro'
       ? lickTrainerStageProps
+      : activeSection === 'improvise' && jamStage
+      ? jamStage
       : activeSection === 'songs'
       ? songTabLick
         ? { position: null, lick: songTabLick, playingNoteOrder: songTabPlayingOrder }
@@ -2391,6 +2395,18 @@ function App() {
   };
   // The teacher's Library row -> the Theory course list (v1.0.329: Learn has
   // no Teacher | Theory switch any more).
+  // Band › a song's ••• › Jam Over It: the Jam with that song's chords
+  // (guitar), Back returns to the Band screen.
+  const openJam = (song) => {
+    if (instrument !== 'guitar') setInstrument('guitar');
+    enteredCardRef.current = 'stage';
+    setJamSeed({ songId: song.songId, name: song.name, back: 'stage', n: Date.now() });
+    setStageScreen(null);
+    setActiveSection('improvise');
+    setHome(false);
+    setLeftHome(true);
+  };
+
   const openLibrary = () => {
     setStudiesBrowse(true);
     setActiveSection('studies');
@@ -2465,6 +2481,7 @@ function App() {
             setHomeCard('stage');
           }}
           onAccount={() => setSettingsSheet(true)}
+          onJam={openJam}
         />
       </>
     );
@@ -2706,6 +2723,12 @@ function App() {
           soloCoachSubject={soloCoachSubject}
           soloFeedback={soloFeedback}
           handleAnalyzeSolo={handleAnalyzeSolo}
+          jamSeed={jamSeed}
+          onJamStage={setJamStage}
+          onJamBack={() => {
+            setJamSeed(null);
+            setStageScreen((v) => ({ start: 'songs', n: (v?.n ?? 0) + 1 }));
+          }}
         />
       )}
 

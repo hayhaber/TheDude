@@ -1,0 +1,110 @@
+/* Create › Improvise › Jam (v1.0.336): the loop + one action first, then
+   "Improvise with" and "Backing" as settings-style lists (TriadNeck's order). */
+.jam {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 760px;
+}
+.jam-card {
+  background: var(--surface, #fff);
+  border-radius: var(--radius-lg, 14px);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.jam-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.jam-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  text-align: start;
+}
+.jam-title strong {
+  font-size: var(--type-title2, 22px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+}
+.jam-title span {
+  font-size: var(--type-footnote, 13px);
+  color: var(--text-secondary);
+}
+.jam-chords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.jam-chords li {
+  min-width: 52px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--fill-tertiary);
+  color: var(--text);
+  font-size: var(--type-body, 17px);
+  font-weight: 600;
+  text-align: center;
+  transition: background var(--dur-fast, 0.15s) ease, color var(--dur-fast, 0.15s) ease;
+}
+.jam-chords li.is-now {
+  background: var(--accent-fill);
+  color: #fff;
+}
+.jam-line,
+.jam-heard {
+  margin: 0;
+  font-size: var(--type-subhead, 15px);
+  color: var(--text-secondary);
+}
+.jam-line b {
+  color: var(--text);
+}
+.jam-heard {
+  color: #248a3d;
+  font-weight: 600;
+}
+.jam-heard.is-bad {
+  color: var(--danger);
+}
+[data-theme='dark'] .jam-heard {
+  color: #30d158;
+}
+[data-theme='dark'] .jam-heard.is-bad {
+  color: #ff6961;
+}
+.jam-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+.jam-sec .ph-section-title {
+  margin: 0;
+  padding-inline: 4px;
+}
+.jam-list {
+  background: var(--surface, #fff);
+  border-radius: var(--radius-lg, 14px);
+  padding-inline: 16px;
+}
+.jam-list .ui-row + .ui-row {
+  border-top: 0.5px solid var(--separator);
+}
+.jam-list .ui-row-sub {
+  text-align: start;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jam-chords li {
+    transition: none;
+  }
+}

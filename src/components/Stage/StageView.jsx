@@ -1024,7 +1024,7 @@ function SearchField({ value, onChange, t }) {
 let fontsWarmed = false;
 const PDF_FONTS = ['FoxitDingbats.pfb', 'FoxitFixed.pfb', 'FoxitFixedBold.pfb', 'FoxitFixedBoldItalic.pfb', 'FoxitFixedItalic.pfb', 'FoxitSerif.pfb', 'FoxitSerifBold.pfb', 'FoxitSerifBoldItalic.pfb', 'FoxitSerifItalic.pfb', 'FoxitSymbol.pfb', 'LiberationSans-Bold.ttf', 'LiberationSans-BoldItalic.ttf', 'LiberationSans-Italic.ttf', 'LiberationSans-Regular.ttf'];
 
-export function StageView({ onAccount, start = null }) {
+export function StageView({ onAccount, onJam = null, start = null }) {
   const { t, lang } = useLanguage();
   const dir = lang === 'he' ? 'rtl' : 'ltr';
   const cloud = useSyncExternalStore(subscribeChartCloud, getChartCloud, getChartCloud);
@@ -1985,6 +1985,11 @@ export function StageView({ onAccount, start = null }) {
                 {!s.missing && readyItems(s.id)}
                 {!s.missing && canReady && <span className="more-menu-sep" aria-hidden="true" />}
                 {!s.missing && songItem(s.id)}
+                {!s.missing && onJam && byId.get(s.id) && (byId.get(s.id).lyrics || byId.get(s.id).pdf) && (
+                  <button type="button" className="more-menu-item" onClick={() => onJam({ songId: s.id, name: byId.get(s.id).name })}>
+                    {t('jam.menu')}
+                  </button>
+                )}
                 {!s.missing && (
                   <button type="button" className="more-menu-item" onClick={() => openWords(s.id)}>
                     {byId.get(s.id)?.lyrics ? t('stage.ly.edit') : t('stage.ly.add')}
@@ -2315,6 +2320,11 @@ export function StageView({ onAccount, start = null }) {
                   {readyItems(s.id)}
                   {canReady && <span className="more-menu-sep" aria-hidden="true" />}
                   {songItem(s.id)}
+                  {onJam && (s.lyrics || s.pdf) && (
+                    <button type="button" className="more-menu-item" onClick={() => onJam({ songId: s.id, name: s.name })}>
+                      {t('jam.menu')}
+                    </button>
+                  )}
                   <button type="button" className="more-menu-item" onClick={() => openListen(s.id, s.name)}>
                     {t('stage.info.item')}
                   </button>

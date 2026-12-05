@@ -97,7 +97,7 @@ export function bassLine(kind, symbol, from, to, barStart, bpb, nextSymbol) {
 }
 
 /** Piano chord stabs at the given beats of each bar (reggae skank, jazz comp). */
-function pianoHits(symbol, from, to, barStart, bpb, beatsInBar, dur) {
+export function pianoHits(symbol, from, to, barStart, bpb, beatsInBar, dur) {
   const { rh } = pianoVoicing(symbol);
   const out = [];
   for (let bar = barStart; bar < to - 1e-6; bar += bpb) {

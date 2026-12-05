@@ -11,7 +11,7 @@ import './Stage.css';
  * instrument's — the singer and every player come here the same way.
  * `start` = sets | songs | band | continue (the card's shortcuts / button).
  */
-export function StageScreen({ start = 'sets', onBack, onAccount }) {
+export function StageScreen({ start = 'sets', onBack, onAccount, onJam }) {
   const { lang } = useLanguage();
   const [slot, setSlot] = useState(null);
   const slots = useMemo(() => [slot], [slot]);
@@ -29,7 +29,7 @@ export function StageScreen({ start = 'sets', onBack, onAccount }) {
       </header>
       <main className="stg-screen-main">
         <BackSlotContext.Provider value={slots}>
-          <StageView start={start} onAccount={onAccount} />
+          <StageView start={start} onAccount={onAccount} onJam={onJam} />
         </BackSlotContext.Provider>
       </main>
     </div>

@@ -1218,10 +1218,12 @@ export function Fretboard({
                   // of one undifferentiated blob of dots.
                   (n.transitionSide === 'from' ? ' scale-dot-side-from' : n.transitionSide === 'to' ? ' scale-dot-side-to' : '') +
                   // free play: a note of the shape the player has already used
-                  (n.isHit ? ' scale-dot-hit' : '')
+                  (n.isHit ? ' scale-dot-hit' : '') +
+                  // Jam: the chord sounding now bright, the rest of the scale dim
+                  (n.isChordTone ? ' scale-dot-chord' : n.isDim ? ' scale-dot-dim' : '')
                 }
               />
-              <text x={cx} y={cy + 4} className="scale-dot-label" textAnchor="middle">
+              <text x={cx} y={cy + 4} className={'scale-dot-label' + (n.isDim ? ' is-dim' : '')} textAnchor="middle">
                 {labelMode === 'degree'
                   ? n.degreeLabel
                   : labelMode === 'finger' && n.finger != null

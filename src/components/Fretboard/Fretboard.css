@@ -679,3 +679,22 @@
 .scale-dot.scale-dot-hit {
   fill: #34c759;
 }
+
+/* Jam (Create › Improvise): the chord playing now = full colour + a ring,
+   the other scale notes recede (still playable — they pass between). */
+.scale-dot.scale-dot-chord,
+.scale-dot-root.scale-dot-chord,
+.scale-dot-blue.scale-dot-chord {
+  opacity: 1;
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+.scale-dot.scale-dot-chord {
+  fill: var(--accent-fill, #006bd6);
+}
+.scale-dot-label.is-dim {
+  opacity: 0.75;
+}
+.scale-dot-dim {
+  opacity: 0.42;
+}

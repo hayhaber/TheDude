@@ -5201,3 +5201,44 @@ no tools).
   wires, dot / O / X; downstroke / upstroke from the wrist; pick grip
   2–3 mm; standard tuning E A D G B E = מי לה רה סול סי מי, two Es two
   octaves apart). Playwright 390 HE walked the basics.
+- JAM MODE (v1.0.336, 2026-12-05; approved backlog item, user: "yes,
+  start"). Create › Improvise gets a 4th segment "Jam" / "ג׳אם"
+  (`components/ImproviseView/JamPanel.jsx` + Jam.css; the Emotion / Artist
+  row is hidden on it). A backing band LOOPS a progression: pure
+  `music/jam/jam.js` — `JAM_PRESETS` (12-bar blues, pop I–V–vi–IV, ballad
+  I–vi–IV–V, rock Mixolydian I–♭VII–IV, minor pop i–VI–III–VII,
+  Andalusian i–VII–VI–V, Dorian i7–IV7 vamp, jazz ii–V–I; Roman numerals
+  through progressions.js `realize`), `songParts(lyrics, tr)` (a Band
+  song's chords: the whole song + each labelled section once, repeats of
+  a chord folded, 1 bar each), `jamScales` (keyAnalysis `scalesFor` ->
+  scale families), `jamShape` (one of the 5 boxes; default = the root on
+  the 6th string, frets 3–14), `withChordTones` (the sounding chord's
+  tones `isChordTone`, the rest `isDim`), `chordAt`. Engine
+  `audio/jam/jamBand.js` `startJam({chords, bpm, style})` = the
+  Songwriter band (bandPlayer: bassLine / accompaniment / pianoHits —
+  now exported) scheduled pass by pass 1.5 s ahead + drums pumped
+  0.35 s ahead, `now()` = heard time. UI (Apple order): hero card = name
+  · key · style · BPM + ONE Play / Stop, the chords as chips (dir ltr,
+  the sounding one filled accent), "Now: Am · land on A · C · E";
+  "Improvise with" list = Scale pop-up (notes under it), Position on the
+  neck (Box n · fret f), "Check my notes" Switch (useFreePlay; mic
+  opened in the tap; footnote: headphones, else the mic hears the
+  band) -> "n notes · k in the scale" / the wrong-note line (FreePlay's
+  exported `wrongText`), FreeResult after Stop (only with notes);
+  "Backing" list = Progression (presets + the song) · Part (song) · Key
+  (presets: 12 roots; a song: −5..+6 moves) · Style (7 band styles) ·
+  Tempo (BpmField). A change while playing restarts the loop with it.
+  Prefs per profile `dudestar-p-jam` {preset, tonic, style, bpm,
+  listen}. Neck: App `jamStage` (scaleNotes, degree labels) — Fretboard
+  `scale-dot-chord` (accent fill + white ring) / `scale-dot-dim`
+  (0.42, label 0.75). Band entry: a song's ••• (Songs + setlist rows,
+  songs with words or a chart) "Jam Over It" / "ג׳אם על השיר" ->
+  App `openJam` (guitar, Improvise, `jamSeed {songId, name, back}`);
+  JamPanel reads the song's words (else a text PDF via pdfWords), its
+  key move `tr` and `keyFix`; Back circle -> the Band screen. No chords
+  found -> a line + the presets. intro.improvise text updated. Strings
+  `i18n/tips/jam.js`. Playwright 1180 EN + 390 HE (fake mic): blues loop
+  plays, chord chip + "Now" follow, chord tones 7 / dim 5 on A7, style
+  change while playing, mic switch; Band song Zombie -> Jam: Em C G D/F♯…,
+  Chorus part, Back -> Band; smoke 28 + 28. Band SOUND not heard here
+  (samples blocked); NOT verified with a real guitar / headphones.

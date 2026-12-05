@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { EmotionSelector } from '../EmotionSelector/EmotionSelector';
 import { LickLibraryPanel } from '../LickLibraryPanel/LickLibraryPanel';
 import { PhraseBuilderPanel } from '../PhraseBuilderPanel/PhraseBuilderPanel';
@@ -8,11 +8,13 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import './ImproviseView.css';
 import { Select } from '../ui/Select';
 import { Segmented } from '../ui/controls';
+import { JamPanel } from './JamPanel';
 
 const TABS = [
   { key: 'lick', labelKey: 'improvise.tab.lick' },
   { key: 'phrase', labelKey: 'improvise.tab.phrase' },
   { key: 'coach', labelKey: 'improvise.tab.coach' },
+  { key: 'jam', labelKey: 'improvise.tab.jam' },
 ];
 
 // Generates melodic content over whatever's currently active in Compose.
@@ -52,8 +54,14 @@ export function ImproviseView({
   soloCoachSubject,
   soloFeedback,
   handleAnalyzeSolo,
+  jamSeed = null,
+  onJamStage,
+  onJamBack,
 }) {
-  const [tab, setTab] = useState('lick');
+  const [tab, setTab] = useState(jamSeed ? 'jam' : 'lick');
+  useEffect(() => {
+    if (jamSeed) setTab('jam');
+  }, [jamSeed]);
   const { t, lang } = useLanguage();
 
   return (
@@ -72,6 +80,7 @@ export function ImproviseView({
         options={TABS.map((x) => ({ value: x.key, label: t(x.labelKey) }))}
       />
 
+      {tab !== 'jam' && (
       <div className="improvise-top-controls">
         <EmotionSelector emotionKey={emotionKey} onChange={handleEmotionChange} />
 
@@ -86,6 +95,9 @@ export function ImproviseView({
           </Select>
         </label>
       </div>
+      )}
+
+      {tab === 'jam' && <JamPanel key={jamSeed?.n ?? 0} seed={jamSeed} onStage={onJamStage} onBack={onJamBack} />}
 
       {tab === 'lick' && (
         <LickLibraryPanel

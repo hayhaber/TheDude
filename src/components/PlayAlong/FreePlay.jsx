@@ -70,13 +70,13 @@ export function FreePlay({ free, onStart, total, idleText = null }) {
   );
 }
 
-function wrongText(t, note, near) {
+export function wrongText(t, note, near) {
   if (!near?.length) return t('fp.bad', { note });
   const parts = near.map((n) => t(n.dir === 'up' ? 'fp.nearUp' : 'fp.nearDown', { note: NAMES[n.pc], d: t(n.semis === 1 ? 'fp.half' : 'fp.whole') }));
   return t('fp.badNear', { note, near: parts.join(t('fp.or')) });
 }
 
-function FreeResult({ r, t }) {
+export function FreeResult({ r, t }) {
   if (!r.notes) return <div className="pa-result"><p className="pa-verdict">{t('fp.none')}</p></div>;
   const pass = r.inScalePct >= 90;
   return (

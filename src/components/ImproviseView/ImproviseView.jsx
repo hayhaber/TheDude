@@ -9,6 +9,7 @@ import './ImproviseView.css';
 import { Select } from '../ui/Select';
 import { Segmented } from '../ui/controls';
 import { JamPanel } from './JamPanel';
+import { useInstrument } from '../../instruments/useInstrument';
 
 const TABS = [
   { key: 'lick', labelKey: 'improvise.tab.lick' },
@@ -58,7 +59,11 @@ export function ImproviseView({
   onJamStage,
   onJamBack,
 }) {
-  const [tab, setTab] = useState(jamSeed ? 'jam' : 'lick');
+  // the bass has the Jam only (licks / phrases / solo coach are guitar)
+  const { instrument } = useInstrument();
+  const bass = instrument === 'bass';
+  const [pick, setTab] = useState(jamSeed ? 'jam' : 'lick');
+  const tab = bass ? 'jam' : pick;
   useEffect(() => {
     if (jamSeed) setTab('jam');
   }, [jamSeed]);
@@ -68,10 +73,11 @@ export function ImproviseView({
     <div className="improvise-view" dir={lang === 'he' ? 'rtl' : 'ltr'}>
       <div>
         <h1>{t('improvise.title')}</h1>
-        <p className="subtitle">{t('improvise.subtitle')}</p>
+        <p className="subtitle">{t(bass ? 'jam.subtitleBass' : 'improvise.subtitle')}</p>
       </div>
 
       {/* the view switch, right under the title (v1.0.234: a segmented control) */}
+      {!bass && (
       <Segmented
         className="improvise-tabs"
         ariaLabel={t('improvise.tabsLabel')}
@@ -79,6 +85,7 @@ export function ImproviseView({
         onChange={setTab}
         options={TABS.map((x) => ({ value: x.key, label: t(x.labelKey) }))}
       />
+      )}
 
       {tab !== 'jam' && (
       <div className="improvise-top-controls">
@@ -97,7 +104,7 @@ export function ImproviseView({
       </div>
       )}
 
-      {tab === 'jam' && <JamPanel key={jamSeed?.n ?? 0} seed={jamSeed} onStage={onJamStage} onBack={onJamBack} />}
+      {tab === 'jam' && <JamPanel key={(jamSeed?.n ?? 0) + instrument} instrument={bass ? 'bass' : 'guitar'} seed={jamSeed} onStage={onJamStage} onBack={onJamBack} />}
 
       {tab === 'lick' && (
         <LickLibraryPanel

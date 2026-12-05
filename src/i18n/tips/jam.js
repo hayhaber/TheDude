@@ -6,6 +6,9 @@ const L = (s) => LRI + s + PDI;
 export const TIPS_JAM = {
   en: {
     'improvise.tab.jam': 'Jam',
+    'jam.subtitleBass': 'A band without a bass player — the bass is yours.',
+    'jam.idleBass': 'Drums and chords play round and round with no bass part. Play the bass line yourself — roots on the downbeat, then fill with the scale on the neck; the bright notes belong to the chord playing now.',
+    'intro.improvise.bass': 'Choose a progression, press Play and lock in with the drums — the chord playing now is bright on the neck.',
     'jam.idle': 'A band plays the chords round and round. Improvise over them with the scale shown on the neck — the bright notes belong to the chord playing now.',
     'jam.now': 'Now: {chord}',
     'jam.land': 'land on {notes}',
@@ -40,6 +43,9 @@ export const TIPS_JAM = {
   },
   he: {
     'improvise.tab.jam': 'ג׳אם',
+    'jam.subtitleBass': 'להקה בלי בסיסט — הבס עליכם.',
+    'jam.idleBass': 'תופים ואקורדים מתנגנים שוב ושוב בלי קו בס. נגנו את קו הבס בעצמכם — הטוניקה של כל אקורד על הפעמה הראשונה, ובין לבין צלילים מהסולם שעל הצוואר; הצלילים הבולטים שייכים לאקורד שמתנגן עכשיו.',
+    'intro.improvise.bass': 'בחרו מהלך, לחצו נגינה והתחברו לתופים — האקורד שמתנגן עכשיו מודגש על הצוואר.',
     'jam.idle': 'להקה מנגנת את האקורדים שוב ושוב. אלתרו מעליהם עם הסולם שעל הצוואר — הצלילים הבולטים שייכים לאקורד שמתנגן עכשיו.',
     'jam.now': 'עכשיו: {chord}',
     'jam.land': 'לנחות על {notes}',

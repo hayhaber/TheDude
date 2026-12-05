@@ -14,7 +14,7 @@ import { BAND_STYLES, bassLine, pianoHits, prepareBand } from '../songwriter/ban
 export { prepareBand };
 
 /** One pass of the loop, in beats from 0: {guitar, piano, bass}. */
-export function loopNotes(chords, style, bpb = 4) {
+export function loopNotes(chords, style, bpb = 4, { noBass = false } = {}) {
   const band = BAND_STYLES[style] ?? BAND_STYLES.pop;
   const guitar = [];
   const piano = [];
@@ -25,7 +25,7 @@ export function loopNotes(chords, style, bpb = 4) {
     const to = at + c.beats;
     const barStart = Math.floor(from / bpb + 1e-6) * bpb;
     const next = chords[(i + 1) % chords.length];
-    bass.push(...bassLine(band.bass, c.symbol, from, to, barStart, bpb, next?.symbol ?? null));
+    if (!noBass) bass.push(...bassLine(band.bass, c.symbol, from, to, barStart, bpb, next?.symbol ?? null));
     if (band.comp === 'guitarStrum' || band.comp === 'guitarBlock') {
       guitar.push(
         ...accompaniment(c.symbol, from, to, barStart, { instrument: 'guitar', style: band.comp === 'guitarBlock' ? 'block' : 'strum', bpb }).map((n) => ({
@@ -46,16 +46,17 @@ export function loopNotes(chords, style, bpb = 4) {
 }
 
 /**
- * chords: [{symbol, beats}] · bpm · style (BAND_STYLES key).
+ * chords: [{symbol, beats}] · bpm · style (BAND_STYLES key) · noBass.
  * -> { stop, now (s since the loop's start, as HEARD) }.
  */
-export function startJam({ chords, bpm = 96, style = 'pop', bpb = 4 }) {
+export function startJam({ chords, bpm = 96, style = 'pop', bpb = 4, noBass = false }) {
   if (!chords?.length) return null;
   const ctx = getAudioContext();
   if (ctx.state !== 'running') ctx.resume().catch(() => {});
   const band = BAND_STYLES[style] ?? BAND_STYLES.pop;
   const spb = 60 / bpm;
-  const loop = loopNotes(chords, style, bpb);
+  // noBass: the bassist plays the bass part himself (the Jam on the bass)
+  const loop = loopNotes(chords, style, bpb, { noBass });
   const cycle = loop.beats * spb;
   const startAt = ctx.currentTime + 0.2;
   const stops = [];

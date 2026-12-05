@@ -5242,3 +5242,22 @@ no tools).
   change while playing, mic switch; Band song Zombie -> Jam: Em C G D/F♯…,
   Chorus part, Back -> Band; smoke 28 + 28. Band SOUND not heard here
   (samples blocked); NOT verified with a real guitar / headphones.
+- JAM ON THE BASS (v1.0.337; user: "build for bass" -> picked the Jam):
+  featureCapabilities `improvise: ['guitar', 'bass']`; on the bass the
+  Improvise screen = the Jam only (no Licks / Phrases / Solo coach
+  segmented, no Emotion / Artist row; subtitle `jam.subtitleBass`,
+  first-visit `intro.improvise.bass`). JamPanel `instrument` prop: bass =
+  `bassShape()` (jam.js: a 5-fret one-finger-per-fret box on 4 strings,
+  anchored at a scale tone on the E string; default = the root on E under
+  finger 1 (minor scales) / finger 2 (major), frets 1–12; positions =
+  every scale tone on E, frets 0–12), the band WITHOUT its bass part
+  (`startJam({noBass})` / `loopNotes(..., {noBass})`), the mic on
+  BASS_PITCH_RANGE, the neck = BASS_TUNING + bass sound, chord tones via
+  `withChordTones(notes, symbol, tuning)`, perfLog tool 'bassJam', idle
+  text `jam.idleBass` (roots on the downbeat, fill with the scale).
+  Band › Jam Over It: StageView `jamInst(band)` -> 'bass' when my part in
+  the song's band is bass and no guitar part; App `openJam` takes
+  `song.inst`, else the bass when the bass was the last instrument, else
+  the guitar. Pure check: A minor pent box at 5, G major pent root on E
+  fret 3 under finger 2, C major at 7–11; Playwright bass 1180 EN: maple
+  neck, 9 box dots, chord tones 5 / dim 4 on A7, no errors; smoke 28 + 28.

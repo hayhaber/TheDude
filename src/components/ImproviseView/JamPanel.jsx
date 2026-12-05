@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { useFreePlay } from '../../hooks/useFreePlay';
-import { STANDARD_TUNING } from '../../music/notes';
+import { STANDARD_TUNING, BASS_TUNING } from '../../music/notes';
+import { BASS_PITCH_RANGE } from '../../hooks/usePitchDetection';
 import { shiftKey, keyName } from '../../music/sheets/keyAnalysis';
 import { getSheet, sheetPrefs } from '../../music/sheets/sheetStore';
 import {
@@ -10,6 +11,7 @@ import {
   chordToneNames,
   jamScales,
   jamShape,
+  bassShape,
   keyOfChords,
   plain,
   presetById,
@@ -52,7 +54,12 @@ const save = (v) => {
 };
 const iso = (s) => '⁦' + s + '⁩';
 
-export function JamPanel({ seed = null, onStage, onBack }) {
+export function JamPanel({ instrument = 'guitar', seed = null, onStage, onBack }) {
+  // the bass (v1.0.337): its own neck, a box for 4 strings, the band plays
+  // without its bass part (that one is yours), the mic in the bass range
+  const bass = instrument === 'bass';
+  const tuning = bass ? BASS_TUNING : STANDARD_TUNING;
+  const shapeOf = bass ? bassShape : jamShape;
   const { t } = useLanguage();
   const [prefs, setPrefs] = useState(() => {
     const p = load();
@@ -120,11 +127,11 @@ export function JamPanel({ seed = null, onStage, onBack }) {
   const [scaleId, setScaleId] = useState(null);
   const scale = scales.find((s) => s.id === scaleId) ?? scales[0] ?? null;
   const [pos, setPos] = useState(null);
-  const shape = useMemo(() => (scale ? jamShape(scale.family, scale.tonic, pos) : null), [scale, pos]);
+  const shape = useMemo(() => (scale ? shapeOf(scale.family, scale.tonic, pos) : null), [scale, pos]);
   useEffect(() => setPos(null), [scale?.id, scale?.tonic]);
 
   // --- playing --------------------------------------------------------------
-  const free = useFreePlay();
+  const free = useFreePlay(bass ? { range: BASS_PITCH_RANGE } : undefined);
   const jamRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [at, setAt] = useState(-1); // the chord index sounding now
@@ -140,7 +147,7 @@ export function JamPanel({ seed = null, onStage, onBack }) {
   useEffect(() => {
     if (!playing) return;
     stopJam();
-    jamRef.current = startJam({ chords, bpm: prefs.bpm, style: prefs.style });
+    jamRef.current = startJam({ chords, bpm: prefs.bpm, style: prefs.style, noBass: bass });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing, chords, prefs.bpm, prefs.style]);
 
@@ -158,7 +165,7 @@ export function JamPanel({ seed = null, onStage, onBack }) {
 
   const listenOn = prefs.listen && playing;
   const shapeNotes = shape?.notes;
-  const target = () => ({ shape: shapeNotes, tuning: STANDARD_TUNING, rootPc: scale.tonic, log: { tool: 'jam', item: scale.id } });
+  const target = () => ({ shape: shapeNotes, tuning, rootPc: scale.tonic, log: { tool: bass ? 'bassJam' : 'jam', item: scale.id } });
   // the mic opens in the tap itself (iOS wants a gesture); a new box /
   // scale while listening only changes what the notes are checked against
   useEffect(() => {
@@ -188,16 +195,17 @@ export function JamPanel({ seed = null, onStage, onBack }) {
   const now = at >= 0 ? chords[at]?.symbol : null;
   const stageNotes = useMemo(() => {
     if (!shapeNotes) return null;
-    let ns = playing && now ? withChordTones(shapeNotes, now) : shapeNotes;
+    let ns = playing && now ? withChordTones(shapeNotes, now, tuning) : shapeNotes;
     if (free.phase !== 'idle') ns = ns.map((n) => (free.hits.has(n.string + ':' + n.fret) ? { ...n, isHit: true } : n));
     return ns;
   }, [shapeNotes, playing, now, free.phase, free.hits]);
   useEffect(() => {
-    onStage?.(stageNotes ? { position: null, scaleNotes: stageNotes, labelMode: 'degree', quizFeedbackCell: free.feedback } : null);
+    onStage?.(stageNotes ? { position: null, scaleNotes: stageNotes, labelMode: 'degree', quizFeedbackCell: free.feedback, ...(bass ? { tuning: BASS_TUNING, noteSound: 'bass', capoFret: 0 } : {}) } : null);
   }, [stageNotes, free.feedback, onStage]);
   useEffect(() => () => onStage?.(null), [onStage]);
 
   const boxFret = (i) => {
+    if (bass) return shape.starts[i];
     const s = jamShape(scale.family, scale.tonic, i);
     return Math.min(...s.notes.map((n) => n.fret));
   };
@@ -245,7 +253,7 @@ export function JamPanel({ seed = null, onStage, onBack }) {
           ) : song?.none ? (
             t('jam.noChords')
           ) : (
-            t('jam.idle')
+            t(bass ? 'jam.idleBass' : 'jam.idle')
           )}
         </p>
         {listenOn && live && (

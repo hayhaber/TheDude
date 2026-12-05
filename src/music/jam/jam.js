@@ -15,7 +15,8 @@ import { parseLyrics } from '../sheets/lyricsText';
 import { transposeChord } from '../sheets/chartChords';
 import { buildPositionExercise } from '../scalePracticeContent';
 import { fivePositionWindows } from '../scaleShapes';
-import { STANDARD_TUNING } from '../notes';
+import { STANDARD_TUNING, BASS_TUNING } from '../notes';
+import { SCALE_FAMILIES } from '../scalesCurriculum';
 
 const mod = (n, m = 12) => ((n % m) + m) % m;
 
@@ -115,6 +116,42 @@ export function jamShape(family, tonic, pos = null) {
   return { notes: ex.shapeNotes, index, count: wins.length };
 }
 
+// --- the bass (v1.0.337) ----------------------------------------------------
+const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const MINORISH = new Set(['minorPentatonic', 'blues', 'naturalMinor', 'dorian']);
+
+/**
+ * The scale's box on a 4-string bass: one finger per fret over five frets
+ * (the shape bass methods teach — Simandl / one-finger-per-fret), anchored
+ * at a scale tone on the E string. Default box: the root on the E string
+ * under the 1st finger (minor scales) or the 2nd (major scales), frets 1–12.
+ * -> {notes, index, count, starts}.
+ */
+export function bassShape(family, tonic, pos = null) {
+  const fam = SCALE_FAMILIES[family] ?? SCALE_FAMILIES.minorPentatonic;
+  const pcs = fam.intervals.map((i) => mod(tonic + i));
+  const starts = [];
+  for (let f = 0; f <= 12; f += 1) if (pcs.includes(mod(4 + f))) starts.push(f);
+  let r = mod(tonic - 4);
+  if (r === 0) r = 12;
+  const want = MINORISH.has(family) ? r : r - 1;
+  if (!starts.includes(want)) starts.push(want);
+  starts.sort((a, b) => a - b);
+  let index = pos ?? starts.indexOf(want);
+  index = Math.max(0, Math.min(starts.length - 1, index));
+  const a = starts[index];
+  const notes = [];
+  BASS_TUNING.forEach((s, string) => {
+    for (let fret = a; fret <= a + 4; fret += 1) {
+      const pc = mod(s.pitchClass + fret);
+      const d = fam.intervals.indexOf(mod(pc - tonic));
+      if (d < 0) continue;
+      notes.push({ string, fret, degreeLabel: String(fam.degreeLabels[d]), noteName: NAMES[pc], isRoot: d === 0, finger: fret - a + 1 > 4 ? 4 : fret - a + 1 });
+    }
+  });
+  return { notes, index, count: starts.length, starts };
+}
+
 /** The pitch classes of a chord symbol (its core tones), or null. */
 export function chordPcs(symbol) {
   const c = parseChartChord(symbol);
@@ -123,11 +160,11 @@ export function chordPcs(symbol) {
 }
 
 /** The shape with the sounding chord's tones marked: others dimmed (`isDim`). */
-export function withChordTones(notes, symbol) {
+export function withChordTones(notes, symbol, tuning = STANDARD_TUNING) {
   const pcs = symbol ? chordPcs(symbol) : null;
   if (!pcs) return notes;
   return notes.map((n) => {
-    const pc = mod(STANDARD_TUNING[n.string].pitchClass + n.fret);
+    const pc = mod(tuning[n.string].pitchClass + n.fret);
     return pcs.has(pc) ? { ...n, isChordTone: true } : { ...n, isDim: true };
   });
 }

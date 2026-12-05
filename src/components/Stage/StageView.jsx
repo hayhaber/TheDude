@@ -1031,6 +1031,13 @@ export function StageView({ onAccount, onJam = null, start = null }) {
   const account = useCloud();
   const isIn = signedIn();
   const uid = getLink()?.userId ?? null;
+  // Jam Over It: a bassist (my part in the song's band, any band for my own
+  // songs) jams on the bass neck; everyone else on the guitar's
+  const jamInst = (band) => {
+    const bands = band ? cloud.bands.filter((b) => b.id === band) : cloud.bands;
+    const roles = bands.flatMap((b) => b.members?.find((m) => m.id === uid)?.roles ?? []);
+    return roles.includes('bass') && !roles.some((r) => ['guitar', 'lead', 'acoustic'].includes(r)) ? 'bass' : null;
+  };
   const personal = useSetlists();
   const [scope, setScope] = useState(() => {
     try {
@@ -1986,7 +1993,7 @@ export function StageView({ onAccount, onJam = null, start = null }) {
                 {!s.missing && canReady && <span className="more-menu-sep" aria-hidden="true" />}
                 {!s.missing && songItem(s.id)}
                 {!s.missing && onJam && byId.get(s.id) && (byId.get(s.id).lyrics || byId.get(s.id).pdf) && (
-                  <button type="button" className="more-menu-item" onClick={() => onJam({ songId: s.id, name: byId.get(s.id).name })}>
+                  <button type="button" className="more-menu-item" onClick={() => onJam({ songId: s.id, name: byId.get(s.id).name, inst: jamInst(byId.get(s.id).band) })}>
                     {t('jam.menu')}
                   </button>
                 )}
@@ -2321,7 +2328,7 @@ export function StageView({ onAccount, onJam = null, start = null }) {
                   {canReady && <span className="more-menu-sep" aria-hidden="true" />}
                   {songItem(s.id)}
                   {onJam && (s.lyrics || s.pdf) && (
-                    <button type="button" className="more-menu-item" onClick={() => onJam({ songId: s.id, name: s.name })}>
+                    <button type="button" className="more-menu-item" onClick={() => onJam({ songId: s.id, name: s.name, inst: jamInst(s.band) })}>
                       {t('jam.menu')}
                     </button>
                   )}

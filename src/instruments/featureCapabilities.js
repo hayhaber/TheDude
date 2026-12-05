@@ -26,7 +26,7 @@ export const FEATURE_CAPABILITIES = {
   guitarpro: ['guitar', 'piano', 'bass'], // Guitar Pro song player (+ solo trainer on guitar; piano/bass = song view on their instrument)
   freeplay: ['piano'], // Piano -> FreePlay: the big keyboard
   chords: ['guitar', 'piano'], // Chord Library: guitar shapes / piano voicings, inversions, slash chords
-  improvise: ['guitar'], // lick/phrase/solo-coach generation — guitar technique
+  improvise: ['guitar', 'bass'], // licks / phrases / solo coach = guitar; Jam = guitar + bass (v1.0.337)
   drills: ['guitar'], // picking/speed/position-switch drills
   triads: ['guitar'], // Studies -> Triads (guitar string sets; piano has its own curriculum)
   chordBuilder: ['guitar'], // Studies -> Chord Structure (barre-shape chord building; piano later)

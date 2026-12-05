@@ -2398,7 +2398,9 @@ function App() {
   // Band › a song's ••• › Jam Over It: the Jam with that song's chords
   // (guitar), Back returns to the Band screen.
   const openJam = (song) => {
-    if (instrument !== 'guitar') setInstrument('guitar');
+    // the bass neck for a bassist (or when the bass was the last instrument)
+    const inst = song.inst ?? (instrument === 'bass' ? 'bass' : 'guitar');
+    if (instrument !== inst) setInstrument(inst);
     enteredCardRef.current = 'stage';
     setJamSeed({ songId: song.songId, name: song.name, back: 'stage', n: Date.now() });
     setStageScreen(null);

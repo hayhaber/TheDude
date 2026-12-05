@@ -5343,3 +5343,8 @@ no tools).
   390 HE dark / light: every tab, search, filters, sheet, save / suspend /
   delete rpc calls with the right args, no errors. NOT run against the
   real Supabase.
+- v1.0.342 (user, chord picture in the Performer: "להימנע על הפעמה" read
+  oddly): the avoid line = "Don't land on" / "לא לנחות על" (`stage.imp.avoid`),
+  the mirror of "Land on" / "לנחות על". Open with the user: "פעמה" (beat) is
+  the correct theory term but he doesn't know it — offered "פעמה (ביט)" on
+  first use or "ביט" everywhere; NOT "פריטה" (= strum, a different thing).

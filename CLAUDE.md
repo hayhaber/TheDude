@@ -5277,3 +5277,22 @@ no tools).
   follow the art area (`.home-art img` max-height). Phones, the sideways
   phone layout and windows taller than 700 px unchanged. Measured 1280 /
   1024 wide x 521–720 tall: 23–81 px between card and arrows, every card.
+- PIANO LEVEL 4 = CHORD BUILDING (v1.0.340, 2026-12-05; user: "build a
+  piano chords lesson meanwhile"; the USER reviews it). PIANO_LEVELS 4
+  "Grade 3 · Chords: qualities and sevenths", lesson `p4-chord-build`
+  (16 steps, ~30 min, after the waltz): a triad = two 3rds, quality from
+  the 3rd (major / minor) + the 5th (perfect / diminished / augmented) ·
+  play C, Cm, C° · C+ and back · ear quiz (C°) · sus4 / sus2 and their
+  resolution · seventh chords = one more 3rd: Cmaj7, C7 (dominant), Cm7,
+  Cm7♭5 (+ Cdim7 named) · play the four · ear quiz maj7 vs 7 · the
+  diatonic sevenths of C (only V is dominant; B–F tritone) · quiz · ii–V–I
+  with guide tones (RH F–A–C → F–G–B → E–G–B over D–G–C roots), RH alone,
+  with roots, the same in F (Gm7–C7–Fmaj7) · checklist at 72. Skills
+  p-qualities / p-quality-ear / p-sus / p-sevenths / p-seventh-v /
+  p-seventh-ear / p-ii-v-i; homework the four sevenths + ii–V–I. Method:
+  ABRSM theory (dim / aug triads), Alfred Adult Level 2 (sevenths),
+  Mark Levine "The Jazz Piano Book" (guide tones). parseEvents now keeps
+  each note's written name (`name`: G♭ in C°, not F♯) and the play step's
+  label uses it. Pure check: every event = its chord's pitch classes;
+  Playwright walked the whole lesson with the screen keys, 1180 EN + 390
+  HE, no errors. NOT verified with a real piano.

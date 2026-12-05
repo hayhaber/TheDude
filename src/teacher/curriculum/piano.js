@@ -34,6 +34,7 @@ export const PIANO_LEVELS = [
   { n: 1, grade: 'Initial', title: L('Both hands, first chords', 'שתי ידיים, אקורדים ראשונים') },
   { n: 2, grade: 'Grade 1', title: L('Scales, triads, accompaniment', 'סולמות, משולשים, ליווי') },
   { n: 3, grade: 'Grade 2', title: L('Rhythm, pedal, new keys', 'קצב, דוושה, סולמות חדשים') },
+  { n: 4, grade: 'Grade 3', title: L('Chords: qualities and sevenths', 'אקורדים: סוגים וספטאקורדים') },
 ];
 
 // ---- the notes language ---------------------------------------------------------------
@@ -56,7 +57,9 @@ export function parseEvents(src, { hand = null, split = 60 } = {}) {
         if (!m) throw new Error('bad note ' + n + ' in ' + src);
         const midi = 12 * (Number(m[3]) + 1) + LETTER[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0);
         const h = midi < split ? 'L' : midi > split ? 'R' : hand ?? 'R';
-        return { midi, finger: m[4] ? Number(m[4]) : null, hand: h };
+        // `name` = the note as written (G♭ in C°, not F♯), shown in the step's label
+        const name = m[1] + (m[2] === '#' ? '♯' : m[2] === 'b' ? '♭' : '') + m[3];
+        return { midi, finger: m[4] ? Number(m[4]) : null, hand: h, name };
       });
       return { notes, beats: dur ? Number(dur) : 1 };
     });
@@ -121,6 +124,13 @@ export const PIANO_SKILLS = [
   { id: 'p-minor-dm', level: 3, title: L('i–iv–V in D minor', `${H('i–iv–V')} ב־${H('D')} מינור`), check: { kind: 'play' } },
   { id: 'p-waltz', level: 3, title: L('Waltz accompaniment', 'ליווי ולס'), check: { kind: 'play' } },
   { id: 'p-amazing', level: 3, title: L('“Amazing Grace”, hands together', '„אמייזינג גרייס”, שתי ידיים'), check: { kind: 'play' } },
+  { id: 'p-qualities', level: 4, title: L('Major, minor, diminished, augmented', 'מז׳ור, מינור, מוקטן, מוגדל'), check: { kind: 'play' } },
+  { id: 'p-quality-ear', level: 4, title: L('Hear a triad’s quality', 'לשמוע את סוג המשולש'), check: { kind: 'quiz' } },
+  { id: 'p-sus', level: 4, title: L('Sus chords and their resolution', 'אקורדי sus והפתרון שלהם'), check: { kind: 'play' } },
+  { id: 'p-sevenths', level: 4, title: L('The four seventh chords on C', `ארבעת הספטאקורדים על ${H('C')}`), check: { kind: 'play' } },
+  { id: 'p-seventh-v', level: 4, title: L('The dominant seventh is on V', `הספט הדומיננטי נמצא על ${H('V')}`), check: { kind: 'quiz' } },
+  { id: 'p-seventh-ear', level: 4, title: L('Hear maj7 from dominant 7', 'לשמוע מז׳ור ספט מספט דומיננטי'), check: { kind: 'quiz' } },
+  { id: 'p-ii-v-i', level: 4, title: L('ii7–V7–Imaj7 with smooth voicings', `${H('ii7–V7–Imaj7')} בקולות חלקים`), check: { kind: 'play' } },
 ];
 export const pianoSkillById = (id) => PIANO_SKILLS.find((s) => s.id === id);
 
@@ -1467,6 +1477,196 @@ const lessonWaltz = {
   homework: [{ id: 'ag', kind: 'play', skill: 'p-amazing', step: 3, text: L('“Amazing Grace” hands together, every day.', '„אמייזינג גרייס” בשתי ידיים, כל יום.') }],
 };
 
+// Level 4 (v1.0.340) — chord construction, the way the method books take it
+// after the primary chords: the triad's four QUALITIES from its 3rd and 5th
+// (ABRSM Theory Grades 3–5: diminished and augmented triads; Alfred's Adult
+// Level 2), suspended chords as a 3rd replaced by the 2nd / 4th, the four
+// SEVENTH chords built by one more 3rd (Alfred Adult Level 2, ABRSM Grade 3
+// dominant-7th work), the diatonic sevenths of the key, and ii–V–I with the
+// GUIDE TONES (3rd and 7th) moving by step — Mark Levine, "The Jazz Piano
+// Book", ch. 2–3. Text ours.
+const lessonChordBuild = {
+  id: 'p4-chord-build',
+  level: 4,
+  minutes: 30,
+  title: L('Building chords: qualities and sevenths', 'בניית אקורדים: סוגים וספטאקורדים'),
+  objective: L(
+    'Build any triad and seventh chord from its intervals, hear their qualities, and play ii–V–I with smooth voicings.',
+    `לבנות כל משולש וכל ספטאקורד מהמרווחים שלו, לשמוע את הסוגים, ולנגן ${H('ii–V–I')} בקולות חלקים.`
+  ),
+  skills: ['p-qualities', 'p-quality-ear', 'p-sus', 'p-sevenths', 'p-seventh-v', 'p-seventh-ear', 'p-ii-v-i'],
+  steps: [
+    {
+      kind: 'explain',
+      title: L('A chord is built in 3rds', 'אקורד נבנה בטרצות'),
+      keys: 'C4.1+E4.3+G4.5',
+      text: L(
+        'A triad stacks two 3rds on a ROOT: C (root) – E (3rd) – G (5th). Two intervals decide its QUALITY: the 3rd above the root — MAJOR 3rd (4 semitones, C–E) or MINOR 3rd (3 semitones, C–E♭) — and the 5th — PERFECT (7 semitones, C–G), DIMINISHED (6, C–G♭) or AUGMENTED (8, C–G♯). C major = major 3rd + perfect 5th.',
+        `משולש בונה שתי טרצות על יסוד: ${H('C')} (יסוד) – ${H('E')} (טרצה) – ${H('G')} (קווינטה). שני מרווחים קובעים את סוג האקורד: הטרצה מעל היסוד — טרצה גדולה (4 חצאי טונים, ${H('C–E')}) או טרצה קטנה (3 חצאי טונים, ${H('C–E♭')}) — והקווינטה — זכה (7 חצאי טונים, ${H('C–G')}), מוקטנת (6, ${H('C–G♭')}) או מוגדלת (8, ${H('C–G♯')}). ${H('C')} מז׳ור = טרצה גדולה + קווינטה זכה.`
+      ),
+    },
+    {
+      kind: 'play',
+      title: L('Major, minor, diminished', 'מז׳ור, מינור, מוקטן'),
+      notes: 'C4.1+E4.3+G4.5_2 C4.1+Eb4.3+G4.5_2 C4.1+Eb4.3+Gb4.5_2',
+      text: L(
+        'C (C–E–G): major 3rd + perfect 5th. Cm (C–E♭–G): lower the 3rd a semitone — minor 3rd + perfect 5th. C° (C–E♭–G♭): lower the 5th too — minor 3rd + diminished 5th: two minor 3rds stacked, tense, the chord on the 7th degree of a major key. Right hand, fingers 1-3-5.',
+        `${H('C')} (${H('C–E–G')}): טרצה גדולה + קווינטה זכה. ${H('Cm')} (${H('C–E♭–G')}): מנמיכים את הטרצה בחצי טון — טרצה קטנה + קווינטה זכה. ${H('C°')} (${H('C–E♭–G♭')}): מנמיכים גם את הקווינטה — טרצה קטנה + קווינטה מוקטנת: שתי טרצות קטנות זו על זו, צליל מתוח, האקורד שעל הדרגה השביעית של סולם מז׳ור. יד ימין, אצבעות 1-3-5.`
+      ),
+    },
+    {
+      kind: 'play',
+      skill: 'p-qualities',
+      title: L('Augmented, and back to major', 'מוגדל, וחזרה למז׳ור'),
+      notes: 'C4.1+E4.3+G4.5_2 C4.1+E4.3+G#4.5_2 C4.1+E4.3+G4.5_2',
+      text: L(
+        'C+ (C–E–G♯): raise the 5th of C major a semitone — major 3rd + augmented 5th: two major 3rds stacked. It sounds unresolved and pulls upward (G♯ wants to go to A). Play C, C+, C.',
+        `${H('C+')} (${H('C–E–G♯')}): מגביהים את הקווינטה של ${H('C')} מז׳ור בחצי טון — טרצה גדולה + קווינטה מוגדלת: שתי טרצות גדולות זו על זו. הצליל לא פתור ונמשך למעלה (${H('G♯')} רוצה להגיע אל ${H('A')}). מנגנים ${H('C')}, ${H('C+')}, ${H('C')}.`
+      ),
+    },
+    {
+      kind: 'quiz',
+      skill: 'p-quality-ear',
+      title: L('Which quality?', 'איזה סוג?'),
+      listen: 'C4+Eb4+Gb4_2',
+      question: L('Listen. What is this triad’s quality?', 'הקשיבו. מה הסוג של המשולש הזה?'),
+      options: [L('Major', 'מז׳ור'), L('Minor', 'מינור'), L('Diminished', 'מוקטן'), L('Augmented', 'מוגדל')],
+      answer: 2,
+      why: L(
+        'C–E♭–G♭: a minor 3rd and a diminished 5th — the narrowest, most tense triad.',
+        `${H('C–E♭–G♭')}: טרצה קטנה וקווינטה מוקטנת — המשולש הצר והמתוח ביותר.`
+      ),
+    },
+    {
+      kind: 'explain',
+      title: L('Suspended chords', 'אקורדים מושהים'),
+      keys: 'C4.1+F4.4+G4.5',
+      text: L(
+        'A SUS chord replaces the 3rd: Csus4 = C–F–G (the perfect 4th instead of the 3rd), Csus2 = C–D–G (the major 2nd instead). Without a 3rd it is neither major nor minor; the 4th usually RESOLVES down to the 3rd (F → E) — the “suspension” of classical harmony.',
+        `אקורד ${H('sus')} מחליף את הטרצה: ${H('Csus4')} = ${H('C–F–G')} (הקוורטה הזכה במקום הטרצה), ${H('Csus2')} = ${H('C–D–G')} (הסקונדה הגדולה במקומה). בלי טרצה הוא לא מז׳ור ולא מינור; הקוורטה בדרך כלל נפתרת למטה אל הטרצה (${H('F')} ← ${H('E')}) — ה„השהיה” של ההרמוניה הקלאסית.`
+      ),
+    },
+    {
+      kind: 'play',
+      skill: 'p-sus',
+      title: L('Suspend and resolve', 'השהיה ופתרון'),
+      notes: 'C4.1+F4.4+G4.5_2 C4.1+E4.3+G4.5_2 C4.1+D4.2+G4.5_2 C4.1+E4.3+G4.5_2',
+      text: L(
+        'Csus4 → C: finger 4 steps down from F to E. Csus2 → C: finger 2 on D, then 3 up to E. Listen to the tension let go each time.',
+        `${H('Csus4')} ← ${H('C')}: אצבע 4 יורדת מ־${H('F')} אל ${H('E')} (אצבע 3). ${H('Csus2')} ← ${H('C')}: אצבע 2 על ${H('D')}, ואז אצבע 3 עולה אל ${H('E')}. הקשיבו למתח שמשתחרר בכל פעם.`
+      ),
+    },
+    {
+      kind: 'explain',
+      title: L('One more 3rd: seventh chords', 'עוד טרצה: ספטאקורדים'),
+      keys: 'C4.1+E4.2+G4.3+B4.5',
+      text: L(
+        'Stack another 3rd on the 5th and you add the 7th. Four seventh chords matter most: Cmaj7 (C–E–G–B) = major triad + MAJOR 7th (11 semitones); C7, the DOMINANT seventh (C–E–G–B♭) = major triad + MINOR 7th (10); Cm7 (C–E♭–G–B♭) = minor triad + minor 7th; Cm7♭5, HALF-DIMINISHED (C–E♭–G♭–B♭) = diminished triad + minor 7th. (Cdim7 lowers that 7th once more: C–E♭–G♭–B♭♭, the B♭♭ sounding as A.) Right hand 1-2-3-5.',
+        `מוסיפים עוד טרצה מעל הקווינטה ומקבלים את הספטימה. ארבעה ספטאקורדים חשובים במיוחד: ${H('Cmaj7')} (${H('C–E–G–B')}) = משולש מז׳ור + ספטימה גדולה (11 חצאי טונים); ${H('C7')}, הספט הדומיננטי (${H('C–E–G–B♭')}) = משולש מז׳ור + ספטימה קטנה (10); ${H('Cm7')} (${H('C–E♭–G–B♭')}) = משולש מינור + ספטימה קטנה; ${H('Cm7♭5')}, חצי מוקטן (${H('C–E♭–G♭–B♭')}) = משולש מוקטן + ספטימה קטנה. (${H('Cdim7')} מנמיך את הספטימה עוד פעם: ${H('C–E♭–G♭–B♭♭')}, וה־${H('B♭♭')} נשמע כ־${H('A')}.) יד ימין 1-2-3-5.`
+      ),
+    },
+    {
+      kind: 'play',
+      skill: 'p-sevenths',
+      title: L('The four sevenths on C', `ארבעת הספטאקורדים על ${H('C')}`),
+      notes: 'C4.1+E4.2+G4.3+B4.5_2 C4.1+E4.2+G4.3+Bb4.5_2 C4.1+Eb4.2+G4.3+Bb4.5_2 C4.1+Eb4.2+Gb4.3+Bb4.5_2',
+      text: L(
+        'Cmaj7 → C7 (the 7th down a semitone) → Cm7 (the 3rd down) → Cm7♭5 (the 5th down). Each step moves one note by a semitone — say each chord’s name as you play it.',
+        `${H('Cmaj7')} ← ${H('C7')} (הספטימה יורדת בחצי טון) ← ${H('Cm7')} (הטרצה יורדת) ← ${H('Cm7♭5')} (הקווינטה יורדת). בכל צעד זז צליל אחד בחצי טון — אמרו את שם האקורד בזמן שאתם מנגנים אותו.`
+      ),
+    },
+    {
+      kind: 'quiz',
+      skill: 'p-seventh-ear',
+      title: L('Major 7th or dominant 7th?', 'מז׳ור ספט או ספט דומיננטי?'),
+      listen: 'C4+E4+G4+B4_2 C4+E4+G4+Bb4_2',
+      question: L('Two seventh chords play. Which one is the DOMINANT seventh?', 'מתנגנים שני ספטאקורדים. איזה מהם הוא הספט הדומיננטי?'),
+      options: [L('The first', 'הראשון'), L('The second', 'השני')],
+      answer: 1,
+      why: L(
+        'The second has B♭, a minor 7th above C — restless, it wants to move on. The first, with B (a major 7th, a semitone under the octave), sounds soft and at rest.',
+        `בשני יש ${H('B♭')}, ספטימה קטנה מעל ${H('C')} — לא שקט, רוצה להמשיך. הראשון, עם ${H('B')} (ספטימה גדולה, חצי טון מתחת לאוקטבה), נשמע רך ורגוע.`
+      ),
+    },
+    {
+      kind: 'explain',
+      title: L('The sevenths of a key', 'הספטאקורדים של סולם'),
+      keys: 'G3.1+B3.2+D4.3+F4.5',
+      split: 55,
+      text: L(
+        'Stack 3rds on every degree of C major, white keys only, and each degree gets its own seventh chord: I Cmaj7, ii Dm7, iii Em7, IV Fmaj7, V G7, vi Am7, vii Bm7♭5. Only ONE is a dominant seventh — G7 (G–B–D–F) on V: its 3rd B (the leading note) and its 7th F form a tritone that resolves to C and E.',
+        `בונים טרצות על כל דרגה של ${H('C')} מז׳ור, רק על הלבנים, ולכל דרגה ספטאקורד משלה: ${H('I Cmaj7, ii Dm7, iii Em7, IV Fmaj7, V G7, vi Am7, vii Bm7♭5')}. רק אחד מהם ספט דומיננטי — ${H('G7')} (${H('G–B–D–F')}) על ${H('V')}: הטרצה שלו ${H('B')} (הצליל המוביל) והספטימה שלו ${H('F')} יוצרות טריטון שנפתר אל ${H('C')} ו־${H('E')}.`
+      ),
+    },
+    {
+      kind: 'quiz',
+      skill: 'p-seventh-v',
+      title: L('Which seventh on V?', `איזה ספטאקורד על ${H('V')}?`),
+      question: L('In C major, which seventh chord is built on the 5th degree (G)?', `ב־${H('C')} מז׳ור, איזה ספטאקורד נבנה על הדרגה החמישית (${H('G')})?`),
+      options: [L('Gmaj7', H('Gmaj7')), L('G7 (dominant 7th)', `${H('G7')} (ספט דומיננטי)`), L('Gm7', H('Gm7')), L('Gm7♭5', H('Gm7♭5'))],
+      answer: 1,
+      why: L(
+        'G–B–D–F on the white keys: a major triad with a minor 7th (F) = the dominant seventh. F♯ would make it Gmaj7 — not in C major.',
+        `${H('G–B–D–F')} על הלבנים: משולש מז׳ור עם ספטימה קטנה (${H('F')}) = ספט דומיננטי. ${H('F♯')} היה הופך אותו ל־${H('Gmaj7')} — שלא נמצא ב־${H('C')} מז׳ור.`
+      ),
+    },
+    {
+      kind: 'explain',
+      title: L('ii – V – I and the guide tones', `${H('ii – V – I')} והצלילים המנחים`),
+      keys: 'F4.1+A4.3+C5.5+D3.5',
+      text: L(
+        'Dm7 – G7 – Cmaj7 (ii7 – V7 – Imaj7) is the most common cadence in jazz and standards. The left hand plays the ROOTS (D, G, C); the right hand plays the 3rd, 5th and 7th, chosen so the GUIDE TONES — each chord’s 3rd and 7th — move by step: Dm7’s 7th C falls to B, G7’s 3rd; Dm7’s 3rd F stays as G7’s 7th, then falls to E, Cmaj7’s 3rd. RH: F–A–C → F–G–B → E–G–B.',
+        `${H('Dm7 – G7 – Cmaj7')} (${H('ii7 – V7 – Imaj7')}) היא הקדנצה הנפוצה ביותר בג׳אז ובסטנדרטים. יד שמאל מנגנת את היסודות (${H('D, G, C')}); יד ימין מנגנת טרצה, קווינטה וספטימה, בבחירה כזו שהצלילים המנחים — הטרצה והספטימה של כל אקורד — זזים בצעד: הספטימה של ${H('Dm7')}, ${H('C')}, יורדת אל ${H('B')}, הטרצה של ${H('G7')}; הטרצה של ${H('Dm7')}, ${H('F')}, נשארת כספטימה של ${H('G7')}, ואז יורדת אל ${H('E')}, הטרצה של ${H('Cmaj7')}. יד ימין: ${H('F–A–C')} ← ${H('F–G–B')} ← ${H('E–G–B')}.`
+      ),
+    },
+    {
+      kind: 'play',
+      title: L('Right hand alone', 'יד ימין לבד'),
+      notes: 'F4.1+A4.3+C5.5_4 F4.1+G4.2+B4.4_4 E4.1+G4.2+B4.4_4',
+      text: L(
+        'The thumb stays on F, then steps down to E; the top voice goes C → B → B. The hand hardly moves.',
+        `האגודל נשאר על ${H('F')} ואז יורד אל ${H('E')}; הקול העליון ${H('C')} ← ${H('B')} ← ${H('B')}. היד כמעט לא זזה.`
+      ),
+    },
+    {
+      kind: 'play',
+      skill: 'p-ii-v-i',
+      bpm: 72,
+      title: L('With the roots in the bass', 'עם היסודות בבס'),
+      notes: 'F4.1+A4.3+C5.5+D3.5_4 F4.1+G4.2+B4.4+G2.5_4 E4.1+G4.2+B4.4+C3.5_4',
+      text: L(
+        'Left hand D – G – C, little finger, low; the right hand as before, together on beat 1, held four beats.',
+        `יד שמאל ${H('D – G – C')}, אצבע קטנה, נמוך; יד ימין כמו קודם, יחד בפעמה 1, מוחזקות ארבע פעמות.`
+      ),
+    },
+    {
+      kind: 'play',
+      split: 55,
+      title: L('The same in F', `אותו דבר ב־${H('F')}`),
+      notes: 'Bb3.1+D4.3+F4.5+G2.5_4 Bb3.1+C4.2+E4.4+C3.5_4 A3.1+C4.2+E4.4+F2.5_4',
+      text: L(
+        'Gm7 – C7 – Fmaj7, the same shapes a 4th up: RH B♭–D–F → B♭–C–E → A–C–E, LH G – C – F. Built from the intervals, every key is the same pattern.',
+        `${H('Gm7 – C7 – Fmaj7')}, אותן צורות קוורטה למעלה: יד ימין ${H('B♭–D–F')} ← ${H('B♭–C–E')} ← ${H('A–C–E')}, יד שמאל ${H('G – C – F')}. כשבונים מהמרווחים, כל סולם הוא אותה תבנית.`
+      ),
+    },
+    {
+      kind: 'checklist',
+      metronome: 72,
+      title: L('Make it yours', 'לעשות את זה שלכם'),
+      items: [
+        L('The four triads and four sevenths on C, saying each name aloud.', `ארבעת המשולשים וארבעת הספטאקורדים על ${H('C')}, ואומרים כל שם בקול.`),
+        L('ii–V–I in C, four times round at 72, 4 beats per chord.', `${H('ii–V–I')} ב־${H('C')}, ארבעה סיבובים ב־72, 4 פעמות לאקורד.`),
+        L('Then 2 beats per chord, then in F.', `אחר כך 2 פעמות לאקורד, ואז ב־${H('F')}.`),
+        L('Listen for the guide tones stepping down: C → B, F → E.', `הקשיבו לצלילים המנחים שיורדים בצעד: ${H('C')} ← ${H('B')}, ${H('F')} ← ${H('E')}.`),
+      ],
+    },
+  ],
+  homework: [
+    { id: 'svn', kind: 'play', skill: 'p-sevenths', step: 7, text: L('The four seventh chords on C, every day.', `ארבעת הספטאקורדים על ${H('C')}, כל יום.`) },
+    { id: 'iivi', kind: 'play', skill: 'p-ii-v-i', step: 13, text: L('ii–V–I in C with the roots, every day.', `${H('ii–V–I')} ב־${H('C')} עם היסודות, כל יום.`) },
+  ],
+};
+
 export const PIANO_LESSONS = [
   lessonKeyboard,
   lessonCPosition,
@@ -1487,5 +1687,6 @@ export const PIANO_LESSONS = [
   lessonNewKeys,
   lessonMinorKeys,
   lessonWaltz,
+  lessonChordBuild,
 ];
 export const pianoLessonById = (id) => PIANO_LESSONS.find((l) => l.id === id);

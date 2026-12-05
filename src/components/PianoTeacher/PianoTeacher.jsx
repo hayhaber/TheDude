@@ -220,7 +220,7 @@ function QuizStep({ step, tx, picked, setPicked }) {
 
 const evLabel = (ev) =>
   ev.notes
-    .map((n) => (n.any ? pcName(n.pc) : noteName(n.midi)))
+    .map((n) => (n.any ? pcName(n.pc) : n.name ?? noteName(n.midi)))
     .join(' + ');
 
 // The mic: a real piano. Single notes = the pitch detector (exact octave,

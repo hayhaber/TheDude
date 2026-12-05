@@ -696,15 +696,15 @@ const lessonBasics = {
       kind: 'visual',
       visual: 'parts',
       title: L('Meet the guitar', 'הכירו את הגיטרה'),
-      text: L('Six words you will hear in every lesson. Each part lights up in turn.', 'שש מילים שתשמעו בכל שיעור. כל חלק נדלק בתורו.'),
+      text: L('The six parts of the guitar that every lesson refers to. Each one lights up in turn, with what it does.', 'ששת חלקי הגיטרה שכל שיעור מזכיר. כל חלק נדלק בתורו, עם התפקיד שלו.'),
     },
     {
       kind: 'visual',
       visual: 'strings',
       title: L('Six strings, six names', 'שישה מיתרים, שישה שמות'),
       text: L(
-        'Strings are counted from the thinnest: string 1 is the thinnest, string 6 the thickest. With the guitar in your lap, the thickest is the one nearest you.',
-        'סופרים מהדק אל העבה: מיתר 1 הוא הדק ביותר, מיתר 6 העבה. כשהגיטרה בחיקך, העבה הכי קרוב אליך.'
+        'Strings are numbered from the thinnest: string 1 is the thinnest and highest in pitch, string 6 the thickest and lowest. In playing position string 6 is on top, nearest your face.',
+        'המיתרים ממוספרים מהדק אל העבה: מיתר 1 הוא הדק והגבוה ביותר בצליל, מיתר 6 העבה והנמוך ביותר. בתנוחת נגינה מיתר 6 נמצא למעלה, הקרוב ביותר לפנים.'
       ),
     },
     {
@@ -712,8 +712,8 @@ const lessonBasics = {
       visual: 'fingers',
       title: L('Every finger has a number', 'לכל אצבע מספר'),
       text: L(
-        'On the hand that presses the strings (the left hand for most people) the fingers are numbered 1 to 4, from the index to the pinky. “Finger 2 on fret 2” means the middle finger.',
-        `ביד שלוחצת על הצוואר (השמאלית אצל רוב האנשים) האצבעות ממוספרות ${H('1')} עד ${H('4')}, מהמורה אל הזרת. „אצבע ${H('2')} על סריג ${H('2')}” — זו האמה.`
+        'On the fretting hand (the left hand for a right-handed player) the fingers are numbered 1 to 4: index 1, middle 2, ring 3, little finger 4. The thumb has no number — it stays behind the neck. “Finger 2 at fret 2” means the middle finger.',
+        `ביד הלוחצת על המיתרים (יד שמאל אצל נגן ימני) האצבעות ממוספרות ${H('1')} עד ${H('4')}: מורה ${H('1')}, אמה ${H('2')}, קמיצה ${H('3')}, זרת ${H('4')}. לאגודל אין מספר — הוא נשאר מאחורי הצוואר. „אצבע ${H('2')} בסריג ${H('2')}” פירושו האמה.`
       ),
     },
     {
@@ -721,8 +721,8 @@ const lessonBasics = {
       visual: 'fret',
       title: L('Where exactly to press', 'איפה בדיוק לוחצים'),
       text: L(
-        '“Fret 2” = press with the fingertip just before the 2nd metal strip, on the head’s side — not on it and not in the middle.',
-        `„סריג ${H('2')}” = לוחצים בקצה האצבע ממש לפני פס המתכת השני, בצד של הראש — לא עליו ולא באמצע.`
+        '“Fret 2” means: press with the fingertip just behind the second fret wire, on the side toward the head. On the wire itself the note is muted; too far back it buzzes.',
+        `„סריג ${H('2')}” פירושו: לוחצים בקצה האצבע ממש לפני פס המתכת השני, בצד הפונה אל הראש. על הפס עצמו הצליל נחנק; רחוק ממנו הצליל מזמזם.`
       ),
     },
     {
@@ -731,8 +731,8 @@ const lessonBasics = {
       stage: 'Em',
       title: L('The neck on screen = the guitar in your lap', 'הצוואר במסך = הגיטרה שבחיקך'),
       text: L(
-        'The app draws the neck the way you see it when you look down at it while playing: the head on the left, the thin string at the top, the thick one at the bottom.',
-        'הצוואר באפליקציה מצויר כמו שאתם רואים אותו כשמביטים עליו מלמעלה תוך כדי נגינה: הראש משמאל, המיתר הדק למעלה, העבה למטה.'
+        'The app draws the neck as you see it when you look down at it while playing: the head on the left, string 1 (thin) at the top, string 6 (thick) at the bottom, and the fret numbers along the neck.',
+        `הצוואר באפליקציה מצויר כפי שרואים אותו כשמביטים עליו מלמעלה תוך כדי נגינה: הראש משמאל, מיתר ${H('1')} (הדק) למעלה, מיתר ${H('6')} (העבה) למטה, ומספרי הסריגים לאורך הצוואר.`
       ),
     },
     {
@@ -741,8 +741,8 @@ const lessonBasics = {
       stage: 'Em',
       title: L('A chord diagram = the neck standing up', 'שרטוט אקורד = הצוואר בעמידה'),
       text: L(
-        'Turn the neck a quarter turn: the head goes up and the thick string moves to the left.',
-        'מסובבים את הצוואר רבע סיבוב: הראש עולה למעלה, והמיתר העבה עובר לשמאל.'
+        'A chord diagram shows the neck standing upright, facing you: the nut is the thick line at the top, the vertical lines are the strings — string 6 on the left — and the horizontal lines are the fret wires. A dot marks where a finger presses (its number inside), O an open string, X a string not played.',
+        `שרטוט אקורד מציג את הצוואר עומד, פונה אליכם: האוכף הוא הקו העבה למעלה, הקווים האנכיים הם המיתרים — מיתר ${H('6')} משמאל — והקווים האופקיים הם פסי המתכת. עיגול מסמן היכן לוחצת אצבע (המספר שלה בתוכו), ${H('O')} — מיתר פתוח, ${H('X')} — מיתר שלא מנגנים.`
       ),
     },
     {
@@ -750,8 +750,8 @@ const lessonBasics = {
       visual: 'strum',
       title: L('Strumming down and up', 'פריטה למטה ולמעלה'),
       text: L(
-        '↓ Down = from the thick string to the thin one, toward the floor. ↑ Up = back. The hand keeps moving all the time, like a pendulum.',
-        '↓ למטה = מהמיתר העבה אל הדק, לכיוון הרצפה. ↑ למעלה = חזרה. היד זזה כל הזמן, כמו מטוטלת.'
+        '↓ Downstroke: the pick moves from string 6 toward string 1, toward the floor. ↑ Upstroke: back, from string 1 toward string 6. The motion comes from the wrist and forearm and never stops, like a pendulum — that is what keeps the rhythm steady.',
+        `↓ פריטה למטה: המפרט נע ממיתר ${H('6')} לכיוון מיתר ${H('1')}, אל הרצפה. ↑ פריטה למעלה: חזרה, ממיתר ${H('1')} לכיוון מיתר ${H('6')}. התנועה באה מפרק היד והאמה ואינה נעצרת, כמו מטוטלת — זה מה ששומר על קצב יציב.`
       ),
     },
   ],
@@ -772,8 +772,8 @@ const lessonFirstNote = {
       kind: 'explain',
       title: L('Today’s lesson', 'השיעור של היום'),
       text: L(
-        'Ten minutes, no chords yet. You will learn to hold the guitar, tune it, and play its six strings one by one while the teacher listens. Each string has a tuning peg on the head: turning it tightens or loosens the string — tighter = higher.',
-        'עשר דקות, עוד בלי אקורדים. תלמד להחזיק את הגיטרה, לכוון אותה, ולנגן את ששת המיתרים שלה אחד אחד כשהמורה מקשיב. לכל מיתר יש מפתח כיוון בראש: סיבוב המפתח מותח או משחרר את המיתר — מתוח יותר = גבוה יותר.'
+        'Ten minutes, no chords yet: holding the guitar, tuning it, and playing its six open strings one by one while the teacher listens. Each string is wound on a tuning peg on the head. Tightening the string raises its pitch; loosening it lowers it.',
+        'עשר דקות, עוד בלי אקורדים: אחיזת הגיטרה, כיוונה, ונגינת ששת המיתרים הפתוחים אחד אחד כשהמורה מקשיב. כל מיתר מלופף על מפתח כיוון בראש הגיטרה. מתיחת המיתר מגביהה את הצליל; שחרורו מנמיך אותו.'
       ),
     },
     {
@@ -782,10 +782,10 @@ const lessonFirstNote = {
       title: L('Sit and hold the guitar', 'ישיבה ואחיזה'),
       text: L('Check each point with the guitar in your hands.', 'בדוק כל נקודה כשהגיטרה בידיים שלך.'),
       items: [
-        L('Sit upright, the guitar’s waist on your right leg, the neck slightly raised.', 'שב זקוף, המותן של הגיטרה על הרגל הימנית, הצוואר מורם מעט.'),
-        L('Your right forearm rests on the edge of the body; the hand hangs over the strings near the sound hole.', 'האמה הימנית נחה על קצה הגוף; כף היד תלויה מעל המיתרים ליד חור התהודה.'),
-        L('Pick between the thumb and the side of the index finger, only its tip showing.', 'המפרט בין האגודל לצד של האצבע המורה, רק הקצה שלו בחוץ.'),
-        L('Left-hand thumb behind the neck, shoulders loose.', 'אגודל יד שמאל מאחורי הצוואר, כתפיים רפויות.'),
+        L('Sit upright, the guitar’s waist on your right thigh, the neck slightly raised (a left-handed player mirrors all of this).', 'שב זקוף, המותן של הגיטרה על הירך הימנית, הצוואר מורם מעט (נגן שמאלי — הכול בתמונת ראי).'),
+        L('The picking forearm rests on the edge of the body; the hand hangs over the strings above the sound hole.', 'אמת היד הפורטת נחה על קצה הגוף; כף היד מעל המיתרים, מעל פתח התהודה.'),
+        L('The pick lies between the pad of the thumb and the side of the index finger, 2–3 mm of its tip showing.', 'המפרט מונח בין כרית האגודל לצד האצבע המורה, ורק 2–3 מ״מ מקצהו בולטים.'),
+        L('Fretting-hand thumb behind the neck, about opposite the middle finger; shoulders and wrist relaxed.', 'אגודל היד הלוחצת מאחורי הצוואר, בערך מול האמה; כתפיים ופרק יד רפויים.'),
       ],
     },
     {
@@ -793,8 +793,8 @@ const lessonFirstNote = {
       skill: 'tuning',
       title: L('Tune the guitar', 'כיוון הגיטרה'),
       text: L(
-        'Press Start and pick one open string at a time, from the thickest. Turn its peg slowly until the meter is green. The tuner shows which string it hears — if a string is far off, it may name a different note; keep turning toward the one it should be.',
-        'לחץ התחל ופרוט מיתר פתוח אחד בכל פעם, מהעבה ביותר. סובב את המפתח שלו לאט עד שהמד ירוק. הטיונר מראה איזה מיתר הוא שומע — אם מיתר רחוק מאוד, ייתכן שיופיע שם של צליל אחר; המשך לסובב לכיוון הצליל שהוא אמור להיות.'
+        'Press Start and play one open string at a time, beginning with string 6. Turn its tuning peg slowly until the meter is centred and green. The tuner names the note it hears; if a string is far out of tune it may show a different note — keep turning toward the string’s target note (E A D G B E, from 6 to 1).',
+        `לחץ התחל ונגן מיתר פתוח אחד בכל פעם, החל ממיתר ${H('6')}. סובב את מפתח הכיוון שלו לאט עד שהמחוג במרכז והמד ירוק. הטיונר מציג את שם הצליל שהוא שומע; מיתר שרחוק מאוד מכיוונו עשוי להופיע בשם של צליל אחר — המשך לסובב לכיוון צליל היעד של המיתר (${H('E A D G B E')}, מ־${H('6')} עד ${H('1')}).`
       ),
     },
     {
@@ -803,8 +803,8 @@ const lessonFirstNote = {
       labels: 'note',
       title: L('The six strings', 'ששת המיתרים'),
       text: L(
-        'From the thickest to the thinnest: E A D G B E. The thickest is string 6, the thinnest string 1 — chord diagrams and lessons use these numbers. Listen, then look at them on the neck below.',
-        `מהעבה לדק: ${H('E A D G B E')}. העבה ביותר הוא מיתר 6, הדק ביותר מיתר 1 — דיאגרמות אקורדים ושיעורים משתמשים במספרים האלה. הקשב, ואז מצא אותם על הצוואר למטה.`
+        'In standard tuning the open strings are, from string 6 to string 1: E A D G B E (Mi La Re Sol Si Mi). The two E strings are the same note two octaves apart. Listen, then find them on the neck below.',
+        `בכיוון הסטנדרטי המיתרים הפתוחים הם, ממיתר ${H('6')} עד מיתר ${H('1')}: ${H('E A D G B E')} (מי לה רה סול סי מי). שני מיתרי ה־${H('E')} הם אותו צליל בהפרש של שתי אוקטבות. הקשב, ואז מצא אותם על הצוואר למטה.`
       ),
     },
     {
@@ -831,8 +831,8 @@ const lessonFirstNote = {
       skill: 'open-strings',
       title: L('Play them', 'נגן אותם'),
       text: L(
-        'Press Listen and pick each string once with a small down stroke of the pick: 6 to 1, then back to 6. Let each one ring. The teacher moves on when it hears the right string — say its name as you play it.',
-        'לחץ הקשב ופרוט כל מיתר פעם אחת בתנועה קטנה של המפרט כלפי מטה: מ־6 עד 1, ובחזרה עד 6. תן לכל אחד לצלצל. המורה מתקדם כשהוא שומע את המיתר הנכון — אמור את השם שלו כשאתה מנגן.'
+        'Press Listen, then play each open string once with a small downstroke: from string 6 to string 1 and back to 6. Let each note ring before the next. The teacher moves on when it hears the right string — say the note’s name as you play it.',
+        `לחץ הקשב, ואז נגן כל מיתר פתוח פעם אחת בפריטה קטנה למטה: ממיתר ${H('6')} עד מיתר ${H('1')} ובחזרה עד ${H('6')}. תן לכל צליל לצלצל לפני הבא. המורה מתקדם כשהוא שומע את המיתר הנכון — אמור את שם הצליל בזמן שאתה מנגן.`
       ),
     },
   ],

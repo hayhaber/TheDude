@@ -5190,3 +5190,14 @@ no tools).
 - v1.0.334 (user: "כותבים סריג"): the Hebrew word for fret is "סריג"
   everywhere (every "שריג" in src — ~390 — replaced; plural סריגים).
   New Hebrew text uses "סריג" only.
+- v1.0.335: (1) ♯ ♭ ♮ in running text: iOS fell back to a symbol font
+  with wide side bearings ("F ♯"). index.css now embeds 'DS Accidentals'
+  (Noto Music's three glyphs, OFL — public/fonts/NotoMusic-OFL.txt;
+  scaled 115 %, raised, tight bearings; ~1 KB data URI, unicode-range
+  U+266D-266F) first in --sans / --mono, so every screen draws them from
+  it. (2) g0-basics + g0-first-note rewritten in professional theory terms
+  (string 6 = lowest pitch, on top in playing position; finger names;
+  "just behind the 2nd fret wire"; chord diagram: nut, strings, fret
+  wires, dot / O / X; downstroke / upstroke from the wrist; pick grip
+  2–3 mm; standard tuning E A D G B E = מי לה רה סול סי מי, two Es two
+  octaves apart). Playwright 390 HE walked the basics.

@@ -1,3 +1,13 @@
+/* ♭ ♮ ♯ from Noto Music (© The Noto Project Authors, SIL Open Font License 1.1 — public/fonts/NotoMusic-OFL.txt):
+   iOS falls back to a symbol font whose wide side bearings made 'F♯' read 'F ♯'.
+   Glyphs scaled 115 % and raised to sit with the letters (scratch: fontTools). */
+@font-face {
+  font-family: 'DS Accidentals';
+  src: url(data:font/woff2;base64,d09GMgABAAAAAALkAA0AAAAABWQAAAKSAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcQgZgADQRCAqBaIFWATYCJAMQCwoABCAFg2YHIBtjBDCeBU6ZFR9RopSmXtWGm2SO+HHoXgTVsvXM7/1nVA7lUTnJEIXGeYxAeLKxWBAGCz8/7v0zyHcE0qPuKCayQYmfSe7jeez2fsuC0+YR5mmU1JZ0SzzGNMroivPf/7qlu2IfZI+Uo4SapS56lq9Al4V544ld2gp1ja9IwBAwZLfMwnRKBpNMkr6fHSrQNk6f0HwYkwKSCvwHBNo2BRAv58z2omweOBz0fCfQmU3n0kXOFVDNy6G2tbj90i1FJ1TkI5wBnOHnxsYpQSCHKktVMguwDQBHS3w4nJjxzbDYw182qNf8BAJyzAtgmiQSNfQTEegnahooimDxfs1iff33QoAQrQIKaKKOY+AGZF6QUpZes4yXkk4+y7TcQ+WJR8riQX/6yrnOyERULbebd4aJou24qDoucyE9+3EUHdfpOBLiJJ0Ln7Yf13FB6EuTlyU300l707W4+OBA41vjmPd1G5/rSuhFSdmTAZ+APf2ft6KZ/ax531M30w3n7ywvR/DR+DFG6YPJQ2l2xWxpftmjyW2M6gfjR37BvPVcjPIcgED6fHN/XkxUWP+VLLUfwJfXxTfAt6fWI+i14kzXhFGXIDhe5krPIoMIYUoGQqbFiDnzqxBCMd3rUFfDHRHRt/AIogj9BkXq8yRqlu2JYt5fUbnIoK91s+EIhmUqko2NiSUX4sSBEydIChY6JA6WC0MSZMM46KhyIYHy5GLBsuVALGbIlQl4sTcwseFmyUNhhwrjsyfogwHH97ly2OPLk4ONynKfxCZPJKFjysNDls2JHQcOnHkLFy9eOO9BzANsqXvTh8SmocuuppgAet1CcuViIMtjy8ImuDJjIZ8jOx6cuwTd2XJFG0th+bMQoWH/LAEAAAA=) format('woff2');
+  unicode-range: U+266D-266F;
+  font-display: block;
+}
+
 :root {
   /* Motion (stage 7): one curve for sheets / drawers / popovers — iOS's
      decelerating spring-like ease — and three durations. */
@@ -129,10 +139,10 @@
   --fret-nut: #efe9d8;
 
   --sans:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+    'DS Accidentals', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
     'Helvetica Neue', Helvetica, Arial, sans-serif;
   --heading: var(--sans);
-  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --mono: 'DS Accidentals', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   font: 17px/1.47059 var(--sans);
   letter-spacing: -0.01em;
